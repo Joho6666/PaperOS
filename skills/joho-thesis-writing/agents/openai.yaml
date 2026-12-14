@@ -1,0 +1,4 @@
+interface:
+  display_name: "joho 论文、开题与毕业外文翻译 2.0"
+  short_description: "按学校模板写论文、开题与外文翻译，核对量表、文献、脚注、动态交叉引用及 Word 版本差异"
+  default_prompt: "使用 $joho-thesis-writing，按我的题目、研究方法、学校模板和现有进度处理当前毕业任务。保留个人格式规则，报告实际核对过的内容和待确认项。"

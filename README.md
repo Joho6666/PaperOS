@@ -1,16 +1,31 @@
-# PaperOS 论文工作台
+# PaperOS 论文与报告工作台
 
-PaperOS 是 [Cindy](https://github.com/makecindy/cindy) 的中文写作插件。输入题目、文种和交付格式后，可以在一个任务里批量处理，也可以把调研、写作、演示和验收拆成独立节点。
+PaperOS 是 [Cindy](https://github.com/makecindy/cindy) 的中文学术与报告写作插件，配合仓库内的 `joho-thesis-writing`、`humanizer` 与 `paperpass-humanizer` Skills 使用，实现**严守学校原表模板、真范文对标、数据与文献验真、深度去 AI 味与排版自动验收**。
 
-**[下载 PaperOS 2.11.0 安装包](https://github.com/Joho6666/PaperOS/raw/refs/heads/main/dist/paperos-2.11.0.cindy)** · [插件源码](paperos/) · [测试](tests/)
+**[下载 PaperOS 2.11.0 安装包](https://github.com/Joho6666/PaperOS/raw/refs/heads/main/dist/paperos-2.11.0.cindy)** · [插件源码](paperos/) · [配套 Skills](skills/) · **[API 与环境配置指南](docs/CONFIGURATION.md)** · [测试](tests/)
 
 **[论文研究工作台 1.8.0](research/)** 是单独安装的配套插件。可按专业名称或代码查找研究方法、证据清单和底稿。[下载安装包](https://github.com/Joho6666/PaperOS/raw/refs/heads/main/dist/joho-research-1.8.0.cindy) · [下载 883 个本科专业对照表](https://github.com/Joho6666/PaperOS/raw/refs/heads/main/research/majors-2026.xlsx)
 
 ![自由画布中的写作和演示分支](docs/canvas.png)
 
+## 仓库目录结构
+
+- `paperos/`：**PaperOS 2.11.0** 插件源码（支持五大项目分类流程、双维分区隔离资料库、阶段产出自动归档、`proposal.py` 学校模板与具名引述门禁、`benchmark.py` 学位论文与中文范文核验）。
+- `skills/`：同步提供的三套核心 Skills（可直接放入 `~/.agents/skills/` 使用）：
+  - [skills/joho-thesis-writing](skills/joho-thesis-writing/)：中文毕业论文、开题报告与外文翻译全流程规则、多库文献验真脚本（`verify_refs.py`）、开题自动质检（`verify_proposal.py`）与 Word 交叉引用/脚注检查（`word_audit.py`、`link_refs.py`）。
+  - [skills/paperpass-humanizer](skills/paperpass-humanizer/)：中文学术文本五步去 AI 味 / 降 AIGC 流水线与文体统计基线工具（`metrics.py`、`rewrite.mjs`、`punct-fix.mjs`）。
+  - [skills/humanizer](skills/humanizer/)：通用去 AI 味写作规则集与结构自检包。
+- `docs/CONFIGURATION.md`：**完整配置指南**，涵盖插件保险库密钥（`zotero_api_key`、`originality_api_key`）、本机 Zotero 7 免密直连、OpenAlex/Crossref/DeepSeek 环境变量、Cindy 配套插件及 LibreOffice/字体环境。
+- `research/`：论文研究工作台 1.8.0 与 883 个本科专业指南。
+- `dist/`：已打包好的 `.cindy` 插件安装包。
+
 ## 快速使用
 
-需要 Cindy 0.1.174 或更高版本。在 Cindy 中导入下载的 .cindy 文件，启用插件，打开「论文工作台」。项目工作区支持按分类自动匹配流程模板（毕业论文 8 步、作业/实训/调研报告 4 步、开题/申报书 5 步、期刊论文 6 步、竞赛/汇报 5 步）、双维分区隔离资料库（作业报告与毕业论文互不串台）、阶段产出自动归档分类、拖拽上传和 Zotero 同步。单篇项目默认留在当前对话完成，按学校原表、真范文对标、文献验真、具名引述、去 AI 味与通用排版硬门禁执行。先用一条示例检查模型、文件输出和字体配置。
+需要 Cindy 0.1.174 或更高版本。在 Cindy 中导入下载的 `.cindy` 文件，启用插件，打开「论文工作台」。API、Zotero、字体与本机工具配置请先阅读 **[API 与环境配置指南](docs/CONFIGURATION.md)**。
+
+1. **按项目类型分流管理**：建项时区分 `毕业论文 / 学位论文`（8 步）、`作业 / 实训 / 调研报告`（4 步：需求分析→资料准备→文件完成→查重 AIGC 与交付）、`开题 / 申报书`（5 步）、`期刊论文`（6 步）与 `竞赛 / 汇报`（5 步），不同类型项目与资料库分区严格隔离、互不串台。
+2. **产出自动归档分类**：每次完成交付物并在阶段记录或调用 `project_knowledge(action="register_file")` 后，自动按项目分区与 13 类文件用途归档入库。
+3. **单篇优先当前对话**：单篇论文、开题或实训报告默认在当前对话完成，按学校原表、真范文对标、具名引述（`作者（年份）[n]`）、去 AI 味与排版门禁执行。
 
 每行一个题目，按「题目 | 文种 | 格式 | 单项要求」填写，也可以粘贴 Excel 中的四列。
 
@@ -19,8 +34,20 @@ PaperOS 是 [Cindy](https://github.com/makecindy/cindy) 的中文写作插件。
 
 - **快速批量**支持每批 1–40 个题目。同批共享附件，不同人员的私密材料请分批处理。
 - **自由画布**支持拖动、连线、分支汇合、暂停调度和失败节点重试。每个适用节点创建一个 Cindy 任务，并发可设为 1–4。多个任务会增加模型用量。跨任务读取产物受本机权限影响。
-- **学位论文对标**支持核对候选全文中的题名、作者、学校、年份和原文位置。检索依赖可用的搜索和浏览器工具。仅用附件时不联网检索。引用、研究结论和数据仍需作者核实。
+- **学位论文与范文对标**支持核对候选全文中的题名、作者、学校、年份、原文位置与评优证据，区分“中文开题/学位论文全文”与空白模板或简介。检索依赖可用的搜索和浏览器工具；仅用附件时不联网检索。引用、研究结论和数据仍需作者核实。
 - **审阅实验**位于 [experiments/revision_demo.py](experiments/revision_demo.py)。脚本生成模拟批注和修订，演示定位、留痕及修改清单。修改内容和意见映射为固定样例，尚未集成到插件。
+
+## 需要配置哪些 API？（摘要）
+
+详细配置步骤见 [docs/CONFIGURATION.md](docs/CONFIGURATION.md)：
+
+- **插件设置页（Cindy 安全保险库）**：
+  - `zotero_api_key`（可选）：仅同步 Zotero 云端库时需要；本机开启 Zotero 7（`127.0.0.1:23119`）或导入 `.bib/.ris` **免密钥**。
+  - `originality_api_key`（可选，付费）：仅在显式授权外部查重/AIGC 检测时调用 `api.originality.ai`；默认只做离线指纹登记与本地查重比对。
+- **配套 Skills 可选环境变量**：
+  - `~/.config/joho-thesis/config.env`：`OPENALEX_API_KEY`（可选，提高 OpenAlex 配额）、`CROSSREF_MAILTO`（进入 Crossref Polite Pool，免 Key）。
+  - `DEEPSEEK_API_KEY`（可选）：仅命令行运行 `skills/paperpass-humanizer/scripts/rewrite.mjs` / `punct-fix.mjs` 时需要。
+- **本机依赖与软件**：Python 3.10+（安装 `paperos/skills/paperos-writing/requirements.txt` 与 `skills/joho-thesis-writing/scripts/requirements.txt`）、LibreOffice（`.doc` 转 `.docx` 及 PDF 渲染检查）、常用中文字体（宋体/黑体/Times New Roman）。
 
 ## 隐私与检测
 
@@ -32,8 +59,9 @@ PaperOS 是 [Cindy](https://github.com/makecindy/cindy) 的中文写作插件。
 
     python3 -m venv .venv
     source .venv/bin/activate
-    python -m pip install -r paperos/skills/paperos-writing/requirements.txt playwright
+    python -m pip install -r paperos/skills/paperos-writing/requirements.txt -r skills/joho-thesis-writing/scripts/requirements.txt playwright
     python -m unittest discover -s tests
+    python -m unittest discover -s skills/joho-thesis-writing/tests
     python tests/roundtrip.py paperos/skills/paperos-writing
     python experiments/revision_demo.py
     for t in workflow graph side_scan side_shelf host_scan; do python tests/$t.py; done
