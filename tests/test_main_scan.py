@@ -15,4 +15,4 @@ class Bridge(unittest.TestCase):
    self.assertEqual(bridge.bridge(root,'merge','other')['items'][0]['status'],'review')
    data['ai_assisted_percent']=None;receipt.write_text(json.dumps(data));self.assertEqual(bridge.bridge(root,'merge','test')['items'][0]['status'],'review')
  def test_manifest(self):
-  g=json.loads(Path('paperos/ghost.json').read_text());self.assertEqual(g['setup']['requires'],[]);self.assertEqual(g['network']['hosts'],['api.originality.ai']);self.assertEqual(g['network']['secrets'][0]['inject']['header'],'X-OAI-API-KEY')
+  g=json.loads(Path('paperos/ghost.json').read_text());self.assertEqual(g['setup']['requires'],[]);self.assertEqual(g['network']['hosts'],['api.originality.ai','api.zotero.org','http://127.0.0.1:23119']);self.assertEqual(g['network']['secrets'][0]['inject']['header'],'X-OAI-API-KEY')

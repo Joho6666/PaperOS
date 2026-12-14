@@ -3,9 +3,9 @@
   "minCindyVersion": "0.1.174",
   "id": "paperos",
   "name": "PaperOS 论文工作台",
-  "description": "按可视化工作流批量制作中文论文、实践报告、项目材料和演示文稿。",
-  "whenToUse": "PaperOS 批量写课程论文、结课作业、实验与实训报告、实习材料、说明书、计划书、任务书、开题报告、总结、答辩 PPT，或查看可选类型与质量检查。 支持中文文献调研、比赛路演和挑战杯答辩。",
-  "version": "2.1.0",
+  "description": "论文专属项目空间与批量制作工作台：内置选题到答辩全流程进度、独立知识库文件与资料数据库，支持 AI 编排与协作。",
+  "whenToUse": "论文工作台 PaperOS。管理单篇论文项目、项目指令、选题到答辩进度用 project_workspace；存查论文知识库资料与笔记用 project_knowledge；从本机/云端 Zotero 或 BibTeX/RIS 导入文献用 zotero_sync；批量制作、画布、AI 编排用 production_board。按专业匹配研究技能用 resolve_research_skill。",
+  "version": "2.9.0",
   "kind": "chip",
   "entry": "main.js",
   "tools": [
@@ -19,7 +19,7 @@
     },
     {
       "name": "plan_batch",
-      "description": "为当前对话生成逐项写作与交付方案。每行用 题目 | 类型 | 格式 | 要求，格式用 Word、PPT、Word+PPT 等。由当前 Agent 按方案生成文件，不另建任务。",
+      "description": "为当前对话生成逐项写作与交付方案。每行用 题目 | 类型 | 格式 | 要求，格式用 Word、PPT、Word+PPT 等。由当前 Agent 按方案生成文件，不另建任务。 指定 project 可直接使用已保存项目，按需附带 lines，题目需一致。",
       "parameters": {
         "type": "object",
         "properties": {
@@ -47,7 +47,7 @@
           },
           "graph": {
             "type": "object",
-            "description": "只预检自由画布图，不创建任务",
+            "description": "预检自由画布，不创建任务。nodes 为 {id,kind,title,note,config?}，edges 为 [上游id,下游id] 数组。config 可选 enabled 布尔值，scope 为 all/WORD/PDF/PPT/EXCEL，items 为逗号分隔的题号，files 为 all/none，upstream 为 all/direct，output 交付要求，criteria 验收标准。p0、p1 等依次对应以下各类型参数，数字为上下限。{\"benchmark\": [[\"学位层次\", \"本科优先\", \"硕士优先\", \"不限层次\"], [\"对照重点\", \"章节结构\", \"研究方法\", \"变量与指标\", \"逐章对照\"]], \"source_research\": [[\"候选文献目标篇数\", 1, 200], [\"发表时间\", \"近三年\", \"近五年\", \"近十年\", \"不限年份\"], [\"来源偏好\", \"中文优先\", \"中英文兼顾\", \"英文优先\"], [\"检索关键词\"]], \"evidence\": [[\"引用格式\", \"GB/T 7714 顺序编码制\", \"GB/T 7714 著者出版年制\", \"APA 7\", \"IEEE\"], [\"核对重点\", \"逐条定位页码\", \"逐条核对 DOI 或链接\", \"论点与来源逐项对应\"]], \"outline\": [[\"一级章节数\", 1, 30], [\"提纲深度\", \"一级标题\", \"二级标题\", \"三级标题\"], [\"核心研究问题\"]], \"chapter_writing\": [[\"目标字数（每题）\", 100, 200000], [\"写作章节\"], [\"写作方式\", \"按提纲分章\", \"仅补充指定章节\", \"依据上游草稿修订\"]], \"slides\": [[\"目标页数（每题）\", 1, 150], [\"演讲时长（分钟）\", 1, 240], [\"展示场景\", \"开题答辩\", \"毕业答辩\", \"学术汇报\", \"竞赛路演\"], [\"讲稿形式\", \"逐页演讲备注\", \"独立讲稿\", \"逐页备注并附问答\"]], \"humanizer\": [[\"修改幅度\", \"仅校对错字与语病\", \"调整句式和段落衔接\", \"重组段落并保留论证\"], [\"保留术语\"]], \"render\": [[\"排版依据\", \"优先采用学校模板\", \"按上游定稿样式\", \"按指定格式规范\"], [\"模板文件名\"], [\"字体与版式要求\"]], \"audit\": [[\"复核重点\", \"逐页版面\", \"引用与参考文献\", \"图表及编号\", \"数据与单位一致性\"], [\"附加检查清单\"]], \"local_scan\": [[\"报告粒度\", \"按章节汇总\", \"逐段定位并列出来源\", \"按文档汇总\"], [\"重点比对范围\"]], \"external_scan\": [[\"报告整理\", \"按题目分别整理\", \"汇总并保留原报告\"], [\"报告备注\"]], \"custom\": [[\"处理目标\"], [\"执行方法\"], [\"结果形式\", \"文档\", \"表格\", \"结构化 JSON\", \"Markdown 清单\"]], \"charts\": [[\"图表类型\", \"柱状图\", \"折线图\", \"散点图\", \"箱线图\", \"三线表\", \"按数据选择\"], [\"图表数量\", 1, 50], [\"数据列及单位\"]], \"review\": [[\"复核视角\", \"导师审阅\", \"答辩委员\", \"方法与数据\", \"审稿人\"], [\"意见形式\", \"按章节列出\", \"按问题严重度排列\", \"逐项给出修改建议\"]], \"delivery\": [[\"整理方式\", \"按题号分目录\", \"按题号附文件索引\", \"按题号并另附压缩包\"], [\"文件命名规则\"]]}",
             "properties": {
               "nodes": {
                 "type": "array",
@@ -74,11 +74,12 @@
           "benchmark": {
             "type": "boolean",
             "description": "毕业论文默认先检索并核对相近本科或硕士论文全文。仅用附件时不联网。"
+          },
+          "project": {
+            "type": "string",
+            "description": "已保存的研究项目完整题名，可代替 lines；只读取该项目。"
           }
-        },
-        "required": [
-          "lines"
-        ]
+        }
       }
     },
     {
@@ -110,6 +111,1116 @@
           "batch",
           "id"
         ]
+      }
+    },
+    {
+      "name": "list_research_templates",
+      "description": "列出专业模板，提供 discipline 时返回该专业的研究示例、检索式、材料与排版建议。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "discipline": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "apply_research_template",
+      "description": "给已有项目应用专业研究模板，只创建提纲和数据字典骨架，不生成正文、数据或引用。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string"
+          },
+          "template": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "project"
+        ]
+      }
+    },
+    {
+      "name": "readiness_audit",
+      "description": "检查项目是否达到定稿准备条件，列出缺失来源、提纲、数据、格式、诚信和真实检测报告。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string"
+          },
+          "require_detection_report": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "project"
+        ]
+      }
+    },
+    {
+      "name": "export_research_packet",
+      "description": "导出项目研究包的结构化摘要、来源、提纲、数据字典、格式清单和检测登记，便于批量交接和备份。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "project"
+        ]
+      }
+    },
+    {
+      "name": "create_project",
+      "description": "创建合规论文研究项目。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "discipline": {
+            "type": "string"
+          },
+          "words": {
+            "type": "number"
+          },
+          "deadline": {
+            "type": "string"
+          },
+          "methods": {
+            "type": "string"
+          },
+          "degree": {
+            "type": "string",
+            "description": "论文层级，例如 本科毕业论文、硕士学位论文、期刊学术论文"
+          },
+          "instructions": {
+            "type": "string",
+            "description": "项目指令（学校格式要求、导师偏好、引用规范、去 AI 味要求等）"
+          },
+          "completed_until": {
+            "type": "string",
+            "description": "可选，标记已完成到的阶段 ID 或名称（如 topic/proposal/literature/design/draft/revision/polish_check），该阶段及之前自动标为已完成，下一阶段自动标为进行中。"
+          }
+        },
+        "required": [
+          "title"
+        ]
+      }
+    },
+    {
+      "name": "delete_project",
+      "description": "删除本机研究项目及其来源、提纲、数据字典、格式和检测登记。仅删除本插件本机数据。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ]
+      }
+    },
+    {
+      "name": "batch_create_projects",
+      "description": "批量创建独立研究项目，每个项目单独保存。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "projects": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "required": [
+          "projects"
+        ]
+      }
+    },
+    {
+      "name": "add_source",
+      "description": "添加可核验文献卡片，不生成虚假来源。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "authors": {
+            "type": "string"
+          },
+          "year": {
+            "type": "number"
+          },
+          "doi": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "project",
+          "title"
+        ]
+      }
+    },
+    {
+      "name": "create_outline",
+      "description": "保存章节、论点、证据和待办，供研究工作台使用。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "required": [
+          "project",
+          "items"
+        ]
+      }
+    },
+    {
+      "name": "add_data_dictionary",
+      "description": "保存数据变量、定义、编码和来源，不生成数据值。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string"
+          },
+          "variables": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "required": [
+          "project",
+          "variables"
+        ]
+      }
+    },
+    {
+      "name": "format_check",
+      "description": "生成学校论文格式检查清单。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string"
+          },
+          "style": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "project"
+        ]
+      }
+    },
+    {
+      "name": "import_detection_report",
+      "description": "登记用户从真实查重或 AIGC 服务取得的原始报告，不伪造检测结果。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string"
+          },
+          "provider": {
+            "type": "string"
+          },
+          "report_type": {
+            "type": "string",
+            "enum": [
+              "similarity",
+              "aigc"
+            ]
+          },
+          "score": {
+            "type": "number"
+          },
+          "report_url": {
+            "type": "string"
+          },
+          "report_date": {
+            "type": "string"
+          },
+          "draft_sha256": {
+            "type": "string",
+            "description": "本次稿件 SHA-256"
+          },
+          "task_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "project",
+          "provider",
+          "report_type",
+          "report_url",
+          "draft_sha256",
+          "report_date"
+        ]
+      }
+    },
+    {
+      "name": "integrity_check",
+      "description": "生成学术诚信检查清单，不伪造查重率或 AIGC 检测率。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "project",
+          "text"
+        ]
+      }
+    },
+    {
+      "name": "audit_sources",
+      "description": "审计项目文献卡片的 DOI/URL、作者、年份、重复题名和待核验状态。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "project"
+        ]
+      }
+    },
+    {
+      "name": "batch_status",
+      "description": "按项目汇总来源审计、提纲、数据字典、格式清单、诚信清单和真实检测报告登记状态。",
+      "parameters": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "import_sources",
+      "description": "按项目批量导入标准化候选卡，跳过重复 DOI 或同名记录，不自动确认原文。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "required": [
+          "project",
+          "sources"
+        ]
+      }
+    },
+    {
+      "name": "register_detection_adapter",
+      "description": "登记用户有授权的真实查重或 AIGC 服务适配器配置，不保存密钥、不自动发送论文内容。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "report_type": {
+            "type": "string",
+            "enum": [
+              "similarity",
+              "aigc"
+            ]
+          },
+          "submit_url": {
+            "type": "string"
+          },
+          "status_url": {
+            "type": "string"
+          },
+          "auth_mode": {
+            "type": "string",
+            "enum": [
+              "host_secret",
+              "oauth",
+              "none"
+            ]
+          },
+          "privacy_note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "report_type",
+          "submit_url",
+          "auth_mode",
+          "privacy_note"
+        ]
+      }
+    },
+    {
+      "name": "prepare_browser_detection",
+      "description": "根据已登记浏览器检测任务生成 Ego Lite 执行计划，明确登录、文件、确认、报告回写和停止条件。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string"
+          },
+          "task_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "project",
+          "task_id"
+        ]
+      }
+    },
+    {
+      "name": "queue_browser_detection",
+      "description": "登记待由 Ego Lite 浏览器执行的真实查重或 AIGC 检测任务，不保存账号密码。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string"
+          },
+          "platform": {
+            "type": "string"
+          },
+          "report_type": {
+            "type": "string",
+            "enum": [
+              "similarity",
+              "aigc"
+            ]
+          },
+          "file_name": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "draft_sha256": {
+            "type": "string",
+            "description": "本次稿件 SHA-256"
+          }
+        },
+        "required": [
+          "project",
+          "platform",
+          "report_type",
+          "file_name",
+          "draft_sha256"
+        ]
+      }
+    },
+    {
+      "name": "detection_status",
+      "description": "查看查重或 AIGC 检测服务是否已配置。未配置时只返回待接入状态，不生成检测结果。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "provider": {
+            "type": "string"
+          },
+          "report_type": {
+            "type": "string",
+            "enum": [
+              "similarity",
+              "aigc"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "batch_summary",
+      "description": "汇总多个研究项目的来源、提纲、数据和待办状态。",
+      "parameters": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "batch_readiness",
+      "description": "一次审计所有项目，返回缺项和待复核状态。默认分别要求查重及 AIGC 报告。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "require_detection_report": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    {
+      "name": "plan_literature_search",
+      "description": "根据项目和公开检索词生成学术套件的 Crossref 检索请求清单。未给检索词时返回专业示例，不联网。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "jobs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "project": {
+                  "type": "string"
+                },
+                "queries": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "project"
+              ]
+            }
+          },
+          "limit": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "jobs"
+        ]
+      }
+    },
+    {
+      "name": "register_manuscript",
+      "description": "登记当前稿件的文件名和本地 SHA-256，换稿后原报告不再计入当前版本。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string"
+          },
+          "file_name": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "project",
+          "file_name",
+          "sha256"
+        ]
+      }
+    },
+    {
+      "name": "browser_detection_progress",
+      "description": "只读查询本机检测任务及恢复步骤。可按项目或任务筛选，未指定则汇总全部。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string"
+          },
+          "task_id": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "update_browser_detection",
+      "description": "更新本地任务记录，不操作浏览器。提交前暂停或恢复，单次提交前先登记 begin，结果不明用 uncertain，核实受理后用 accept。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string"
+          },
+          "task_id": {
+            "type": "string"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "pause",
+              "resume",
+              "begin",
+              "uncertain",
+              "accept"
+            ]
+          },
+          "revision": {
+            "type": "integer"
+          },
+          "draft_sha256": {
+            "type": "string"
+          },
+          "file_name": {
+            "type": "string"
+          },
+          "confirmed": {
+            "type": "boolean",
+            "description": "仅在用户明确授权且实际核对平台、文件、费用后填写"
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "login",
+              "permission",
+              "payment",
+              "file",
+              "page",
+              "network",
+              "timeout",
+              "interrupted"
+            ]
+          },
+          "platform_id": {
+            "type": "string",
+            "description": "仅填平台回执任务号"
+          },
+          "limit": {
+            "type": "number"
+          },
+          "origin": {
+            "type": "string",
+            "description": "本次浏览器页面的实际 HTTPS origin"
+          },
+          "fee_fen": {
+            "type": "integer",
+            "description": "实际应付人民币分，已确认免费才填 0"
+          },
+          "payment_confirmed": {
+            "type": "boolean",
+            "description": "本次费用已获用户明确授权"
+          }
+        },
+        "required": [
+          "project",
+          "task_id",
+          "revision",
+          "draft_sha256",
+          "action"
+        ]
+      }
+    },
+    {
+      "name": "detection_catalog",
+      "description": "查看七个平台的查重与 AIGC 入口、费用分类及来源。",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "set_detection_policy",
+      "description": "替换项目检测规则。只提交选中的检测项，limit 为百分比。达到或超过上限需要修改。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "similarity": {
+            "type": "object",
+            "properties": {
+              "platform": {
+                "type": "string"
+              },
+              "limit": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "platform",
+              "limit"
+            ]
+          },
+          "aigc": {
+            "type": "object",
+            "properties": {
+              "platform": {
+                "type": "string"
+              },
+              "limit": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "platform",
+              "limit"
+            ]
+          },
+          "project": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "project"
+        ]
+      }
+    },
+    {
+      "name": "detection_review",
+      "description": "查看原报告复核状态、比例与修改事项。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "project"
+        ]
+      }
+    },
+    {
+      "name": "resolve_research_skill",
+      "description": "按项目或专业准确匹配独立 Skill，读取操作说明、专业知识库、底稿字段和可追溯资料。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string"
+          },
+          "discipline": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "search_research_majors",
+      "description": "按 2026 本科专业名、代码、专业类或门类搜索，每页 30 项，offset 从 0 起。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "offset": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    {
+      "name": "production_board",
+      "description": "AI 管理批量制作。preview 仅预检，create 按题目自动分流并存入 AI 批次，不执行。list 列出 AI 批次和已保存模板，read 取详情，fromId 复用流程。start 仅在用户明确要求执行该批并允许消耗模型额度时传 confirm=true，按 ID 防重复，不上传附件、不授权外部检测。status 查看逐题进度。 list 同时返回当前本机画布。可以用 canvasId 从旧画布复用步骤。",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "action"
+        ],
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "preview",
+              "create",
+              "read",
+              "list",
+              "start",
+              "status"
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "fromId": {
+            "type": "string"
+          },
+          "template": {
+            "type": "string"
+          },
+          "lines": {
+            "type": "string",
+            "description": "1 至 40 行，每行题目 | 文种 | 格式 | 要求。复用时重新传入题目。"
+          },
+          "research": {
+            "type": "string",
+            "enum": [
+              "standard",
+              "deep",
+              "local"
+            ],
+            "description": "常规中文调研、深入调研或仅用所附资料"
+          },
+          "requirements": {
+            "type": "string"
+          },
+          "benchmark": {
+            "type": "boolean"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "settings": {
+            "type": "object",
+            "description": "按节点 ID 传 config 参数。默认流程 ID 即 kind，先 preview 获取。"
+          },
+          "graph": {
+            "type": "object",
+            "description": "预检自由画布，不创建任务。nodes 为 {id,kind,title,note,config?}，edges 为 [上游id,下游id] 数组。config 可选 enabled 布尔值，scope 为 all/WORD/PDF/PPT/EXCEL，items 为逗号分隔的题号，files 为 all/none，upstream 为 all/direct，output 交付要求，criteria 验收标准。p0、p1 等依次对应以下各类型参数，数字为上下限。{\"benchmark\": [[\"学位层次\", \"本科优先\", \"硕士优先\", \"不限层次\"], [\"对照重点\", \"章节结构\", \"研究方法\", \"变量与指标\", \"逐章对照\"]], \"source_research\": [[\"候选文献目标篇数\", 1, 200], [\"发表时间\", \"近三年\", \"近五年\", \"近十年\", \"不限年份\"], [\"来源偏好\", \"中文优先\", \"中英文兼顾\", \"英文优先\"], [\"检索关键词\"]], \"evidence\": [[\"引用格式\", \"GB/T 7714 顺序编码制\", \"GB/T 7714 著者出版年制\", \"APA 7\", \"IEEE\"], [\"核对重点\", \"逐条定位页码\", \"逐条核对 DOI 或链接\", \"论点与来源逐项对应\"]], \"outline\": [[\"一级章节数\", 1, 30], [\"提纲深度\", \"一级标题\", \"二级标题\", \"三级标题\"], [\"核心研究问题\"]], \"chapter_writing\": [[\"目标字数（每题）\", 100, 200000], [\"写作章节\"], [\"写作方式\", \"按提纲分章\", \"仅补充指定章节\", \"依据上游草稿修订\"]], \"slides\": [[\"目标页数（每题）\", 1, 150], [\"演讲时长（分钟）\", 1, 240], [\"展示场景\", \"开题答辩\", \"毕业答辩\", \"学术汇报\", \"竞赛路演\"], [\"讲稿形式\", \"逐页演讲备注\", \"独立讲稿\", \"逐页备注并附问答\"]], \"humanizer\": [[\"修改幅度\", \"仅校对错字与语病\", \"调整句式和段落衔接\", \"重组段落并保留论证\"], [\"保留术语\"]], \"render\": [[\"排版依据\", \"优先采用学校模板\", \"按上游定稿样式\", \"按指定格式规范\"], [\"模板文件名\"], [\"字体与版式要求\"]], \"audit\": [[\"复核重点\", \"逐页版面\", \"引用与参考文献\", \"图表及编号\", \"数据与单位一致性\"], [\"附加检查清单\"]], \"local_scan\": [[\"报告粒度\", \"按章节汇总\", \"逐段定位并列出来源\", \"按文档汇总\"], [\"重点比对范围\"]], \"external_scan\": [[\"报告整理\", \"按题目分别整理\", \"汇总并保留原报告\"], [\"报告备注\"]], \"custom\": [[\"处理目标\"], [\"执行方法\"], [\"结果形式\", \"文档\", \"表格\", \"结构化 JSON\", \"Markdown 清单\"]], \"charts\": [[\"图表类型\", \"柱状图\", \"折线图\", \"散点图\", \"箱线图\", \"三线表\", \"按数据选择\"], [\"图表数量\", 1, 50], [\"数据列及单位\"]], \"review\": [[\"复核视角\", \"导师审阅\", \"答辩委员\", \"方法与数据\", \"审稿人\"], [\"意见形式\", \"按章节列出\", \"按问题严重度排列\", \"逐项给出修改建议\"]], \"delivery\": [[\"整理方式\", \"按题号分目录\", \"按题号附文件索引\", \"按题号并另附压缩包\"], [\"文件命名规则\"]]}",
+            "properties": {
+              "nodes": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              },
+              "edges": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "limit": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 4
+              }
+            }
+          },
+          "confirm": {
+            "type": "boolean"
+          },
+          "canvasId": {
+            "type": "string",
+            "description": "list 返回的本机画布 ID。read 只读该画布流程，preview/create 仅复用流程，须传新题目。"
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "Word",
+              "Word+PPT",
+              "PPT",
+              "Word+PDF",
+              "Word+PPT+PDF",
+              "PDF",
+              "Excel",
+              "Word+Excel+PPT"
+            ]
+          },
+          "type": {
+            "type": "string",
+            "description": "默认文种，例如毕业论文、开题报告或课程论文"
+          },
+          "project": {
+            "type": "string",
+            "description": "可选，关联已保存论文项目完整题名，自动注入项目指令、当前进度、知识库笔记、文献、提纲与数据字典。"
+          }
+        }
+      }
+    },
+    {
+      "name": "project_workspace",
+      "description": "管理单篇论文项目空间（类似 ChatGPT Projects）：查看项目总览与完成度、设置项目指令与写作规范、更新选题到答辩 8 阶段进度、自定义阶段、记录进度更新日志，或生成当前阶段的写作交接参数。",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "action"
+        ],
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "list",
+              "overview",
+              "update_project",
+              "update_stage",
+              "add_stage",
+              "remove_stage",
+              "log_progress",
+              "stage_handoff"
+            ],
+            "description": "list 列出所有论文项目及进度；overview 读取单项目全貌；update_project 更新项目指令与基本信息；update_stage 更新阶段状态/备注/交付物；add_stage/remove_stage 维护自定义阶段；log_progress 追加进度日志；stage_handoff 生成当前阶段写作参数。"
+          },
+          "project": {
+            "type": "string",
+            "description": "论文项目完整题名（除 list 外必填）"
+          },
+          "new_title": {
+            "type": "string",
+            "description": "update_project 重命名题目时填写"
+          },
+          "discipline": {
+            "type": "string"
+          },
+          "degree": {
+            "type": "string",
+            "description": "论文层级，例如 本科毕业论文、硕士学位论文、期刊学术论文"
+          },
+          "words": {
+            "type": "integer"
+          },
+          "deadline": {
+            "type": "string"
+          },
+          "methods": {
+            "type": "string"
+          },
+          "degree": {
+            "type": "string",
+            "description": "论文层级，例如 本科毕业论文、硕士学位论文、期刊学术论文"
+          },
+          "instructions": {
+            "type": "string",
+            "description": "项目指令（学校格式要求、导师偏好、引用规范、去 AI 味要求等）"
+          },
+          "completed_until": {
+            "type": "string",
+            "description": "可选，标记已完成到的阶段 ID 或名称（如 topic/proposal/literature/design/draft/revision/polish_check），该阶段及之前自动标为已完成，下一阶段自动标为进行中。"
+          },
+          "instructions": {
+            "type": "string",
+            "description": "项目全局指令与规范（学校格式、导师偏好、引用风格、禁止事项等），关联写作时自动带入"
+          },
+          "stage_id": {
+            "type": "string",
+            "description": "阶段 ID，默认包含 topic / proposal / literature / design / draft / revision / polish_check / defense"
+          },
+          "stage_name": {
+            "type": "string",
+            "description": "阶段名称（update_stage 可按名称匹配；add_stage 必填）"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "todo",
+              "doing",
+              "done"
+            ],
+            "description": "阶段状态：todo 待开始、doing 进行中、done 已完成"
+          },
+          "note": {
+            "type": "string",
+            "description": "阶段进展备注或要求"
+          },
+          "deliverables": {
+            "type": "string",
+            "description": "本阶段交付物或产出记录"
+          },
+          "desc": {
+            "type": "string",
+            "description": "阶段说明"
+          },
+          "type": {
+            "type": "string",
+            "description": "add_stage 时建议的默认文种"
+          },
+          "format": {
+            "type": "string",
+            "description": "add_stage 时建议的默认输出格式，如 Word、Word+PPT、PPT"
+          },
+          "text": {
+            "type": "string",
+            "description": "log_progress 的进度动态说明"
+          },
+          "log_text": {
+            "type": "string",
+            "description": "update_stage 时可选的自定义日志内容"
+          }
+        }
+      }
+    },
+    {
+      "name": "project_knowledge",
+      "description": "管理论文专属知识库与资料数据库：按分类/标签/关键词列出资料与文件、增删改查结构化知识卡片（导师意见、数据口径、案例素材、答辩问答等）、维护已上传文件的分类与摘录，或跨知识卡片、文件库、文献、提纲、数据字典和进度日志做一站式全文搜索。",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "action"
+        ],
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "list",
+              "search",
+              "add_note",
+              "read_note",
+              "update_note",
+              "delete_note",
+              "update_file_meta"
+            ]
+          },
+          "project": {
+            "type": "string",
+            "description": "论文项目完整题名（search 时可省略以跨全部项目检索）"
+          },
+          "query": {
+            "type": "string",
+            "description": "检索关键词"
+          },
+          "category": {
+            "type": "string",
+            "description": "知识卡片分类（导师意见/核心观点/数据与方法/案例资料/写作规范/答辩问答/阶段记录/其他）或文件分类（格式模板/开题报告/任务书 / 计划书/参考范文/参考文献原文/初稿 / 修订稿/数据与图表/导师批注/答辩材料/其他资料）"
+          },
+          "tag": {
+            "type": "string",
+            "description": "按单个标签筛选"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "标签数组"
+          },
+          "types": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "note",
+                "file",
+                "source",
+                "outline",
+                "data",
+                "log"
+              ]
+            },
+            "description": "search 时限定检索的数据库表类型"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "note_id": {
+            "type": "string"
+          },
+          "file_id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string",
+            "description": "知识卡片正文内容"
+          },
+          "source_ref": {
+            "type": "string",
+            "description": "出处、页码或对应文件"
+          },
+          "pinned": {
+            "type": "boolean",
+            "description": "置顶后会优先注入 AI 写作上下文"
+          },
+          "note": {
+            "type": "string",
+            "description": "update_file_meta 时更新文件说明备注"
+          },
+          "excerpt": {
+            "type": "string",
+            "description": "update_file_meta 时补充或更新文件核心摘录"
+          }
+        }
+      }
+    },
+    {
+      "name": "zotero_sync",
+      "description": "连接本机 Zotero 7（127.0.0.1:23119）或 Zotero 云端 API，或直接解析 BibTeX/RIS/CSL-JSON 文本，将真实文献题录去重导入指定论文项目的文献库。",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "action"
+        ],
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "status",
+              "collections",
+              "import",
+              "parse_import"
+            ],
+            "description": "status 检查本机与云端 Zotero 可用性；collections 列出 Zotero 集合；import 拉取 Zotero 集合或检索词文献入库；parse_import 解析 BibTeX/RIS/CSL-JSON 文本入库。"
+          },
+          "project": {
+            "type": "string",
+            "description": "目标论文项目完整题名（import / parse_import 必填）"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "local",
+              "cloud"
+            ],
+            "description": "auto 优先本机 Zotero 7，不可用时回退云端；local 仅本机；cloud 仅云端"
+          },
+          "collection_key": {
+            "type": "string",
+            "description": "可选，Zotero 集合 key（来自 collections 返回）"
+          },
+          "query": {
+            "type": "string",
+            "description": "可选，Zotero 关键词筛选"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "content": {
+            "type": "string",
+            "description": "parse_import 时传入的 BibTeX、RIS 或 CSL-JSON 文本内容"
+          },
+          "filename": {
+            "type": "string",
+            "description": "parse_import 时可选文件名提示（如 refs.bib / refs.ris / refs.json）"
+          }
+        }
       }
     }
   ],
@@ -151,7 +1262,9 @@
   "settingsHtml": "settings.html",
   "network": {
     "hosts": [
-      "api.originality.ai"
+      "api.originality.ai",
+      "api.zotero.org",
+      "http://127.0.0.1:23119"
     ],
     "secrets": [
       {
@@ -165,10 +1278,24 @@
             "api.originality.ai"
           ]
         }
+      },
+      {
+        "key": "zotero_api_key",
+        "label": "Zotero API Key",
+        "hint": "可选。用于从 Zotero 云端同步文献集合与题录（本机 Zotero 7 开启本地通信时免密钥）。密钥由 Cindy 加密保管。",
+        "inject": {
+          "header": "Zotero-API-Key",
+          "format": "{value}",
+          "hosts": [
+            "api.zotero.org"
+          ]
+        }
       }
     ]
   },
   "setup": {
     "requires": []
-  }
+  },
+  "command": "论文研究",
+  "releaseNotes": "建立统一的论文文件分类管理系统：批量写作、我的资料库与研究项目全面支持拖拽上传，按「格式模板 / 开题报告 / 任务书与计划书 / 参考范文 / 参考文献原文 / 初稿修订稿 / 数据图表 / 导师批注 / 答辩材料」自动分组管理，提供关键材料齐备度视图，并自动将文件分类清单注入 AI 写作指令。"
 }
