@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 3,
+  "minCindyVersion": "0.1.174",
+  "id": "paperos",
+  "name": "PaperOS 论文工作台",
+  "description": "按可视化工作流批量制作中文论文、实践报告、项目材料和演示文稿。",
+  "whenToUse": "PaperOS 批量写课程论文、结课作业、实验与实训报告、实习材料、说明书、计划书、任务书、开题报告、总结、答辩 PPT，或查看可选类型与质量检查。 支持中文文献调研、比赛路演和挑战杯答辩。",
+  "version": "2.1.0",
+  "kind": "chip",
+  "entry": "main.js",
+  "tools": [
+    {
+      "name": "catalog",
+      "description": "查看 PaperOS 的文种目录和质检技能。",
+      "parameters": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "plan_batch",
+      "description": "为当前对话生成逐项写作与交付方案。每行用 题目 | 类型 | 格式 | 要求，格式用 Word、PPT、Word+PPT 等。由当前 Agent 按方案生成文件，不另建任务。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "lines": {
+            "type": "string"
+          },
+          "requirements": {
+            "type": "string"
+          },
+          "research": {
+            "type": "string",
+            "enum": [
+              "standard",
+              "deep",
+              "local"
+            ],
+            "description": "常规中文调研、深入调研或仅用所附资料"
+          },
+          "workflow": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "有序节点，按格式自动分支。省略使用默认流程。"
+          },
+          "graph": {
+            "type": "object",
+            "description": "只预检自由画布图，不创建任务",
+            "properties": {
+              "nodes": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              },
+              "edges": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "limit": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 4
+              }
+            }
+          },
+          "benchmark": {
+            "type": "boolean",
+            "description": "毕业论文默认先检索并核对相近本科或硕士论文全文。仅用附件时不联网。"
+          }
+        },
+        "required": [
+          "lines"
+        ]
+      }
+    },
+    {
+      "name": "runtime_check",
+      "description": "只读检查插件的 Cindy 任务和附件能力，不创建任务。",
+      "parameters": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "external_scan",
+      "description": "在用户已明确授权且已配置 Originality.ai 密钥时，提交一份已验收正文。返回原始平台的查重和 AI 指标摘要，不提交未验收文件，不把缺失结果写成零。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "batch": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "dryRun": {
+            "type": "boolean",
+            "description": "true 仅核对已准备的文稿和请求大小，不联网、不扣费"
+          }
+        },
+        "required": [
+          "batch",
+          "id"
+        ]
+      }
+    }
+  ],
+  "mainView": {
+    "title": "论文工作台",
+    "icon": "folder",
+    "html": "index.html",
+    "open": "sidebar",
+    "side": "right"
+  },
+  "agent": {
+    "tasks": true
+  },
+  "skill": {
+    "items": [
+      {
+        "name": "paperos-sources",
+        "dir": "skills/paperos-sources",
+        "description": "PaperOS 批次的资料分组、事实核验与引用追踪。"
+      },
+      {
+        "name": "paperos-writing",
+        "dir": "skills/paperos-writing",
+        "description": "PaperOS 撰写课程、实训、毕业与项目文档，按原始材料和指定模板组织正文。"
+      },
+      {
+        "name": "paperos-slides",
+        "dir": "skills/paperos-slides",
+        "description": "PaperOS 制作可编辑的答辩、开题、课程汇报和路演 PPTX。"
+      },
+      {
+        "name": "paperos-audit",
+        "dir": "skills/paperos-audit",
+        "description": "PaperOS 核验 Word、PPT、PDF 与表格交付文件并生成逐项检查记录。"
+      }
+    ]
+  },
+  "icon": "assets/icon.png",
+  "settingsHtml": "settings.html",
+  "network": {
+    "hosts": [
+      "api.originality.ai"
+    ],
+    "secrets": [
+      {
+        "key": "originality_api_key",
+        "label": "Originality.ai API key",
+        "hint": "仅用于用户主动确认的查重与 AI 检测请求。密钥由 Cindy 加密保管。",
+        "inject": {
+          "header": "X-OAI-API-KEY",
+          "format": "{value}",
+          "hosts": [
+            "api.originality.ai"
+          ]
+        }
+      }
+    ]
+  },
+  "setup": {
+    "requires": []
+  }
+}

@@ -1,0 +1,40 @@
+<!doctype html><html lang=zh-CN><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel=stylesheet href="style.css"></head><body><main>
+<header><b>PaperOS</b><span>论文工作台</span><a href="#history">批次记录 ↓</a></header>
+<h1>新建批次</h1><p>每行一个题目。快速批量共用一个任务，自由画布按节点分别执行。</p>
+<div id="modes"><button id="quick" aria-pressed="true">快速批量</button><button id="free" aria-pressed="false">自由画布</button></div>
+<article id="board" hidden>
+<div class="row"><strong>工作流画布</strong><button id="expand">展开</button><button id="newGraph">新画布</button><button id="thesisGraph">毕业论文</button><button id="exampleGraph">并行示例</button></div>
+<div class="gtools"><select id="gPick" aria-label="载入流程"></select><input id="gName" maxlength="32" placeholder="流程名"><button id="gSave">保存</button></div>
+<div class="gtools"><select id="gType" aria-label="节点类型"></select><button id="gAdd">＋ 节点</button><label>并发 <select id="gLimit"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label></div>
+<div class="row"><button id="minus">－</button><button id="fit">适应</button><button id="plus">＋</button><span id="scale"></span><button id="undo">撤销</button></div>
+<div id="viewport"><div id="world"><svg id="wires" xmlns="http://www.w3.org/2000/svg"></svg><div id="cards"></div></div></div>
+<small id="gHint" role="status"></small>
+<div id="gEdit" hidden><div class="gtools"><input id="gTitle" maxlength="36" aria-label="节点名称"><button id="gDelete">移除节点</button></div><textarea id="gNote" maxlength="500" rows="2" placeholder="本节点要做什么，交给下游哪些文件？"></textarea><div id="inputs"></div></div>
+<p>拖空白处平移。点右侧端口再点目标左端口连线，点线删除。每个适用节点创建一个 Cindy 任务，处理整批匹配题目，可能增加额度消耗。附件发送给各节点并暂存本机，成功后清除缓存。仅添加所需资料。</p>
+</article><div id="liveRuns"></div>
+<article class="wf"><div class="row"><strong>工作流</strong><button id="workflowSave">保存流程</button><button id="workflowReset">恢复默认</button></div>
+<div class="fields"><label>选择流程<select id="wfPick"></select></label><label>另存或更新同名流程<input id="wfName" maxlength="32" placeholder="流程名称"></label></div>
+<p>拖动或点箭头调整顺序，点节点填写要求。每题按输出格式自动分支。</p>
+<div id="workflowCanvas" aria-label="工作流节点"></div>
+<div id="inspector" hidden><label><b id="wfLabel"></b><textarea id="wfNote" rows=2 maxlength=180 placeholder="仅此节点的要求，如对照三种研究方法"></textarea></label></div>
+<div class="row"><select id="workflowAdd" aria-label="选择节点"></select><button id="workflowAddBtn">＋ 添加</button></div><small id="workflowState" role="status"></small></article>
+<section><article><div class=row><strong>制作清单</strong><button id=sample>填入示例</button><label class=link>导入 TXT / TSV<input hidden type=file id=importer accept=".txt,.tsv"></label></div>
+<textarea id=lines rows=8 placeholder="直接输入题目，或从 Excel 粘贴四列&#10;题目 | 类型 | 格式 | 单项要求&#10;&#10;库存周转分析 | 开题报告 | Word+PPT | 8 页演示&#10;门店盘点 | 实训报告 | Word | 约 1500 字"></textarea>
+<div class=fields><label>默认类型<select id=kind></select></label><label>默认输出<select id=format><option>Word</option><option>Word+PPT</option><option>PPT</option><option>Word+PDF</option><option>Word+PPT+PDF</option><option>PDF</option><option>Excel</option><option>Word+Excel+PPT</option></select></label></div><p>单行设置优先。演示文稿类默认输出 PPT，可在第三列指定组合。</p>
+<label>参考资料<select id=research><option value=standard>中文优先 · 常规调研</option><option value=deep>深入调研 · 追踪文献与方法</option><option value=local>仅用所附资料 · 不联网检索</option></select></label><p id=researchHint>按题查阅公开资料，附文献与方法对照表。检索只用脱敏关键词。</p>
+<label><input type="checkbox" id="benchmark" checked> 毕业论文先找相近学位论文</label><p>仅用于毕业或学位论文的 Word、PDF 正文。优先中文本科或硕士全文，附逐章对照表。仅用附件时不联网。找不到全文时保留研究设计，标明待补。</p>
+<label>共用要求<textarea rows=3 id=req placeholder="学校、专业、字数、模板文件名、引用规则、PPT 页数…"></textarea></label>
+<details id=shelfBox><summary>我的资料库　<span id=shelfCount></span></summary>
+<p>仅在本机保存主动导入的副本。勾选后才会发给本批任务。原文件更新后请重新导入并选择新版本。请另存原件，移除副本不会删除已提交的附件。</p>
+<label class=upload>导入常用资料<input id=saveBooks type=file multiple hidden disabled accept=".pdf,.docx,.pptx,.xlsx,.txt,.md,.csv,.tsv"></label>
+<input type=search id=findBook placeholder="按文件名搜索" aria-label="搜索资料库"><small id=shelfHint>读取中…</small><div id=books></div></details>
+<label class=upload>＋ 添加模板与资料<input type=file multiple id=files hidden></label><div id=attached></div><p>一次选择多份文件，建议用题目编号命名。不同人员的私密材料请分批提交。</p>
+</article><aside><article><strong>批次预览</strong><div id=preview></div><div class=bar></div><strong>实际执行节点</strong><div id=steps></div><div class=bar></div><strong>查重与 AI 检测</strong>
+<p>每批自动做本地正文比对。比对范围为本批文稿与已导入资料。</p>
+<label><input type=checkbox id=external> 额外送检 Originality.ai</label>
+<div id=consent hidden><p>把通过验收的 Word 或 PDF 正文发给 Originality.ai，可能含个人信息。授权有效期 24 小时。需要单独的 API 账户，按平台计费，可能触发账户自动充值。请求关闭报告保存。中文覆盖和评分标准以平台为准。</p>
+<label>本批最多请求数（非金额上限）<input type=number id=maximum min=1 max=40 value=1></label>
+<label><input type=checkbox id=authorize> 我有权发送这些正文，同意本批上传和扣费</label></div>
+<p>生成使用 Cindy 当前任务配置，可能消耗模型额度。资料不足时标注待补，结果仍需复核。</p><button id=start disabled>开始批量生成</button><div id=notice role=status></div></article></aside></section>
+<details><summary id=count>查看文种库</summary><div id=library></div></details><h2 id=history>批次记录</h2><button id=refresh>刷新进度</button><div id=runs></div><p>仅保留最近 40 个批次入口。产物和完整对话请在对应 Cindy 任务内查看。</p>
+</main><script src="ui.js"></script><script src="shelf.js"></script><script src="board.js"></script></body></html>
