@@ -43,7 +43,9 @@ description: PaperOS 批次的资料分组、事实核验与引用追踪。
 
 逐题记录阅读范围。核对封面、目录、方法章节、原始图表和结论，比较现有材料能否支持同类方法。按对象、问题、方法分别评 0（不相关）、1（部分可比）、2（直接可比）。写出依据，不能为凑主参考抬分。不要把学位论文里的期刊引用直接当作已读原文。公开 PDF 用 pypdf 读取，扫描件需先核对 OCR。把可用原文保存在本任务 candidates.json 同级或子目录。不要把他人全文打包交付。
 
-candidates.json 为数组。每项包含 id、title（与任务完全一致）、queries（实际脱敏检索词数组）、candidates（候选数组）。候选的 title、author、school、degree（本科或硕士）、year（字符串）、url（原文链接或“本地附件”）、level（全文、摘要、目录或搜索片段）按实际填写。全文候选另填 file（相对路径）、question、method、boundary、why、fit（键为对象、问题、方法的整数评分）、parts 数组。每条 parts 包含 kind、location（PDF 从页1计，DOCX 从段1计，纯文本从行1计）、anchor（所在页可定位的 5–65 字短语）、use（本题章节怎样采用或调整）、need（本题所需的一手证据）。至少分别核对方法、分析和局限，优先加上流程图、数据表、访谈或附录。脚本按评分、问题匹配和年份排序，评分来自阅读判断。
+candidates.json 为数组。每项包含 id、title（与任务完全一致）、queries（实际脱敏检索词数组）、candidates（候选数组）以及可选 exemplars（同专业开题范文、学校模板、工程提案与往届优秀毕设展示数组）。候选的 title、author、school、degree（本科或硕士）、year（字符串）、url（原文链接或“本地附件”）、level（全文、摘要、目录或搜索片段）按实际填写。封面以图片形式呈现校徽时，benchmark.py 在首页未命中 school 会自动回检文末履历/致谢及正文，并在对照卡片标注 `school_location`。全文候选另填 file（相对路径）、question、method、boundary、why、fit（键为对象、问题、方法的整数评分）、parts 数组。每条 parts 包含 kind、location（PDF 从页1计，DOCX 从段1计，纯文本从行1计）、anchor（所在页可定位的 5–65 字短语）、use（本题章节怎样采用或调整）、need（本题所需的一手证据）。至少分别核对方法、分析和局限，优先加上流程图、数据表、访谈或附录。脚本按评分、问题匹配和年份排序，评分来自阅读判断。
+
+exemplars 每项须填写 title、kind（学校模板/中文开题全文/开题全文/英文工程提案/高校写作指南/优秀毕设展示/往届范文）、level（全文/模板/展示简介）、award_evidence（明确评优/公开样例无评优证明）、url、borrow（可借鉴写法）、limit（局限与边界），本地全文可附 file 与 anchor 供哈希及短语校验。严禁把无评优证明的普通公开样例称作“校级优秀范文”，也不得以空白模板、展示简介或英文提案替代中文开题范文。
 
     python3 -B benchmark.py plan.json candidates.json 交付
 

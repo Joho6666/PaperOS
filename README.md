@@ -2,7 +2,7 @@
 
 PaperOS 是 [Cindy](https://github.com/makecindy/cindy) 的中文写作插件。输入题目、文种和交付格式后，可以在一个任务里批量处理，也可以把调研、写作、演示和验收拆成独立节点。
 
-**[下载 PaperOS 2.9.0 安装包](https://github.com/Joho6666/PaperOS/raw/refs/heads/main/dist/paperos-2.9.0.cindy)** · [插件源码](paperos/) · [测试](tests/)
+**[下载 PaperOS 2.11.0 安装包](https://github.com/Joho6666/PaperOS/raw/refs/heads/main/dist/paperos-2.11.0.cindy)** · [插件源码](paperos/) · [测试](tests/)
 
 **[论文研究工作台 1.8.0](research/)** 是单独安装的配套插件。可按专业名称或代码查找研究方法、证据清单和底稿。[下载安装包](https://github.com/Joho6666/PaperOS/raw/refs/heads/main/dist/joho-research-1.8.0.cindy) · [下载 883 个本科专业对照表](https://github.com/Joho6666/PaperOS/raw/refs/heads/main/research/majors-2026.xlsx)
 
@@ -10,7 +10,7 @@ PaperOS 是 [Cindy](https://github.com/makecindy/cindy) 的中文写作插件。
 
 ## 快速使用
 
-需要 Cindy 0.1.174 或更高版本。在 Cindy 中导入下载的 .cindy 文件，启用插件，打开「论文工作台」。项目工作区支持从选题到答辩的阶段管理、项目知识库、分类文件夹、拖拽上传和 Zotero 同步。先用一条示例检查模型、文件输出和字体配置。
+需要 Cindy 0.1.174 或更高版本。在 Cindy 中导入下载的 .cindy 文件，启用插件，打开「论文工作台」。项目工作区支持按分类自动匹配流程模板（毕业论文 8 步、作业/实训/调研报告 4 步、开题/申报书 5 步、期刊论文 6 步、竞赛/汇报 5 步）、双维分区隔离资料库（作业报告与毕业论文互不串台）、阶段产出自动归档分类、拖拽上传和 Zotero 同步。单篇项目默认留在当前对话完成，按学校原表、真范文对标、文献验真、具名引述、去 AI 味与通用排版硬门禁执行。先用一条示例检查模型、文件输出和字体配置。
 
 每行一个题目，按「题目 | 文种 | 格式 | 单项要求」填写，也可以粘贴 Excel 中的四列。
 

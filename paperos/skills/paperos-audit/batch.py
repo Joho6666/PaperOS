@@ -1,6 +1,7 @@
 import sys, json, argparse, re, hashlib, tempfile, os
 from pathlib import Path
 from check import check
+from proposal import inspect_proposal
 
 EXT={'WORD':'docx','PPT':'pptx','PDF':'pdf','EXCEL':'xlsx'}
 def references(p):
@@ -8,6 +9,7 @@ def references(p):
     import xml.etree.ElementTree as et
     with ZipFile(p) as z:xml=et.fromstring(z.read('word/document.xml'))
     lines=[''.join(t.text or '' for t in x.iterfind('.//{*}t')).strip() for x in xml.iterfind('.//{*}p')]
+    lines=['参考文献' if re.fullmatch('(?:[一二三四五六七八九十]+、)?参考文献(?:目录)?',x) else x for x in lines]
     if '参考文献' not in lines:return []
     cut=lines.index('参考文献');refs=[];used=set()
     for line in lines[cut+1:]:
@@ -53,7 +55,9 @@ def audit(jobs,root):
                 info=check(p);info.update(path=str(p.relative_to(root)),sha256=hashlib.sha256(p.read_bytes()).hexdigest());files.append(info)
                 if info.get('flags'):errors.append(kind+' '+', '.join(info['flags'][:6]))
                 if kind=='PPT' and job.get('slide_count') and info['parts']!=job['slide_count']:errors.append('幻灯片页数不符')
-                if kind=='WORD':errors.extend(references(p))
+                if kind=='WORD':
+                    errors.extend(references(p))
+                    if '开题报告' in job.get('type','') or job.get('proposal_rules'):errors.extend(inspect_proposal(p,job))
                 if kind=='WORD' and info['chars']<job.get('min_chars',0):errors.append('字数不足')
             except Exception as e:errors.append(kind+' '+str(e))
         results.append(dict(id=key,title=job['title'],files=files,errors=errors,status='review' if errors else 'structure_ok'))

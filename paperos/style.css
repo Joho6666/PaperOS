@@ -43,5 +43,20 @@ input,select,textarea{accent-color:var(--green)}textarea,select,.wf input,#findB
 .fm-cat{width:auto!important;margin:0!important;padding:3px 7px!important;font-size:11.5px!important;height:28px}
 .fm-del{border:0;background:transparent;color:var(--sub);padding:2px 6px;font-size:15px;cursor:pointer;line-height:1}
 .fm-del:hover{color:#b33228;background:transparent}
-#books>div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-#books select.fm-cat{margin-left:auto!important}
+#books>div{display:grid;gap:8px}
+.shelf-scope-tabs{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 8px}
+.shelf-scope-tab{border:1px solid var(--line);background:transparent;color:var(--sub);font-size:11.5px;padding:3px 9px;border-radius:999px;cursor:pointer;margin:0;width:auto}
+.shelf-scope-tab[aria-pressed="true"]{background:var(--tint);border-color:color-mix(in srgb,var(--green) 50%,var(--line));color:var(--green);font-weight:600}
+.drop-box.slim{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 12px;margin-bottom:8px}
+.shelf-scope-group{border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden;margin-top:6px}
+.shelf-scope-head{display:flex;align-items:center;justify-content:space-between;padding:6px 10px;background:var(--tint);font-size:12px;color:var(--green)}
+.shelf-scope-group.is-archived .shelf-scope-head{background:color-mix(in srgb,var(--ink) 5%,transparent);color:var(--ink)}
+.shelf-cat-group{border-top:1px solid var(--line)}
+.shelf-cat-head{display:flex;align-items:center;justify-content:space-between;padding:4px 10px;font-size:11.5px;color:var(--sub);background:color-mix(in srgb,var(--ink) 2.5%,transparent)}
+.shelf-item-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 10px;border-top:1px dashed var(--line)}
+.shelf-item-row label{flex:1;min-width:140px;margin:0}
+.shelf-archived-row{padding:6px 10px;border-top:1px dashed var(--line);font-size:12px}
+.shelf-archived-row span{display:block;font-weight:550;color:var(--ink)}
+.shelf-archived-row small{display:block;font-size:11px;color:var(--sub);overflow-wrap:anywhere}
+.shelf-empty{font-size:12px;color:var(--sub);padding:10px 4px}
+#books select.fm-cat{margin-left:0!important}

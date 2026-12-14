@@ -3,9 +3,9 @@
   "minCindyVersion": "0.1.174",
   "id": "paperos",
   "name": "PaperOS 论文工作台",
-  "description": "论文专属项目空间与批量制作工作台：内置选题到答辩全流程进度、独立知识库文件与资料数据库，支持 AI 编排与协作。",
-  "whenToUse": "论文工作台 PaperOS。管理单篇论文项目、项目指令、选题到答辩进度用 project_workspace；存查论文知识库资料与笔记用 project_knowledge；从本机/云端 Zotero 或 BibTeX/RIS 导入文献用 zotero_sync；批量制作、画布、AI 编排用 production_board。按专业匹配研究技能用 resolve_research_skill。",
-  "version": "2.9.0",
+  "description": "多类型学术与报告项目工作台：支持按项目分类（毕业论文、作业/实训报告、开题申报、期刊论文、竞赛汇报）自动匹配进度流程、独立知识库文件与资料数据库，支持 AI 编排与协作。",
+  "whenToUse": "单篇优先 plan_batch，在当前对话完成，勿自动启动画布。论文与报告工作台 PaperOS。按分类管理项目、项目指令与阶段进度用 project_workspace；存查项目知识库资料与笔记用 project_knowledge；从本机/云端 Zotero 或 BibTeX/RIS 导入文献用 zotero_sync；批量制作、画布、AI 编排用 production_board。按专业匹配研究技能用 resolve_research_skill。",
+  "version": "2.11.0",
   "kind": "chip",
   "entry": "main.js",
   "tools": [
@@ -197,9 +197,20 @@
           "methods": {
             "type": "string"
           },
+          "category": {
+            "type": "string",
+            "enum": [
+              "thesis",
+              "report",
+              "proposal",
+              "journal",
+              "competition"
+            ],
+            "description": "项目分类（决定默认进度阶段模板）：thesis 毕业/学位论文(8步)、report 作业/实训/调研报告(4步：需求分析→资料准备→文件完成→查重AIGC与交付)、proposal 开题/申报书(5步)、journal 期刊/会议论文(6步)、competition 竞赛/汇报PPT(5步)。省略时按 degree 与 title 自动识别。"
+          },
           "degree": {
             "type": "string",
-            "description": "论文层级，例如 本科毕业论文、硕士学位论文、期刊学术论文"
+            "description": "具体文种或层次，例如 本科毕业论文、硕士学位论文、课程作业 / 实训报告、调研报告、开题报告、期刊学术论文、竞赛与项目报告"
           },
           "instructions": {
             "type": "string",
@@ -284,7 +295,7 @@
     },
     {
       "name": "create_outline",
-      "description": "保存章节、论点、证据和待办，供研究工作台使用。",
+      "description": "保存章节、论点、证据和待办，供研究工作台使用。 每项字段 chapter（兼容 title）、claim、evidence、todo、status。",
       "parameters": {
         "type": "object",
         "properties": {
@@ -306,7 +317,7 @@
     },
     {
       "name": "add_data_dictionary",
-      "description": "保存数据变量、定义、编码和来源，不生成数据值。",
+      "description": "保存数据变量、定义、编码和来源，不生成数据值。 每项字段 name、definition、unit、coding、source。",
       "parameters": {
         "type": "object",
         "properties": {
@@ -845,7 +856,7 @@
     },
     {
       "name": "production_board",
-      "description": "AI 管理批量制作。preview 仅预检，create 按题目自动分流并存入 AI 批次，不执行。list 列出 AI 批次和已保存模板，read 取详情，fromId 复用流程。start 仅在用户明确要求执行该批并允许消耗模型额度时传 confirm=true，按 ID 防重复，不上传附件、不授权外部检测。status 查看逐题进度。 list 同时返回当前本机画布。可以用 canvasId 从旧画布复用步骤。",
+      "description": "单篇默认返回当前对话执行方案，不创建子对话。仅用户明确指定分节点独立任务时传 separate_tasks=true，先告知预计对话数。AI 管理批量制作。preview 仅预检，create 按题目自动分流并存入 AI 批次，不执行。list 列出 AI 批次和已保存模板，read 取详情，fromId 复用流程。start 仅在用户明确要求执行该批并允许消耗模型额度时传 confirm=true，按 ID 防重复，不上传附件、不授权外部检测。status 查看逐题进度。 list 同时返回当前本机画布。可以用 canvasId 从旧画布复用步骤。",
       "parameters": {
         "type": "object",
         "required": [
@@ -956,13 +967,17 @@
           "project": {
             "type": "string",
             "description": "可选，关联已保存论文项目完整题名，自动注入项目指令、当前进度、知识库笔记、文献、提纲与数据字典。"
+          },
+          "separate_tasks": {
+            "type": "boolean",
+            "description": "用户明确要求分节点新建对话时启用。单篇默认不派发。"
           }
         }
       }
     },
     {
       "name": "project_workspace",
-      "description": "管理单篇论文项目空间（类似 ChatGPT Projects）：查看项目总览与完成度、设置项目指令与写作规范、更新选题到答辩 8 阶段进度、自定义阶段、记录进度更新日志，或生成当前阶段的写作交接参数。",
+      "description": "管理单篇项目空间（支持按项目分类套用对应流程模板）：毕业论文(8步)、作业/实训/调研报告(4步：需求分析→资料准备→文件完成→查重AIGC与交付)、开题/申报书(5步)、期刊论文(6步)、竞赛汇报(5步)。支持按分类筛选列表、查看总览、切换流程模板、更新阶段与进度日志。",
       "parameters": {
         "type": "object",
         "required": [
@@ -975,13 +990,29 @@
               "list",
               "overview",
               "update_project",
+              "apply_stage_preset",
               "update_stage",
               "add_stage",
               "remove_stage",
               "log_progress",
               "stage_handoff"
             ],
-            "description": "list 列出所有论文项目及进度；overview 读取单项目全貌；update_project 更新项目指令与基本信息；update_stage 更新阶段状态/备注/交付物；add_stage/remove_stage 维护自定义阶段；log_progress 追加进度日志；stage_handoff 生成当前阶段写作参数。"
+            "description": "list 按可选 category 列出所有项目及进度；overview 读取单项目全貌；update_project 更新项目分类/指令与基本信息；apply_stage_preset 一键切换项目分类并套用对应阶段模板；update_stage 更新阶段状态/备注/交付物；add_stage/remove_stage 维护自定义阶段；log_progress 追加进度日志；stage_handoff 生成当前阶段写作参数。"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "thesis",
+              "report",
+              "proposal",
+              "journal",
+              "competition"
+            ],
+            "description": "项目分类：thesis 毕业论文、report 作业/实训/调研报告、proposal 开题/申报书、journal 期刊论文、competition 竞赛/汇报PPT。list 时用于筛选，update_project / apply_stage_preset 时用于切换分类。"
+          },
+          "reset_stages": {
+            "type": "boolean",
+            "description": "update_project 时设为 true 将按新分类重置默认阶段列表。"
           },
           "project": {
             "type": "string",
@@ -996,7 +1027,7 @@
           },
           "degree": {
             "type": "string",
-            "description": "论文层级，例如 本科毕业论文、硕士学位论文、期刊学术论文"
+            "description": "具体文种或层次，例如 本科毕业论文、硕士学位论文、课程作业 / 实训报告、调研报告、开题报告、期刊学术论文、竞赛与项目报告"
           },
           "words": {
             "type": "integer"
@@ -1007,21 +1038,13 @@
           "methods": {
             "type": "string"
           },
-          "degree": {
-            "type": "string",
-            "description": "论文层级，例如 本科毕业论文、硕士学位论文、期刊学术论文"
-          },
           "instructions": {
             "type": "string",
-            "description": "项目指令（学校格式要求、导师偏好、引用规范、去 AI 味要求等）"
+            "description": "项目全局指令与规范（学校格式、导师偏好、引用风格、禁止事项等），关联写作时自动带入"
           },
           "completed_until": {
             "type": "string",
             "description": "可选，标记已完成到的阶段 ID 或名称（如 topic/proposal/literature/design/draft/revision/polish_check），该阶段及之前自动标为已完成，下一阶段自动标为进行中。"
-          },
-          "instructions": {
-            "type": "string",
-            "description": "项目全局指令与规范（学校格式、导师偏好、引用风格、禁止事项等），关联写作时自动带入"
           },
           "stage_id": {
             "type": "string",
@@ -1073,7 +1096,7 @@
     },
     {
       "name": "project_knowledge",
-      "description": "管理论文专属知识库与资料数据库：按分类/标签/关键词列出资料与文件、增删改查结构化知识卡片（导师意见、数据口径、案例素材、答辩问答等）、维护已上传文件的分类与摘录，或跨知识卡片、文件库、文献、提纲、数据字典和进度日志做一站式全文搜索。",
+      "description": "管理项目专属与分分区隔离的资料库和知识库：自动归档并分类每次做完的成品文件（register_file），按项目分区（毕业论文/作业报告/开题申报/期刊论文/竞赛汇报）与文件用途分类列出/检索资料与笔记，严防作业报告与毕业论文串台。",
       "parameters": {
         "type": "object",
         "required": [
@@ -1085,6 +1108,7 @@
             "enum": [
               "list",
               "search",
+              "register_file",
               "add_note",
               "read_note",
               "update_note",
@@ -1094,7 +1118,18 @@
           },
           "project": {
             "type": "string",
-            "description": "论文项目完整题名（search 时可省略以跨全部项目检索）"
+            "description": "项目完整题名（list / search 按分区跨项目查看时可省略）"
+          },
+          "project_category": {
+            "type": "string",
+            "enum": [
+              "thesis",
+              "report",
+              "proposal",
+              "journal",
+              "competition"
+            ],
+            "description": "按项目分区筛选资料库（thesis 毕业论文 / report 作业与实训报告 / proposal 开题申报 / journal 期刊论文 / competition 竞赛汇报），避免不同类型项目串台。"
           },
           "query": {
             "type": "string",
@@ -1102,7 +1137,30 @@
           },
           "category": {
             "type": "string",
-            "description": "知识卡片分类（导师意见/核心观点/数据与方法/案例资料/写作规范/答辩问答/阶段记录/其他）或文件分类（格式模板/开题报告/任务书 / 计划书/参考范文/参考文献原文/初稿 / 修订稿/数据与图表/导师批注/答辩材料/其他资料）"
+            "description": "知识卡片分类或文件用途分类（格式模板/作业 / 实训报告/开题报告/任务书 / 计划书/参考范文/参考文献原文/初稿 / 修订稿/交付成品/数据与图表/查重 / AIGC 报告/导师批注/答辩 / 汇报材料/其他资料）"
+          },
+          "name": {
+            "type": "string",
+            "description": "register_file 时文件名（省略则从 path 提取）"
+          },
+          "path": {
+            "type": "string",
+            "description": "register_file 时本地交付文件路径"
+          },
+          "stage_name": {
+            "type": "string",
+            "description": "register_file 时所属阶段名"
+          },
+          "sha256": {
+            "type": "string",
+            "description": "register_file 时可选文件 SHA-256 指纹"
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "register_file 批量归档文件数组，每项支持 name/path/category/stage_name/sha256/note/excerpt/tags"
           },
           "tag": {
             "type": "string",

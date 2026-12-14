@@ -198,20 +198,105 @@ function guideTemplate(g){
 function write(x){localStorage.setItem('research',JSON.stringify(x));return x}
 function safe(v,n=800){return String(v??'').trim().slice(0,n)}
 function reply(msg,result){return cindy.send({type:'tool-result',callId:msg.callId,ok:true,result})}
-const DEFAULT_STAGES=[
- {id:'topic',name:'选题立项',desc:'确定研究问题、任务书与相近学位论文对标',type:'任务书',format:'Word'},
- {id:'proposal',name:'开题报告',desc:'文献综述、研究框架、开题报告与开题 PPT',type:'开题报告',format:'Word+PPT'},
- {id:'literature',name:'文献与知识库',desc:'核心文献检索、原文核验与资料入库整理',type:'文献综述',format:'Word'},
- {id:'design',name:'研究设计与数据',desc:'章节提纲、变量/数据字典、实验或案例采集',type:'研究计划书',format:'Word'},
- {id:'draft',name:'初稿撰写',desc:'分章撰写正文、整合图表与实证/案例分析',type:'毕业论文',format:'Word'},
- {id:'revision',name:'修改润色',desc:'按导师意见修订、去 AI 味润色与逻辑核验',type:'修改说明',format:'Word'},
- {id:'polish_check',name:'格式排版与检测',desc:'按学校模板排版、查重与 AIGC 复核、诚信自查',type:'毕业论文',format:'Word+PDF'},
- {id:'defense',name:'答辩与归档',desc:'答辩 PPT、逐页讲稿、高频问答与终稿归档',type:'毕业答辩PPT',format:'PPT'}
-];
+const PROJECT_CATEGORIES={
+ thesis:{
+  key:'thesis',label:'毕业论文 / 学位论文',short:'毕业论文',roadmapTitle:'毕业论文进度',defaultDegree:'本科毕业论文',
+  stages:[
+   {id:'topic',name:'选题立项',short:'选题',desc:'确定研究问题、任务书与相近学位论文对标',type:'任务书',format:'Word'},
+   {id:'proposal',name:'开题报告',short:'开题',desc:'文献综述、研究框架、开题报告与开题 PPT',type:'开题报告',format:'Word+PPT'},
+   {id:'literature',name:'文献与知识库',short:'文献',desc:'核心文献检索、原文核验与资料入库整理',type:'文献综述',format:'Word'},
+   {id:'design',name:'研究设计与数据',short:'设计',desc:'章节提纲、变量/数据字典、实验或案例采集',type:'研究计划书',format:'Word'},
+   {id:'draft',name:'初稿撰写',short:'初稿',desc:'分章撰写正文、整合图表与实证/案例分析',type:'毕业论文',format:'Word'},
+   {id:'revision',name:'修改润色',short:'润色',desc:'按导师意见修订、去 AI 味润色与逻辑核验',type:'修改说明',format:'Word'},
+   {id:'polish_check',name:'格式排版与检测',short:'排版',desc:'按学校模板排版、查重与 AIGC 复核、诚信自查',type:'毕业论文',format:'Word+PDF'},
+   {id:'defense',name:'答辩与归档',short:'答辩',desc:'答辩 PPT、逐页讲稿、高频问答与终稿归档',type:'毕业答辩PPT',format:'PPT'}
+  ]
+ },
+ report:{
+  key:'report',label:'作业 / 实训 / 调研报告',short:'作业报告',roadmapTitle:'作业与报告流程',defaultDegree:'课程作业 / 实训报告',
+  stages:[
+   {id:'analyze',name:'需求分析',short:'分析',desc:'明确任务要求、学校原表模板、字数图表与交付标准',type:'实训报告',format:'Word'},
+   {id:'materials',name:'资料准备',short:'资料',desc:'收集核验真实数据、调研素材、参考范文与文献出处',type:'资料清单',format:'Word'},
+   {id:'deliverable',name:'文件完成',short:'成稿',desc:'按原表撰写正文与配图、去 AI 味润色及规范排版',type:'实训报告',format:'Word+PDF'},
+   {id:'check_deliver',name:'查重 AIGC 与交付',short:'交付',desc:'查重与 AIGC 检测通过、逐页复核并成功交付归档',type:'实训报告',format:'Word+PDF'}
+  ]
+ },
+ proposal:{
+  key:'proposal',label:'开题 / 申报书 / 计划书',short:'开题申报',roadmapTitle:'开题与申报流程',defaultDegree:'开题报告 / 申报书',
+  stages:[
+   {id:'analyze',name:'需求与模板分析',short:'分析',desc:'核对任务书、学校原表与关键评分指标',type:'开题报告',format:'Word'},
+   {id:'benchmark',name:'范文与文献对标',short:'对标',desc:'检索同专业中文范文、学位论文全文与真实文献核验',type:'文献综述',format:'Word'},
+   {id:'draft',name:'正文与图表完成',short:'成稿',desc:'完成正文、技术路线图、方案比选与进度计划',type:'开题报告',format:'Word+PDF'},
+   {id:'polish',name:'去 AI 味与排版复核',short:'复核',desc:'导师视角审查、原生上标、纯黑标题与逐页核验',type:'开题报告',format:'Word+PDF'},
+   {id:'deliver',name:'查重 AIGC 与交付',short:'交付',desc:'检测通过、答辩准备与终稿交付归档',type:'开题答辩PPT',format:'Word+PPT'}
+  ]
+ },
+ journal:{
+  key:'journal',label:'期刊 / 会议学术论文',short:'期刊论文',roadmapTitle:'期刊投稿流程',defaultDegree:'期刊学术论文',
+  stages:[
+   {id:'analyze',name:'选题与目标期刊',short:'选题',desc:'锁定目标期刊规范、研究缺口与核心贡献',type:'期刊论文',format:'Word'},
+   {id:'literature',name:'文献综述与对标',short:'综述',desc:'核验核心中英文文献、DOI 与方法对比',type:'文献综述',format:'Word'},
+   {id:'data',name:'实验与数据分析',short:'实验',desc:'搭建模型或实验、采集真实数据与统计检验',type:'实验报告',format:'Word'},
+   {id:'draft',name:'手稿撰写与润色',short:'手稿',desc:'撰写全文与中英文摘要、去 AI 味润色',type:'期刊论文',format:'Word'},
+   {id:'check_submit',name:'排版、查重与投稿',short:'投稿',desc:'按期刊模板排版、查重 AIGC 通过并投稿',type:'期刊论文',format:'Word+PDF'},
+   {id:'rebuttal',name:'审稿回复与录用',short:'录用',desc:'逐条回复审稿意见、修回定稿与录用归档',type:'修改说明',format:'Word'}
+  ]
+ },
+ competition:{
+  key:'competition',label:'竞赛 / 路演 / 汇报 PPT',short:'竞赛汇报',roadmapTitle:'竞赛与汇报流程',defaultDegree:'竞赛与项目报告',
+  stages:[
+   {id:'analyze',name:'赛题与评分拆解',short:'分析',desc:'核对官方赛制、组别要求与评分权重',type:'竞赛计划书',format:'Word'},
+   {id:'materials',name:'调研与数据支撑',short:'资料',desc:'一手调研、公开权威数据与可核查案例整理',type:'调研报告',format:'Word'},
+   {id:'doc',name:'方案与文档完成',short:'文档',desc:'完成申报书/计划书撰写、去 AI 味与排版',type:'竞赛计划书',format:'Word+PDF'},
+   {id:'slides',name:'PPT 与讲稿制作',short:'PPT',desc:'制作可编辑答辩路演 PPT、逐页讲稿与高频问答',type:'竞赛路演PPT',format:'PPT'},
+   {id:'check_deliver',name:'核验与提交交付',short:'交付',desc:'查重 AIGC、格式逐页复核并按期提交交付',type:'竞赛计划书',format:'Word+PPT'}
+  ]
+ }
+};
+const DEFAULT_STAGES=PROJECT_CATEGORIES.thesis.stages;
 const NOTE_CATS=['导师意见','核心观点','数据与方法','案例资料','写作规范','答辩问答','阶段记录','其他'];
-const FILE_CATS=window.paperFiles?window.paperFiles.KEYS:['格式模板','开题报告','任务书 / 计划书','参考范文','参考文献原文','初稿 / 修订稿','数据与图表','导师批注','答辩材料','其他资料'];
+const FILE_CATS=window.paperFiles?window.paperFiles.KEYS:['格式模板','作业 / 实训报告','开题报告','任务书 / 计划书','参考范文','参考文献原文','初稿 / 修订稿','交付成品','数据与图表','查重 / AIGC 报告','导师批注','答辩 / 汇报材料','其他资料'];
 function normFileCat(c){return window.paperFiles?window.paperFiles.normalize(c):(c||'其他资料')}
-function defaultStages(){return DEFAULT_STAGES.map(s=>({...s,status:'todo',note:'',deliverables:'',updatedAt:null}))}
+function autoArchiveStageDeliverables(p,rawDeliverables,stageName='',note=''){
+ const parts=String(rawDeliverables||'').split(/[;；\n]+/).map(x=>x.trim()).filter(Boolean);
+ let count=0;const now=new Date().toISOString();
+ const projCat=p.category||inferCategory('',p.degree,p.title);
+ const scopeShort=PROJECT_CATEGORIES[projCat]?.short||'';
+ for(const part of parts){
+  if(!(/\.[a-zA-Z0-9]{2,6}$/.test(part)||/[\\/]/.test(part)))continue;
+  const name=part.split(/[\\/]/).pop()||part;
+  const cat=window.paperFiles?window.paperFiles.normalize(window.paperFiles.classify(name,projCat).category):'交付成品';
+  const tags=[...new Set([scopeShort,stageName,'自动归档'].filter(Boolean))];
+  const existing=db.kbFiles.find(x=>x.project===p.title&&(x.localPath===part||x.name===name));
+  if(existing){
+   existing.category=cat;existing.projectCategory=projCat;existing.localPath=part;existing.stageName=stageName||existing.stageName;existing.autoArchived=true;existing.updatedAt=now;
+   if(note)existing.note=note;
+   existing.tags=[...new Set([...(existing.tags||[]),...tags])].slice(0,10);
+  }else{
+   db.kbFiles.unshift({id:crypto.randomUUID(),project:p.title,projectCategory:projCat,name,category:cat,size:0,mime:'',sha256:'',localPath:part,stageName,autoArchived:true,hasBlob:false,note:note||('阶段「'+(stageName||'推进')+'」自动归档产物'),excerpt:'',tags,addedAt:now,updatedAt:now});
+  }
+  count++;
+ }
+ return count;
+}
+function inferCategory(cat,degree='',title=''){
+ const c=String(cat||'').trim().toLowerCase();
+ if(PROJECT_CATEGORIES[c])return c;
+ const byLabel=Object.values(PROJECT_CATEGORIES).find(x=>x.label===cat||x.short===cat);
+ if(byLabel)return byLabel.key;
+ const text=(String(degree||'')+' '+String(title||'')).trim();
+ if(/实训|作业|课程论文|调研报告|实习报告|实验报告|考察报告|社会实践|结课/.test(text)&&!/毕业论文|学位论文|硕士|博士|开题/.test(text))return 'report';
+ if(/开题|任务书|申报书|立项|计划书/.test(text)&&!/竞赛|挑战杯|创业/.test(text))return 'proposal';
+ if(/期刊|会议论文|投稿|SCI|CSSCI|核心期刊/.test(text))return 'journal';
+ if(/竞赛|挑战杯|互联网\+|创新大赛|路演|汇报PPT|答辩PPT|PPT/.test(text))return 'competition';
+ if(/报告/.test(text)&&!/毕业论文|学位论文|硕士|博士|开题/.test(text))return 'report';
+ return 'thesis';
+}
+function defaultStages(cat='thesis'){const meta=PROJECT_CATEGORIES[cat]||PROJECT_CATEGORIES.thesis;return meta.stages.map(s=>({...s,status:'todo',note:'',deliverables:'',updatedAt:null}))}
+function isUntouchedThesisStages(stages){
+ if(!Array.isArray(stages)||stages.length!==DEFAULT_STAGES.length)return false;
+ return stages.every((s,i)=>s.id===DEFAULT_STAGES[i].id&&s.status==='todo'&&!s.note&&!s.deliverables);
+}
 function applyCompletedUntil(stages,until){
  const key=String(until||'').trim();if(!key)return stages;
  const idx=stages.findIndex(s=>s.id===key||s.name===key);
@@ -227,8 +312,12 @@ function applyCompletedUntil(stages,until){
 function ensureProject(p){
  if(!p)return p;
  if(typeof p.instructions!=='string')p.instructions='';
- if(typeof p.degree!=='string')p.degree='本科毕业论文';
- if(!Array.isArray(p.stages)||!p.stages.length)p.stages=defaultStages();
+ const cat=inferCategory(p.category,p.degree,p.title);
+ p.category=cat;
+ const meta=PROJECT_CATEGORIES[cat];
+ if(typeof p.degree!=='string'||!p.degree.trim())p.degree=meta.defaultDegree;
+ if(!Array.isArray(p.stages)||!p.stages.length){p.stages=defaultStages(cat)}
+ else if(cat!=='thesis'&&isUntouchedThesisStages(p.stages)){p.stages=defaultStages(cat)}
  if(!Array.isArray(p.logs))p.logs=[];
  return p;
 }
@@ -8812,7 +8901,7 @@ const researchGuides = {
 
 const $=id=>root.getElementById(id),key='research';let db=read(),current=db.projects[0]||null,snapshot=localStorage.getItem(key);
 let activeTab='roadmap',editingMeta=!current,fileCatFilter='全部',noteCatFilter='全部',openStageId='',editingFileId='',openFileMenuId='',openNoteMenuId='',logStageTouched=false;
-const SUB_TAB_LABELS={outline:'提纲与数据',sources:'文献库',quality:'检测与答辩',logs:'进度记录'};
+const SUB_TAB_LABELS={outline:'提纲与数据',sources:'文献库',quality:'查重与验收',logs:'进度记录'};
 function sync(){
  const old=current;db=read();snapshot=localStorage.getItem(key);
  current=old?.id==='new'?old:db.projects.find(p=>p.id===old?.id)||db.projects[0]||null;
@@ -8893,26 +8982,37 @@ $('kbLinkForm').onsubmit=e=>{
 };
 
 // Interactive Stage Progress Slider + Unified 3-in-1 Intake Queue
-const INIT_STEPS=[
- {id:'',short:'刚开始',badge:'刚开始 · 从选题做起',hint:'支持拖放任务书、参考文献 PDF、Zotero (.bib/.ris/.json)，或先跳过'},
- {id:'topic',short:'选题',badge:'已完成 1/8 · 选题立项（进入开题）',hint:'可拖放任务书、选题说明或参考文献原文（选填）'},
- {id:'proposal',short:'开题',badge:'已完成 2/8 · 开题报告（进入文献）',hint:'可拖放开题报告、计划书、参考文献 PDF 或 Zotero 导出（选填）'},
- {id:'literature',short:'文献',badge:'已完成 3/8 · 文献整理（进入设计）',hint:'可拖放文献综述、参考文献 PDF 或 Zotero (.bib/.ris/.json)（选填）'},
- {id:'design',short:'设计',badge:'已完成 4/8 · 研究设计（进入初稿）',hint:'可拖放提纲、数据表、开题报告或参考文献原文（选填）'},
- {id:'draft',short:'初稿',badge:'已完成 5/8 · 初稿撰写（进入润色）',hint:'可拖放已有初稿（自动登记稿件指纹）、任务书与参考文献原文（选填）'},
- {id:'revision',short:'润色',badge:'已完成 6/8 · 修改润色（进入排版）',hint:'可拖放修订稿（自动登记稿件指纹）、学校模板与导师意见（选填）'},
- {id:'polish_check',short:'排版',badge:'已完成 7/8 · 排版检测（准备答辩）',hint:'可拖放定稿论文、查重报告或答辩材料（选填）'}
-];
+let INIT_STEPS=[];
+let projCatFilter='all';
+function buildInitSteps(cat='thesis'){
+ const meta=PROJECT_CATEGORIES[cat]||PROJECT_CATEGORIES.thesis;
+ const stages=meta.stages;
+ const steps=[{id:'',short:'刚开始',badge:'刚开始 · 从「'+stages[0].name+'」做起',hint:'支持拖放学校模板、任务要求、资料文档或文献，或先跳过'}];
+ for(let i=0;i<stages.length-1;i++){
+  const s=stages[i],nxt=stages[i+1];
+  steps.push({id:s.id,short:s.short||s.name.slice(0,2),badge:'已完成 '+(i+1)+'/'+stages.length+' · '+s.name+'（进入'+nxt.name+'）',hint:'可拖放「'+s.name+'」已有文件、参考资料或初稿（选填）'});
+ }
+ return steps;
+}
 let initQueue=[];
 function guessFileCategory(name){
  if(window.paperFiles){const r=window.paperFiles.classify(name);return {cat:r.category,isBib:r.isBib}}
  return {cat:'其他资料',isBib:false};
 }
+function refreshInitSliderForCategory(cat='thesis',resetIdx=true){
+ INIT_STEPS=buildInitSteps(cat);
+ const sel=$('startStage');sel.replaceChildren();
+ for(const s of INIT_STEPS)sel.add(new Option(s.short,s.id));
+ $('startStageRange').max=String(Math.max(1,INIT_STEPS.length-1));
+ $('stageTicks').style.gridTemplateColumns='repeat('+INIT_STEPS.length+',minmax(0,1fr))';
+ setInitStep(resetIdx?0:Number($('startStageRange').value)||0,false);
+}
 function setInitStep(idx,autoOpen=true){
+ if(!INIT_STEPS.length)INIT_STEPS=buildInitSteps($('projectCategory')?.value||'thesis');
  const n=Math.max(0,Math.min(INIT_STEPS.length-1,Number(idx)||0));
  const step=INIT_STEPS[n];
  $('startStageRange').value=String(n);
- $('startStageRange').style.setProperty('--pct',Math.round(n/(INIT_STEPS.length-1)*100)+'%');
+ $('startStageRange').style.setProperty('--pct',INIT_STEPS.length>1?Math.round(n/(INIT_STEPS.length-1)*100)+'%':'0%');
  $('startStage').value=step.id;
  $('startStageLabel').textContent=step.badge;
  $('initDropHint').textContent=step.hint;
@@ -8926,7 +9026,22 @@ function setInitStep(idx,autoOpen=true){
 }
 $('startStageRange').oninput=()=>setInitStep($('startStageRange').value,true);
 $('startStage').onchange=()=>{const i=INIT_STEPS.findIndex(s=>s.id===$('startStage').value);setInitStep(i<0?0:i,true)};
-setInitStep(0,false);
+$('projectCategory').onchange=()=>{
+ const cat=$('projectCategory').value||'thesis';
+ const meta=PROJECT_CATEGORIES[cat]||PROJECT_CATEGORIES.thesis;
+ if(current?.id==='new'||!current){
+  if([...$('degree').options].some(o=>o.value===meta.defaultDegree))$('degree').value=meta.defaultDegree;
+  refreshInitSliderForCategory(cat,true);
+ }
+};
+$('degree').onchange=()=>{
+ const cat=inferCategory('',$('degree').value,$('title').value);
+ if($('projectCategory').value!==cat){
+  $('projectCategory').value=cat;
+  if(current?.id==='new'||!current)refreshInitSliderForCategory(cat,true);
+ }
+};
+refreshInitSliderForCategory('thesis',true);
 
 function setIntakeTab(mode){
  root.querySelectorAll('#initIntakeTabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.intake===mode)));
@@ -9008,7 +9123,11 @@ $('addInitTextBtn').onclick=()=>flushInitText();
 $('addInitLinkBtn').onclick=()=>flushInitLinks();
 
 function fillMetaForm(p){
- $('title').value=p?.title||'';$('degree').value=p?.degree||'本科毕业论文';$('discipline').value=p?.discipline||'';
+ const cat=p?inferCategory(p.category,p.degree,p.title):'thesis';
+ $('title').value=p?.title||'';$('projectCategory').value=cat;
+ const deg=p?.degree||PROJECT_CATEGORIES[cat].defaultDegree;
+ if(![...$('degree').options].some(o=>o.value===deg))$('degree').add(new Option(deg,deg));
+ $('degree').value=deg;$('discipline').value=p?.discipline||'';
  $('words').value=p?.words||'';$('deadline').value=p?.deadline||'';$('methods').value=p?.methods||'';
  $('instructions').value=p?.instructions||'';
 }
@@ -9068,12 +9187,27 @@ function renderGuide(name){
 }
 
 function renderSidebar(){
+ const tabs=$('projCatTabs');
+ const counts={all:db.projects.length};
+ for(const p of db.projects){ensureProject(p);counts[p.category]=(counts[p.category]||0)+1}
+ if(projCatFilter!=='all'&&!counts[projCatFilter])projCatFilter='all';
+ tabs.replaceChildren();
+ if(db.projects.length){
+  const entries=[['all','全部 '+counts.all],...Object.values(PROJECT_CATEGORIES).filter(c=>counts[c.key]).map(c=>[c.key,c.short+' '+counts[c.key]])];
+  for(const [k,label] of entries){
+   const tb=mk(tabs,'button',label,'cat-tab');tb.type='button';tb.setAttribute('aria-pressed',String(projCatFilter===k));
+   tb.onclick=()=>{projCatFilter=k;renderSidebar()};
+  }
+ }
  const box=$('projects');box.replaceChildren();
- $('empty').hidden=db.projects.length>0;
- for(const p of db.projects){
+ const visible=db.projects.filter(p=>projCatFilter==='all'||p.category===projCatFilter);
+ $('empty').hidden=visible.length>0;
+ for(const p of visible){
   ensureProject(p);
+  const meta=PROJECT_CATEGORIES[p.category]||PROJECT_CATEGORIES.thesis;
   const prog=stageProgress(p);
   const b=mk(box,'button','','proj-item'+(p.id===current?.id?' selected':''));b.type='button';
+  mk(b,'span',meta.short,'proj-cat-badge');
   mk(b,'b',p.title);
   const m=mk(b,'div','','proj-meta');
   mk(m,'span',prog.currentStage?.name||'已完成');
@@ -9083,10 +9217,14 @@ function renderSidebar(){
 }
 
 function renderHero(p){
+ ensureProject(p);
+ const meta=PROJECT_CATEGORIES[p.category]||PROJECT_CATEGORIES.thesis;
  const prog=stageProgress(p);
  $('wsTitle').textContent=p.title;
- const meta=[p.degree,p.discipline,p.words?p.words+' 字':'',p.deadline?'截止 '+p.deadline:''].filter(Boolean).join(' · ');
- $('wsSubline').textContent=meta||'在右上角「⋯」补充专业、字数或截止日期';
+ const sub=[meta.label,p.degree!==meta.label&&p.degree!==meta.defaultDegree?p.degree:'',p.discipline,p.words?p.words+' 字':'',p.deadline?'截止 '+p.deadline:''].filter(Boolean).join(' · ');
+ $('wsSubline').textContent=sub||'在右上角「⋯」补充专业、字数或截止日期';
+ if($('wsRoadTitle'))$('wsRoadTitle').textContent=meta.roadmapTitle;
+ if($('stagePresetSwitch'))$('stagePresetSwitch').value=p.category;
  $('wsCurrentStage').textContent=(prog.currentStage?.name||'全部完成')+' · '+prog.done+' / '+prog.total;
  $('wsProgressText').textContent=prog.percent+'%';
  $('wsProgressFill').style.width=prog.percent+'%';
@@ -9155,7 +9293,7 @@ function renderRoadmap(p){
     del.onclick=()=>{if(del.textContent==='删除阶段'){del.textContent='确认删除';return}p.stages=p.stages.filter(x=>x.id!==s.id);openStageId='';save()};
    }
    const sv=mk(foot,'button','保存备注','primary-sm');sv.type='button';
-   sv.onclick=()=>{s.note=nIn.value.trim();s.deliverables=dIn.value.trim();s.updatedAt=new Date().toISOString();openStageId='';save()};
+   sv.onclick=()=>{s.note=nIn.value.trim();s.deliverables=dIn.value.trim();s.updatedAt=new Date().toISOString();const arc=autoArchiveStageDeliverables(p,s.deliverables,s.name,s.note);openStageId='';save();if(arc)$('handoff').textContent='已保存备注，并自动归档 '+arc+' 份文件到本项目资料库'};
   }
  });
 
@@ -9170,15 +9308,17 @@ function renderRoadmap(p){
 }
 
 function renderKB(p){
+ ensureProject(p);
  const files=db.kbFiles.filter(x=>x.project===p.title);
  const notes=db.notes.filter(x=>x.project===p.title);
  const kb=window.paperProjectKB;
- const selCount=kb?kb.selectedIds(p.title).filter(id=>files.some(f=>f.id===id)).length:0;
- $('kbAttachBadge').textContent=files.length?(files.length+' 份文件'+(selCount?' · 已勾 '+selCount+' 份随批次发送':'')):'尚未导入文件';
+ const selCount=kb?kb.selectedIds(p.title).filter(id=>files.some(f=>f.id===id&&f.hasBlob!==false)).length:0;
+ const autoCount=files.filter(f=>f.autoArchived).length;
+ $('kbAttachBadge').textContent=files.length?(files.length+' 份文件（'+PROJECT_CATEGORIES[p.category]?.short+'分区'+(autoCount?' · 含 '+autoCount+' 份自动归档':'')+(selCount?' · 已勾 '+selCount+' 份随批次发送':'')+'）'):'尚未导入文件（'+PROJECT_CATEGORIES[p.category]?.short+'分区）';
 
- // Core thesis materials checklist (clear at-a-glance status for project owner)
+ // Category-specific core materials checklist (作业/报告不会出现“开题报告”等毕设清单)
  const checkBox=$('kbCoreChecklist');checkBox.replaceChildren();
- const coreCats=(window.paperFiles?.CATEGORIES||[]).filter(c=>c.core);
+ const coreCats=window.paperFiles?.coreCategoriesFor?window.paperFiles.coreCategoriesFor(p.category):((window.paperFiles?.CATEGORIES||[]).slice(0,5));
  for(const c of coreCats){
   const cnt=files.filter(f=>normFileCat(f.category)===c.key).length;
   const chip=mk(checkBox,'button',(cnt?'✓ ':'○ ')+c.key+(cnt?' ('+cnt+')':''),'core-chip'+(cnt?' has':''));
@@ -9198,10 +9338,10 @@ function renderKB(p){
   b.onclick=()=>{fileCatFilter=c;renderKB(p)};
  }
  const fq=$('kbFileSearch').value.trim().toLowerCase();
- const shownFiles=files.filter(f=>(fileCatFilter==='全部'||normFileCat(f.category)===fileCatFilter)&&(!fq||[f.name,normFileCat(f.category),f.note,f.excerpt,(f.tags||[]).join(' ')].join(' ').toLowerCase().includes(fq)));
+ const shownFiles=files.filter(f=>(fileCatFilter==='全部'||normFileCat(f.category)===fileCatFilter)&&(!fq||[f.name,normFileCat(f.category),f.localPath,f.stageName,f.note,f.excerpt,(f.tags||[]).join(' ')].join(' ').toLowerCase().includes(fq)));
  const fBox=$('kbFileList');fBox.replaceChildren();
  if(!shownFiles.length){
-  mk(fBox,'div',files.length?'没有匹配的文件。':'把格式模板、开题报告、计划书、参考范文、参考文献原文或初稿拖进来，系统自动按文件夹分类管理。','empty-hint');
+  mk(fBox,'div',files.length?'没有匹配的文件。':'把'+PROJECT_CATEGORIES[p.category]?.short+'相关模板、资料或成品拖进来，每次完成的交付物也会自动分类归档至此，与其他类型项目完全隔离。','empty-hint');
  }else{
   const groups=window.paperFiles?window.paperFiles.groupOrder(shownFiles,f=>f.category):[{category:'项目文件',items:shownFiles}];
   for(const g of groups){
@@ -9214,22 +9354,34 @@ function renderKB(p){
     const card=mk(listWrap,'div','','kb-item');
     const top=mk(card,'div','','kb-row-top');
     const left=mk(top,'div','','kb-title-col');
-    mk(left,'b',f.name);
-    mk(left,'small',[fmtSize(f.size),...(f.tags||[]).map(t=>'#'+t)].join(' · '));
+    const titleRow=mk(left,'div','','kb-title-line');
+    mk(titleRow,'b',f.name);
+    if(f.autoArchived)mk(titleRow,'span','自动归档','kb-auto-badge');
+    const metaParts=[f.size?fmtSize(f.size):'',f.stageName?'阶段:'+f.stageName:'',...(f.tags||[]).filter(t=>t!=='自动归档').map(t=>'#'+t)].filter(Boolean);
+    mk(left,'small',metaParts.join(' · ')||(f.localPath||'本地归档记录'));
     const right=mk(top,'div','','kb-row-right');
-    const chkLabel=mk(right,'label','','chk');
-    const chk=mk(chkLabel,'input','');chk.type='checkbox';chk.checked=!!(kb&&kb.isAttached(p.title,f.id));
-    chkLabel.append('随批次');
-    chk.onchange=()=>{if(kb){kb.toggleAttach(p.title,f.id,chk.checked);renderKB(p);if(el('linked').dataset.project===p.title)updateLinkedBanner(p.title)}};
+    if(f.hasBlob!==false){
+     const chkLabel=mk(right,'label','','chk');
+     const chk=mk(chkLabel,'input','');chk.type='checkbox';chk.checked=!!(kb&&kb.isAttached(p.title,f.id));
+     chkLabel.append('随批次');
+     chk.onchange=()=>{if(kb){kb.toggleAttach(p.title,f.id,chk.checked);renderKB(p);if(el('linked').dataset.project===p.title)updateLinkedBanner(p.title)}};
+    }else if(f.localPath){
+     mk(right,'span','已归档','muted-inline');
+    }
     const menuBtn=mk(right,'button','⋯','ghost sm');menuBtn.type='button';menuBtn.title='文件操作';
     menuBtn.onclick=()=>{openFileMenuId=openFileMenuId===f.id?'':f.id;if(openFileMenuId!==f.id)editingFileId='';renderKB(p)};
 
+    if(f.localPath)mk(card,'small','路径：'+f.localPath,'kb-path-line');
     if(f.note)mk(card,'p',f.note);
     if(f.excerpt)mk(card,'pre',f.excerpt.slice(0,220)+(f.excerpt.length>220?'…':''),'kb-excerpt');
 
     if(openFileMenuId===f.id){
      const menu=mk(card,'div','','kb-menu');
-     const dl=mk(menu,'button','下载','ghost');dl.type='button';dl.onclick=()=>kb?.downloadFile(f).catch(e=>alert(e.message));
+     if(f.hasBlob!==false){
+      const dl=mk(menu,'button','下载','ghost');dl.type='button';dl.onclick=()=>kb?.downloadFile(f).catch(e=>alert(e.message));
+     }else if(f.localPath){
+      const cp=mk(menu,'button','复制路径','ghost');cp.type='button';cp.onclick=()=>{navigator.clipboard?.writeText(f.localPath);$('handoff').textContent='已复制路径：'+f.localPath};
+     }
      const ed=mk(menu,'button',editingFileId===f.id?'收起编辑':'更改分类/备注','ghost');ed.type='button';ed.onclick=()=>{editingFileId=editingFileId===f.id?'':f.id;renderKB(p)};
      if(f.sha256){
       const dr=mk(menu,'button','设为稿件指纹','ghost');dr.type='button';
@@ -9238,7 +9390,7 @@ function renderKB(p){
      const rm=mk(menu,'button','移除','danger');rm.type='button';
      rm.onclick=async()=>{
       if(rm.textContent==='移除'){rm.textContent='确认移除';return}
-      try{await kb?.removeBlob(f.id)}catch{}
+      if(f.hasBlob!==false){try{await kb?.removeBlob(f.id)}catch{}}
       kb?.toggleAttach(p.title,f.id,false);openFileMenuId='';
       db.kbFiles=db.kbFiles.filter(x=>x.id!==f.id);save();
      };
@@ -9302,7 +9454,7 @@ function render(){
  if(!validCurrent){
   $('wsWorkspace').hidden=true;$('projectMetaPanel').hidden=false;
   $('initProgressWrap').hidden=false;$('metaSub').hidden=false;
-  $('metaHeading').textContent='新建论文项目';$('closeMeta').hidden=!db.projects.length;$('deleteProject').hidden=true;
+  $('metaHeading').textContent='新建项目';$('closeMeta').hidden=!db.projects.length;$('deleteProject').hidden=true;
   showPolicy();showDraft();renderGuide('');reviewPanel();return;
  }
  ensureProject(current);
@@ -9397,8 +9549,8 @@ function select(p){
 $('new').onclick=()=>{
  current={id:'new'};editingMeta=true;$('moreMenu').hidden=true;
  Array.from(root.querySelectorAll('form')).forEach(f=>f.reset());
- $('degree').value='本科毕业论文';initQueue=[];renderInitQueue();
- setInitStep(0,false);$('initFilesFold').open=false;setIntakeTab('file');
+ $('projectCategory').value='thesis';$('degree').value='本科毕业论文';initQueue=[];renderInitQueue();
+ refreshInitSliderForCategory('thesis',true);$('initFilesFold').open=false;setIntakeTab('file');
  render();requestAnimationFrame(()=>$('title').focus());
 };
 $('toggleInfo').onclick=()=>{if(!current||current.id==='new')return;$('moreMenu').hidden=true;fillMetaForm(current);editingMeta=true;render();requestAnimationFrame(()=>$('title').focus())};
@@ -9421,7 +9573,8 @@ async function saveProjectFile(projectTitle,file,category,note='',tags=[]){
  const meta=await kb.putFile(file);
  const dup=db.kbFiles.find(x=>x.project===projectTitle&&x.sha256===meta.sha256);
  if(dup){await kb.removeBlob(meta.id);return dup}
- const rec={...meta,project:projectTitle,category,note,tags};
+ const owner=db.projects.find(x=>x.title===projectTitle);
+ const rec={...meta,project:projectTitle,projectCategory:owner?ensureProject(owner).category:'thesis',category,note,tags};
  db.kbFiles.unshift(rec);kb.toggleAttach(projectTitle,rec.id,true);
  return rec;
 }
@@ -9438,9 +9591,12 @@ $('projectForm').onsubmit=async e=>{
  e.preventDefault();
  const isNew=!current||current.id==='new';
  const until=isNew?$('startStage').value:'';
- const stages=isNew?applyCompletedUntil(defaultStages(),until):ensureProject(current).stages;
- const prog=stageProgress({stages,logs:[]});
- const p=ensureProject({...(isNew?{}:current),id:isNew?crypto.randomUUID():current.id,title:$('title').value.trim(),degree:$('degree').value||'本科毕业论文',discipline:$('discipline').value.trim(),words:+$('words').value||0,deadline:$('deadline').value,methods:$('methods').value.trim(),instructions:$('instructions').value.trim(),status:isNew?(prog.done?'进行中':'研究中'):(current.status||'研究中'),stages,created:current?.created||new Date().toISOString()});
+ const cat=inferCategory($('projectCategory').value,$('degree').value,$('title').value.trim());
+ const catMeta=PROJECT_CATEGORIES[cat]||PROJECT_CATEGORIES.thesis;
+ let stages=isNew?applyCompletedUntil(defaultStages(cat),until):ensureProject(current).stages;
+ if(!isNew&&current.category!==cat&&stages.every(s=>s.status==='todo'&&!s.note&&!s.deliverables))stages=defaultStages(cat);
+ const prog=stageProgress({category:cat,stages,logs:[]});
+ const p=ensureProject({...(isNew?{}:current),id:isNew?crypto.randomUUID():current.id,title:$('title').value.trim(),category:cat,degree:$('degree').value||catMeta.defaultDegree,discipline:$('discipline').value.trim(),words:+$('words').value||0,deadline:$('deadline').value,methods:$('methods').value.trim(),instructions:$('instructions').value.trim(),status:isNew?(prog.done?'进行中':'研究中'):(current.status||'研究中'),stages,created:current?.created||new Date().toISOString()});
  if(!p.title)return;
  if(db.projects.some(x=>x.id!==p.id&&x.title===p.title))return alert('项目名称已存在');
  if(!isNew&&current.title!==p.title){
@@ -9450,7 +9606,7 @@ $('projectForm').onsubmit=async e=>{
  }
  if(isNew&&!p.logs.length){
   const doneLast=stages.filter(s=>s.status==='done').at(-1);
-  p.logs.unshift({id:crypto.randomUUID(),at:p.created,stageId:prog.currentStage?.id||'topic',stageName:prog.currentStage?.name||'选题立项',text:doneLast?'创建论文项目 · 已完成至「'+doneLast.name+'」':'创建论文项目空间'});
+  p.logs.unshift({id:crypto.randomUUID(),at:p.created,stageId:prog.currentStage?.id||stages[0]?.id||'',stageName:prog.currentStage?.name||stages[0]?.name||'',text:doneLast?'创建'+catMeta.short+'项目 · 已完成至「'+doneLast.name+'」':'创建'+catMeta.short+'项目空间（'+catMeta.roadmapTitle+'）'});
  }
  const i=db.projects.findIndex(x=>x.id===p.id);i<0?db.projects.unshift(p):db.projects[i]=p;
  current=p;editingMeta=false;$('deleteProject').textContent='删除项目';
@@ -9525,6 +9681,23 @@ $('logForm').onsubmit=e=>{
  save();
 };
 $('toggleAddStage').onclick=()=>{$('addStageForm').hidden=!$('addStageForm').hidden;if(!$('addStageForm').hidden)$('newStageName').focus()};
+if($('stagePresetSwitch'))$('stagePresetSwitch').onchange=()=>{
+ if(!current||current.id==='new')return;
+ const nextCat=$('stagePresetSwitch').value;
+ if(nextCat===current.category)return;
+ const nextMeta=PROJECT_CATEGORIES[nextCat]||PROJECT_CATEGORIES.thesis;
+ const hasProgress=current.stages.some(s=>s.status!=='todo'||s.note||s.deliverables);
+ if(hasProgress&&!confirm('切换为「'+nextMeta.label+'」并重置为 '+nextMeta.stages.length+' 步流程模板？原有阶段备注将清空（进度日志会保留）。')){
+  $('stagePresetSwitch').value=current.category;return;
+ }
+ current.category=nextCat;
+ current.stages=defaultStages(nextCat);
+ for(const f of db.kbFiles)if(f.project===current.title)f.projectCategory=nextCat;
+ current.status='未开始';openStageId='';
+ current.logs.unshift({id:crypto.randomUUID(),at:new Date().toISOString(),stageId:current.stages[0]?.id||'',stageName:nextMeta.roadmapTitle,text:'切换项目分类为「'+nextMeta.label+'」，套用 '+current.stages.length+' 步模板'});
+ current.logs=current.logs.slice(0,80);
+ fillMetaForm(current);save();
+};
 $('addStageForm').onsubmit=e=>{
  e.preventDefault();if(!current||current.id==='new')return;
  const name=$('newStageName').value.trim();if(!name)return;
@@ -9534,7 +9707,7 @@ $('addStageForm').onsubmit=e=>{
 
 // File Upload (both Overview Dock quick drop AND KB tab, with smart auto-classification)
 async function importKBFiles(fileList,overrideCat){
- if(!current||current.id==='new')return alert('请先保存论文项目');
+ if(!current||current.id==='new')return alert('请先保存项目');
  const kb=window.paperProjectKB;if(!kb)return alert('本机文件库未就绪');
  const chosen=overrideCat||$('kbUploadCat').value||'auto';
  const msgs=[];let added=0,bibAdded=0;
@@ -9554,7 +9727,7 @@ async function importKBFiles(fileList,overrideCat){
    if(db.kbFiles.some(x=>x.project===current.title&&x.sha256===meta.sha256)){
     await kb.removeBlob(meta.id);msgs.push(file.name+' 已在库中');continue;
    }
-   const rec={...meta,project:current.title,category:cat,note:'',tags:[]};
+   const rec={...meta,project:current.title,projectCategory:current.category||'thesis',category:cat,note:'',tags:[]};
    db.kbFiles.unshift(rec);
    if(cat==='参考文献原文')linkRefPdfToSource(current.title,rec);
    kb.toggleAttach(current.title,meta.id,true);added++;
@@ -9639,7 +9812,7 @@ $('toggleNoteForm').onclick=()=>{
 };
 $('cancelNoteEdit').onclick=resetNoteForm;
 $('noteForm').onsubmit=e=>{
- e.preventDefault();if(!current||current.id==='new')return alert('请先保存论文项目');
+ e.preventDefault();if(!current||current.id==='new')return alert('请先保存项目');
  const title=$('noteTitle').value.trim(),content=$('noteContent').value.trim();if(!title||!content)return;
  const tags=$('noteTags').value.split(/[,，、\s]+/).map(x=>x.trim()).filter(Boolean).slice(0,10);
  const editId=$('noteEditId').value;
@@ -9844,15 +10017,18 @@ function showRecovery(box,q){
 
 function updateLinkedBanner(title){
  const kb=window.paperProjectKB,files=db.kbFiles.filter(x=>x.project===title);
- const sel=kb?kb.selectedIds(title).filter(id=>files.some(f=>f.id===id)).length:0;
+ const p=db.projects.find(x=>x.title===title);
+ if(p){ensureProject(p);window.paperShelf?.setScope?.(p.category)}
+ const sel=kb?kb.selectedIds(title).filter(id=>files.some(f=>f.id===id&&f.hasBlob!==false)).length:0;
  const notes=db.notes.filter(x=>x.project===title).length;
- el('linkedTitle').textContent='已关联论文项目 · '+title+'（指令、进度、'+notes+' 条笔记'+(sel?'、已附 '+sel+' 份知识库文件':'')+'）';
+ const catTag=p?('['+PROJECT_CATEGORIES[p.category]?.short+'] '):'';
+ el('linkedTitle').textContent='已关联项目 · '+catTag+title+'（指令、进度、'+notes+' 条笔记'+(sel?'、已附 '+sel+' 份知识库文件':'')+'）';
 }
 
 function handoffToWriting(stage=null,useBoard=false){
  $('moreMenu').hidden=true;
  const p=read().projects.find(x=>x.id===current?.id),warn=t=>$('handoff').textContent=t;
- if(!p)return warn('请先选择并保存论文项目。');
+ if(!p)return warn('请先选择并保存项目。');
  if(busy)return warn('请等待当前批次完成派发。');
  if(/[|｜\t\r\n]/.test(p.title))return warn('请移除题目中的分隔符后保存。');
  const field=el('lines');
@@ -9876,7 +10052,7 @@ function switchTab(study){
  if(study&&snapshot!==localStorage.getItem(key))sync();window.scrollTo(0,0);
 }
 el('studyTab').onclick=()=>switchTab(true);el('writeTab').onclick=()=>switchTab(false);
-el('unlink').onclick=()=>{delete el('linked').dataset.project;el('linked').hidden=true;preview()};
+el('unlink').onclick=()=>{delete el('linked').dataset.project;el('linked').hidden=true;window.paperShelf?.setScope?.('all');preview()};
 $('sendWriting').onclick=()=>handoffToWriting(null,false);
 $('sendBoard').onclick=()=>handoffToWriting(stageProgress(current).currentStage,true);
 })();
