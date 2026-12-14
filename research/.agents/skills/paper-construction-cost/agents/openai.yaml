@@ -1,0 +1,4 @@
+interface:
+  display_name: "工程造价研究"
+  short_description: "工程量与计价核对的证据整理、方法选择与复核"
+  default_prompt: "使用 $paper-construction-cost 复核工程量与计价核对并整理底稿。"

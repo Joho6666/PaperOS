@@ -1,0 +1,69 @@
+{
+  "aliases": [
+    "外语"
+  ],
+  "discipline": "外国语言文学",
+  "skill": "paper-foreign-literature",
+  "focus": "跨语言文本比较",
+  "fields": [
+    "语种",
+    "原作版本",
+    "段落编号",
+    "译本",
+    "语境",
+    "差异类别"
+  ],
+  "deliverable": "跨语言文本比较底稿",
+  "question": "研究跨语言文本比较时，如何从语种追溯到差异类别，哪些记录不能直接比较？",
+  "queries": [
+    "外国语言文学 AND 跨语言文本比较",
+    "跨语言文本比较 AND 差异类别"
+  ],
+  "method": "固定可比文类和语料时期，按语段对齐原文与译文，说明转写规则。",
+  "risk": "无法逐句对应时保留合并与省略标记，不能任意删去无对齐片段。",
+  "layout": "以语种为索引，单列差异类别和出处。引文保留页码或时间码，分开记录材料与解释。",
+  "materials": [
+    "语种来源记录",
+    "跨语言文本比较工作表",
+    "差异类别复核说明"
+  ],
+  "templateVariables": [
+    "语种",
+    "原作版本",
+    "段落编号",
+    "译本",
+    "语境",
+    "差异类别"
+  ],
+  "scenarios": [
+    {
+      "topic": "整理跨语言文本比较的证据",
+      "procedure": "固定可比文类和语料时期，按语段对齐原文与译文，说明转写规则。"
+    },
+    {
+      "topic": "检查结论适用条件",
+      "procedure": "无法逐句对应时保留合并与省略标记，不能任意删去无对齐片段。"
+    }
+  ],
+  "checks": [
+    "语种与原作版本能否定位到同一份原始材料？",
+    "调整段落编号的口径后，差异类别的解释是否仍然成立？"
+  ],
+  "example": "抽取一条语种记录，沿“语种 → 原作版本 → 段落编号 → 译本 → 语境 → 差异类别”回查。遇到无法核实的环节就标明缺口。",
+  "references": [
+    {
+      "name": "TEI P5 校勘记",
+      "url": "https://tei-c.org/Vault/P5/4.11.0/doc/tei-p5-doc/en/html/TC.html",
+      "use": "按题目核查资料的定义、适用范围与版本。",
+      "basis": "公开检索摘要与入口，正式引用前须回查原文",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "欧洲委员会 CEFR 语言框架",
+      "url": "https://book.coe.int/en/education-and-modern-languages/11833-pdf-common-european-framework-of-reference-for-languages-learning-teaching-assessment-companion-volume-estonian-version.html",
+      "use": "按题目核查资料的定义、适用范围与版本。",
+      "basis": "公开检索摘要与入口，正式引用前须回查原文",
+      "checked": "2026-12-14"
+    }
+  ]
+}

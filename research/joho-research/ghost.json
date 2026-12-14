@@ -1,0 +1,740 @@
+{
+  "schemaVersion": 3,
+  "minCindyVersion": "0.1.174",
+  "id": "joho-research",
+  "name": "论文研究工作台",
+  "description": "管理论文研究项目、文献、引用、数据、诚信检查与批处理队列。",
+  "whenToUse": "论文选题、文献检索、可核验引用、提纲、数据分析记录、格式排版、学术诚信自查和多项目批处理。 按项目专业匹配研究 Skill 和学科资料时使用 resolve_research_skill。",
+  "version": "1.8.0",
+  "kind": "chip",
+  "entry": "main.js",
+  "mainView": {
+    "title": "论文研究工作台",
+    "icon": "chart-column",
+    "html": "research.html",
+    "open": "sidebar",
+    "side": "right"
+  },
+  "command": "论文研究",
+  "tools": [
+    {
+      "name": "list_research_templates",
+      "description": "列出专业模板，提供 discipline 时返回该专业的研究示例、检索式、材料与排版建议。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "discipline": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "apply_research_template",
+      "description": "给已有项目应用专业研究模板，只创建提纲和数据字典骨架，不生成正文、数据或引用。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string"
+          },
+          "template": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "project"
+        ]
+      }
+    },
+    {
+      "name": "readiness_audit",
+      "description": "检查项目是否达到定稿准备条件，列出缺失来源、提纲、数据、格式、诚信和真实检测报告。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string"
+          },
+          "require_detection_report": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "project"
+        ]
+      }
+    },
+    {
+      "name": "export_research_packet",
+      "description": "导出项目研究包的结构化摘要、来源、提纲、数据字典、格式清单和检测登记，便于批量交接和备份。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "project"
+        ]
+      }
+    },
+    {
+      "name": "create_project",
+      "description": "创建合规论文研究项目。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "discipline": {
+            "type": "string"
+          },
+          "words": {
+            "type": "number"
+          },
+          "deadline": {
+            "type": "string"
+          },
+          "methods": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ]
+      }
+    },
+    {
+      "name": "delete_project",
+      "description": "删除本机研究项目及其来源、提纲、数据字典、格式和检测登记。仅删除本插件本机数据。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ]
+      }
+    },
+    {
+      "name": "batch_create_projects",
+      "description": "批量创建独立研究项目，每个项目单独保存。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "projects": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "required": [
+          "projects"
+        ]
+      }
+    },
+    {
+      "name": "add_source",
+      "description": "添加可核验文献卡片，不生成虚假来源。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "authors": {
+            "type": "string"
+          },
+          "year": {
+            "type": "number"
+          },
+          "doi": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "project",
+          "title"
+        ]
+      }
+    },
+    {
+      "name": "create_outline",
+      "description": "保存章节、论点、证据和待办，供研究工作台使用。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "required": [
+          "project",
+          "items"
+        ]
+      }
+    },
+    {
+      "name": "add_data_dictionary",
+      "description": "保存数据变量、定义、编码和来源，不生成数据值。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string"
+          },
+          "variables": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "required": [
+          "project",
+          "variables"
+        ]
+      }
+    },
+    {
+      "name": "format_check",
+      "description": "生成学校论文格式检查清单。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string"
+          },
+          "style": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "project"
+        ]
+      }
+    },
+    {
+      "name": "import_detection_report",
+      "description": "登记用户从真实查重或 AIGC 服务取得的原始报告，不伪造检测结果。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string"
+          },
+          "provider": {
+            "type": "string"
+          },
+          "report_type": {
+            "type": "string",
+            "enum": [
+              "similarity",
+              "aigc"
+            ]
+          },
+          "score": {
+            "type": "number"
+          },
+          "report_url": {
+            "type": "string"
+          },
+          "report_date": {
+            "type": "string"
+          },
+          "draft_sha256": {
+            "type": "string",
+            "description": "本次稿件 SHA-256"
+          },
+          "task_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "project",
+          "provider",
+          "report_type",
+          "report_url",
+          "draft_sha256",
+          "report_date"
+        ]
+      }
+    },
+    {
+      "name": "integrity_check",
+      "description": "生成学术诚信检查清单，不伪造查重率或 AIGC 检测率。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "project",
+          "text"
+        ]
+      }
+    },
+    {
+      "name": "audit_sources",
+      "description": "审计项目文献卡片的 DOI/URL、作者、年份、重复题名和待核验状态。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "project"
+        ]
+      }
+    },
+    {
+      "name": "batch_status",
+      "description": "按项目汇总来源审计、提纲、数据字典、格式清单、诚信清单和真实检测报告登记状态。",
+      "parameters": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "import_sources",
+      "description": "按项目批量导入标准化候选卡，跳过重复 DOI 或同名记录，不自动确认原文。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "required": [
+          "project",
+          "sources"
+        ]
+      }
+    },
+    {
+      "name": "register_detection_adapter",
+      "description": "登记用户有授权的真实查重或 AIGC 服务适配器配置，不保存密钥、不自动发送论文内容。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "report_type": {
+            "type": "string",
+            "enum": [
+              "similarity",
+              "aigc"
+            ]
+          },
+          "submit_url": {
+            "type": "string"
+          },
+          "status_url": {
+            "type": "string"
+          },
+          "auth_mode": {
+            "type": "string",
+            "enum": [
+              "host_secret",
+              "oauth",
+              "none"
+            ]
+          },
+          "privacy_note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "report_type",
+          "submit_url",
+          "auth_mode",
+          "privacy_note"
+        ]
+      }
+    },
+    {
+      "name": "prepare_browser_detection",
+      "description": "根据已登记浏览器检测任务生成 Ego Lite 执行计划，明确登录、文件、确认、报告回写和停止条件。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string"
+          },
+          "task_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "project",
+          "task_id"
+        ]
+      }
+    },
+    {
+      "name": "queue_browser_detection",
+      "description": "登记待由 Ego Lite 浏览器执行的真实查重或 AIGC 检测任务，不保存账号密码。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string"
+          },
+          "platform": {
+            "type": "string"
+          },
+          "report_type": {
+            "type": "string",
+            "enum": [
+              "similarity",
+              "aigc"
+            ]
+          },
+          "file_name": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "draft_sha256": {
+            "type": "string",
+            "description": "本次稿件 SHA-256"
+          }
+        },
+        "required": [
+          "project",
+          "platform",
+          "report_type",
+          "file_name",
+          "draft_sha256"
+        ]
+      }
+    },
+    {
+      "name": "detection_status",
+      "description": "查看查重或 AIGC 检测服务是否已配置。未配置时只返回待接入状态，不生成检测结果。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "provider": {
+            "type": "string"
+          },
+          "report_type": {
+            "type": "string",
+            "enum": [
+              "similarity",
+              "aigc"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "batch_summary",
+      "description": "汇总多个研究项目的来源、提纲、数据和待办状态。",
+      "parameters": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "batch_readiness",
+      "description": "一次审计所有项目，返回缺项和待复核状态。默认分别要求查重及 AIGC 报告。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "require_detection_report": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    {
+      "name": "plan_literature_search",
+      "description": "根据项目和公开检索词生成学术套件的 Crossref 检索请求清单。未给检索词时返回专业示例，不联网。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "jobs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "project": {
+                  "type": "string"
+                },
+                "queries": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "project"
+              ]
+            }
+          },
+          "limit": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "jobs"
+        ]
+      }
+    },
+    {
+      "name": "register_manuscript",
+      "description": "登记当前稿件的文件名和本地 SHA-256，换稿后原报告不再计入当前版本。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string"
+          },
+          "file_name": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "project",
+          "file_name",
+          "sha256"
+        ]
+      }
+    },
+    {
+      "name": "browser_detection_progress",
+      "description": "只读查询本机检测任务及恢复步骤。可按项目或任务筛选，未指定则汇总全部。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string"
+          },
+          "task_id": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "update_browser_detection",
+      "description": "更新本地任务记录，不操作浏览器。提交前暂停或恢复，单次提交前先登记 begin，结果不明用 uncertain，核实受理后用 accept。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string"
+          },
+          "task_id": {
+            "type": "string"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "pause",
+              "resume",
+              "begin",
+              "uncertain",
+              "accept"
+            ]
+          },
+          "revision": {
+            "type": "integer"
+          },
+          "draft_sha256": {
+            "type": "string"
+          },
+          "file_name": {
+            "type": "string"
+          },
+          "confirmed": {
+            "type": "boolean",
+            "description": "仅在用户明确授权且实际核对平台、文件、费用后填写"
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "login",
+              "permission",
+              "payment",
+              "file",
+              "page",
+              "network",
+              "timeout",
+              "interrupted"
+            ]
+          },
+          "platform_id": {
+            "type": "string",
+            "description": "仅填平台回执任务号"
+          },
+          "limit": {
+            "type": "number"
+          },
+          "origin": {
+            "type": "string",
+            "description": "本次浏览器页面的实际 HTTPS origin"
+          },
+          "fee_fen": {
+            "type": "integer",
+            "description": "实际应付人民币分，已确认免费才填 0"
+          },
+          "payment_confirmed": {
+            "type": "boolean",
+            "description": "本次费用已获用户明确授权"
+          }
+        },
+        "required": [
+          "project",
+          "task_id",
+          "revision",
+          "draft_sha256",
+          "action"
+        ]
+      }
+    },
+    {
+      "name": "detection_catalog",
+      "description": "查看七个平台的查重与 AIGC 入口、费用分类及来源。",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "set_detection_policy",
+      "description": "替换项目检测规则。只提交选中的检测项，limit 为百分比。达到或超过上限需要修改。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "similarity": {
+            "type": "object",
+            "properties": {
+              "platform": {
+                "type": "string"
+              },
+              "limit": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "platform",
+              "limit"
+            ]
+          },
+          "aigc": {
+            "type": "object",
+            "properties": {
+              "platform": {
+                "type": "string"
+              },
+              "limit": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "platform",
+              "limit"
+            ]
+          },
+          "project": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "project"
+        ]
+      }
+    },
+    {
+      "name": "detection_review",
+      "description": "查看原报告复核状态、比例与修改事项。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "project"
+        ]
+      }
+    },
+    {
+      "name": "resolve_research_skill",
+      "description": "按项目或专业准确匹配独立 Skill，读取操作说明、专业知识库、底稿字段和可追溯资料。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string"
+          },
+          "discipline": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "search_research_majors",
+      "description": "按 2026 本科专业名、代码、专业类或门类搜索，每页 30 项，offset 从 0 起。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "offset": {
+            "type": "integer"
+          }
+        }
+      }
+    }
+  ],
+  "releaseNotes": "新增工科、理科、文史哲、艺术等研究方向。可按教育部 2026 年本科专业名称、代码及门类查询，区分同名指南与共用指南。"
+}

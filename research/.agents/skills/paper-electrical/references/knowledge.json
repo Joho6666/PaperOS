@@ -1,0 +1,73 @@
+{
+  "aliases": [
+    "电气自动化"
+  ],
+  "discipline": "电气工程",
+  "skill": "paper-electrical",
+  "focus": "配电负荷与能耗核算",
+  "fields": [
+    "回路",
+    "电压口径",
+    "功率因数",
+    "有功功率",
+    "时段",
+    "电量"
+  ],
+  "deliverable": "配电负荷与能耗核算底稿",
+  "question": "设备铭牌功率为何不能直接作为月电量？",
+  "queries": [
+    "电气工程 AND 配电负荷与能耗核算",
+    "electrical energy metering active power"
+  ],
+  "method": "用已有测量记录核对单相与三相口径，比较分项积分和总表电量。",
+  "risk": "峰值功率与周期平均功率不能直接相加，先对齐采样间隔。",
+  "layout": "以回路为索引，单列电量和出处。图表注明单位、版本与工况，原始记录和派生量分列。",
+  "materials": [
+    "回路清单",
+    "分项功率记录",
+    "电表起止读数"
+  ],
+  "templateVariables": [
+    "回路",
+    "电压口径",
+    "功率因数",
+    "有功功率",
+    "时段",
+    "电量"
+  ],
+  "scenarios": [
+    {
+      "topic": "整理配电负荷与能耗核算的证据",
+      "procedure": "用已有测量记录核对单相与三相口径，比较分项积分和总表电量。"
+    },
+    {
+      "topic": "检查结论适用条件",
+      "procedure": "峰值功率与周期平均功率不能直接相加，先对齐采样间隔。"
+    },
+    {
+      "topic": "能耗核算",
+      "procedure": "等间隔记录按各时段平均有功功率乘以小时数后求和，注明千瓦与千瓦时。"
+    }
+  ],
+  "checks": [
+    "有功与视在功率是否分开？",
+    "是否标注采样间隔？"
+  ],
+  "example": "照明分表与总表有差额时先查计量范围和时间戳，再查计量偏差。",
+  "references": [
+    {
+      "name": "MIT 电路定律课程材料",
+      "url": "https://ocw.mit.edu/courses/6-071j-introduction-to-electronics-signals-and-measurement-spring-2006/resources/03_kirchhoff1/",
+      "use": "按题目核查资料的定义、适用范围与版本。",
+      "basis": "公开检索摘要与入口，正式引用前须回查原文",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "NIST TN1297 测量不确定度",
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/TN/nbstechnicalnote1297-1993.pdf",
+      "use": "按题目核查资料的定义、适用范围与版本。",
+      "basis": "公开检索摘要与入口，正式引用前须回查原文",
+      "checked": "2026-12-14"
+    }
+  ]
+}

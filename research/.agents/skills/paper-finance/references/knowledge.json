@@ -1,0 +1,69 @@
+{
+  "aliases": [
+    "金融学",
+    "金融工程"
+  ],
+  "question": "公司公告前后的异常收益对事件窗口是否敏感？",
+  "queries": [
+    "事件研究法 AND 公告效应 AND 异常收益",
+    "event study AND abnormal returns AND announcement"
+  ],
+  "method": "核实交易所公告时间，按交易日对齐盘后公告。分开估计窗和事件窗，固定基准与复权口径后比较多个预设窗口。",
+  "materials": [
+    "公告时间索引",
+    "交易日行情与基准",
+    "事件窗口计算底稿"
+  ],
+  "risk": "检查停牌、同期重大公告和幸存者偏差，避免事后挑选收益最高的窗口。",
+  "layout": "事件图以相对交易日为横轴，注明收益单位和区间估计方法。",
+  "templateVariables": [
+    "asset",
+    "return"
+  ],
+  "discipline": "金融",
+  "skill": "paper-finance",
+  "focus": "公告事件研究与市场数据",
+  "scenarios": [
+    {
+      "topic": "事件日如何确定",
+      "procedure": "保存首次披露来源、时区和时点。用交易日历标记公告后首个可交易时点，单列停牌、补充公告及同日其他事件。"
+    },
+    {
+      "topic": "怎样计算异常收益",
+      "procedure": "将估计窗、间隔和事件窗分开。统一复权与基准口径，按日核对实际和预期收益，预先确定替代窗口。"
+    }
+  ],
+  "example": "周五收盘后公告且下周一休市。以真实交易日历确定首个可反应交易日，只有日期时保留两种对齐方案对比。",
+  "fields": [
+    "证券代码",
+    "披露时点",
+    "交易日",
+    "估计窗",
+    "事件窗",
+    "实际收益",
+    "预期收益",
+    "异常收益",
+    "重叠事件"
+  ],
+  "deliverable": "事件日历与异常收益表",
+  "checks": [
+    "估计窗是否包含事件日信息？",
+    "是否只留下显著的窗口？"
+  ],
+  "references": [
+    {
+      "name": "沃顿 WRDS · CIZ 事件研究宏",
+      "url": "https://wrds-www.wharton.upenn.edu/pages/wrds-research/macros/run-an-event-study-ciz-format-macro/",
+      "use": "核对估计窗、间隔和事件窗的交易日参数，示例设置不能直接当作项目要求。",
+      "checked": "2026-12-14",
+      "basis": "公开检索记录与摘要，引用前复核原文"
+    },
+    {
+      "name": "上海证券交易所 · 科创板公司公告示例",
+      "url": "https://star.sse.com.cn/star/market/stocklist/info/announcement/index.shtml?COMPANY_CODE=688057",
+      "use": "按证券代码定位公告并核对披露日期，精确时点另查原始披露。",
+      "checked": "2026-12-14",
+      "basis": "公开检索记录与摘要，引用前复核原文"
+    }
+  ]
+}

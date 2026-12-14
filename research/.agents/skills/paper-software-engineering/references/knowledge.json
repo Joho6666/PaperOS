@@ -1,0 +1,69 @@
+{
+  "aliases": [
+    "软件开发工程"
+  ],
+  "discipline": "软件工程",
+  "skill": "paper-software-engineering",
+  "focus": "需求与测试追溯",
+  "fields": [
+    "需求号",
+    "变更版本",
+    "用例编号",
+    "期望行为",
+    "实际行为",
+    "日志位置"
+  ],
+  "deliverable": "需求与测试追溯底稿",
+  "question": "研究需求与测试追溯时，如何从需求号追溯到日志位置，哪些记录不能直接比较？",
+  "queries": [
+    "软件工程 AND 需求与测试追溯",
+    "需求与测试追溯 AND 日志位置"
+  ],
+  "method": "从需求映射到正常、边界和异常用例，固定构建版本并记录可复现步骤。",
+  "risk": "界面截图不能替代业务结果验证，变更后补跑关联回归用例。",
+  "layout": "以需求号为索引，单列日志位置和出处。图表注明单位、版本与工况，原始记录和派生量分列。",
+  "materials": [
+    "环境与版本清单",
+    "可复现实验脚本",
+    "原始测试日志"
+  ],
+  "templateVariables": [
+    "需求号",
+    "变更版本",
+    "用例编号",
+    "期望行为",
+    "实际行为",
+    "日志位置"
+  ],
+  "scenarios": [
+    {
+      "topic": "整理需求与测试追溯的证据",
+      "procedure": "从需求映射到正常、边界和异常用例，固定构建版本并记录可复现步骤。"
+    },
+    {
+      "topic": "检查结论适用条件",
+      "procedure": "界面截图不能替代业务结果验证，变更后补跑关联回归用例。"
+    }
+  ],
+  "checks": [
+    "需求号与变更版本能否定位到同一份原始材料？",
+    "调整用例编号的口径后，日志位置的解释是否仍然成立？"
+  ],
+  "example": "抽取一条需求号记录，沿“需求号 → 变更版本 → 用例编号 → 期望行为 → 实际行为 → 日志位置”回查。遇到无法核实的环节就标明缺口。",
+  "references": [
+    {
+      "name": "ACM · Artifact Review and Badging",
+      "url": "https://www.acm.org/publications/policies/artifact-review-and-badging-current",
+      "use": "按题目核查资料的定义、适用范围与版本。",
+      "basis": "公开检索摘要与入口，正式引用前须回查原文",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Grafana k6 · Thresholds",
+      "url": "https://grafana.com/docs/k6/latest/using-k6/thresholds/",
+      "use": "按题目核查资料的定义、适用范围与版本。",
+      "basis": "公开检索摘要与入口，正式引用前须回查原文",
+      "checked": "2026-12-14"
+    }
+  ]
+}

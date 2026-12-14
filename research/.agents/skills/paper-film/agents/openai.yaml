@@ -1,0 +1,4 @@
+interface:
+  display_name: "戏剧与影视学研究"
+  short_description: "镜头与叙事结构的证据整理、方法选择与复核"
+  default_prompt: "使用 $paper-film 复核镜头与叙事结构并整理底稿。"

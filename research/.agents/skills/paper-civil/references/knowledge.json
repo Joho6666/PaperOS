@@ -1,0 +1,73 @@
+{
+  "aliases": [
+    "土木"
+  ],
+  "discipline": "土木工程",
+  "skill": "paper-civil",
+  "focus": "结构模型与图纸一致性",
+  "fields": [
+    "构件编号",
+    "图纸版次",
+    "截面",
+    "材料等级",
+    "计算工况",
+    "复核差异"
+  ],
+  "deliverable": "结构模型与图纸一致性底稿",
+  "question": "设计变更后哪些计算结果必须复查？",
+  "queries": [
+    "土木工程 AND 结构模型与图纸一致性",
+    "IFC model validation structural consistency"
+  ],
+  "method": "用构件编号连接图纸、模型与计算书，逐项核对边界条件和单位。",
+  "risk": "支座或截面变更后重查受影响构件，工程验收另核现行规范与资质要求。",
+  "layout": "以构件编号为索引，单列复核差异和出处。图表注明单位、版本与工况，原始记录和派生量分列。",
+  "materials": [
+    "图纸版本表",
+    "模型导出清单",
+    "计算书定位表"
+  ],
+  "templateVariables": [
+    "构件编号",
+    "图纸版次",
+    "截面",
+    "材料等级",
+    "计算工况",
+    "复核差异"
+  ],
+  "scenarios": [
+    {
+      "topic": "整理结构模型与图纸一致性的证据",
+      "procedure": "用构件编号连接图纸、模型与计算书，逐项核对边界条件和单位。"
+    },
+    {
+      "topic": "检查结论适用条件",
+      "procedure": "支座或截面变更后重查受影响构件，工程验收另核现行规范与资质要求。"
+    },
+    {
+      "topic": "模型对照",
+      "procedure": "按构件唯一编号列设计版、建模版、计算版的截面与支承差异，记录修改传递路径。"
+    }
+  ],
+  "checks": [
+    "几何和荷载单位一致吗？",
+    "每项结论是否有对应规范版本？"
+  ],
+  "example": "同名构件在不同楼层尺寸不同，应用楼层和构件编号组成联合键。",
+  "references": [
+    {
+      "name": "buildingSMART IFC 数据管理指南",
+      "url": "https://comms.buildingsmart.org/hubfs/BxLT%20IFC%20Guideline%20FM.pdf",
+      "use": "按题目核查资料的定义、适用范围与版本。",
+      "basis": "公开检索摘要与入口，正式引用前须回查原文",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "COMSOL 模型收敛与精度",
+      "url": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_modeling.19.043.html",
+      "use": "按题目核查资料的定义、适用范围与版本。",
+      "basis": "公开检索摘要与入口，正式引用前须回查原文",
+      "checked": "2026-12-14"
+    }
+  ]
+}

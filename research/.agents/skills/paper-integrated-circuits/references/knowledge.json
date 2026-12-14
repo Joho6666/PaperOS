@@ -1,0 +1,69 @@
+{
+  "aliases": [
+    "集成电路设计"
+  ],
+  "discipline": "集成电路",
+  "skill": "paper-integrated-circuits",
+  "focus": "电路仿真与时序结果",
+  "fields": [
+    "电路模块",
+    "模型版本",
+    "工况",
+    "输入向量",
+    "输出时序",
+    "延迟"
+  ],
+  "deliverable": "电路仿真与时序结果底稿",
+  "question": "研究电路仿真与时序结果时，如何从电路模块追溯到延迟，哪些记录不能直接比较？",
+  "queries": [
+    "集成电路 AND 电路仿真与时序结果",
+    "电路仿真与时序结果 AND 延迟"
+  ],
+  "method": "在相同模型与输入序列下比较逻辑功能和传播延迟，保留仿真波形。",
+  "risk": "典型工况不能覆盖全部边界，注明模型有效范围与采样步长。",
+  "layout": "以电路模块为索引，单列延迟和出处。图表注明单位、版本与工况，原始记录和派生量分列。",
+  "materials": [
+    "电路模块来源记录",
+    "电路仿真与时序结果工作表",
+    "延迟复核说明"
+  ],
+  "templateVariables": [
+    "电路模块",
+    "模型版本",
+    "工况",
+    "输入向量",
+    "输出时序",
+    "延迟"
+  ],
+  "scenarios": [
+    {
+      "topic": "整理电路仿真与时序结果的证据",
+      "procedure": "在相同模型与输入序列下比较逻辑功能和传播延迟，保留仿真波形。"
+    },
+    {
+      "topic": "检查结论适用条件",
+      "procedure": "典型工况不能覆盖全部边界，注明模型有效范围与采样步长。"
+    }
+  ],
+  "checks": [
+    "电路模块与模型版本能否定位到同一份原始材料？",
+    "调整工况的口径后，延迟的解释是否仍然成立？"
+  ],
+  "example": "抽取一条电路模块记录，沿“电路模块 → 模型版本 → 工况 → 输入向量 → 输出时序 → 延迟”回查。遇到无法核实的环节就标明缺口。",
+  "references": [
+    {
+      "name": "MIT 电路定律课程材料",
+      "url": "https://ocw.mit.edu/courses/6-071j-introduction-to-electronics-signals-and-measurement-spring-2006/resources/03_kirchhoff1/",
+      "use": "按题目核查资料的定义、适用范围与版本。",
+      "basis": "公开检索摘要与入口，正式引用前须回查原文",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "MathWorks 时域响应指标",
+      "url": "https://de.mathworks.com/help/control/ug/obtain-system-characteristics.html",
+      "use": "按题目核查资料的定义、适用范围与版本。",
+      "basis": "公开检索摘要与入口，正式引用前须回查原文",
+      "checked": "2026-12-14"
+    }
+  ]
+}

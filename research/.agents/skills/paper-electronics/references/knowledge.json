@@ -1,0 +1,73 @@
+{
+  "aliases": [
+    "电子工程"
+  ],
+  "discipline": "电子信息",
+  "skill": "paper-electronics",
+  "focus": "采样信号频谱与噪声",
+  "fields": [
+    "通道",
+    "采样率",
+    "窗函数",
+    "段长",
+    "频率",
+    "谱密度单位"
+  ],
+  "deliverable": "采样信号频谱与噪声底稿",
+  "question": "采样频率和分段长度如何影响谱峰分辨？",
+  "queries": [
+    "电子信息 AND 采样信号频谱与噪声",
+    "Welch power spectral density frequency resolution"
+  ],
+  "method": "保留时域记录，说明去趋势、窗长、重叠比例和频率分辨率。",
+  "risk": "更换段长复核谱峰，区分功率谱与功率谱密度的单位。",
+  "layout": "以通道为索引，单列谱密度单位和出处。图表注明单位、版本与工况，原始记录和派生量分列。",
+  "materials": [
+    "波形记录",
+    "采样与窗口参数",
+    "频谱图及单位"
+  ],
+  "templateVariables": [
+    "通道",
+    "采样率",
+    "窗函数",
+    "段长",
+    "频率",
+    "谱密度单位"
+  ],
+  "scenarios": [
+    {
+      "topic": "整理采样信号频谱与噪声的证据",
+      "procedure": "保留时域记录，说明去趋势、窗长、重叠比例和频率分辨率。"
+    },
+    {
+      "topic": "检查结论适用条件",
+      "procedure": "更换段长复核谱峰，区分功率谱与功率谱密度的单位。"
+    },
+    {
+      "topic": "频谱分析",
+      "procedure": "对实值信号核查奈奎斯特频率和有效带宽。标出 FFT 频率栅格间隔与实际窗分辨能力。"
+    }
+  ],
+  "checks": [
+    "幅度和功率是否混用？",
+    "不同通道的增益是否可比？"
+  ],
+  "example": "零填充后谱线变密时，不能据此认定已经分开两个相邻信号。",
+  "references": [
+    {
+      "name": "SciPy Welch 功率谱估计",
+      "url": "https://docs.scipy.org/doc/scipy-0.17.0/reference/generated/scipy.signal.welch.html",
+      "use": "按题目核查资料的定义、适用范围与版本。",
+      "basis": "公开检索摘要与入口，正式引用前须回查原文",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "MIT 电路定律课程材料",
+      "url": "https://ocw.mit.edu/courses/6-071j-introduction-to-electronics-signals-and-measurement-spring-2006/resources/03_kirchhoff1/",
+      "use": "按题目核查资料的定义、适用范围与版本。",
+      "basis": "公开检索摘要与入口，正式引用前须回查原文",
+      "checked": "2026-12-14"
+    }
+  ]
+}

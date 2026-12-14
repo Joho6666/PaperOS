@@ -1,0 +1,4 @@
+interface:
+  display_name: "汉语言文学研究"
+  short_description: "文本意象与叙述分析的证据整理、方法选择与复核"
+  default_prompt: "使用 $paper-chinese 复核文本意象与叙述分析并整理底稿。"

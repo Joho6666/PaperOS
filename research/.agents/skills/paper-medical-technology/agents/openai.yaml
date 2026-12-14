@@ -1,0 +1,4 @@
+interface:
+  display_name: "医学技术研究"
+  short_description: "测量方法一致性的证据整理、方法选择与复核"
+  default_prompt: "使用 $paper-medical-technology 复核测量方法一致性并整理底稿。"

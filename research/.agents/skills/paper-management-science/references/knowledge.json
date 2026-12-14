@@ -1,0 +1,69 @@
+{
+  "aliases": [
+    "管科"
+  ],
+  "discipline": "管理科学与工程",
+  "skill": "paper-management-science",
+  "focus": "多目标方案评价",
+  "fields": [
+    "备选方案",
+    "指标方向",
+    "单位",
+    "权重来源",
+    "约束",
+    "敏感性"
+  ],
+  "deliverable": "多目标方案评价底稿",
+  "question": "研究多目标方案评价时，如何从备选方案追溯到敏感性，哪些记录不能直接比较？",
+  "queries": [
+    "管理科学与工程 AND 多目标方案评价",
+    "多目标方案评价 AND 敏感性"
+  ],
+  "method": "先按硬约束筛选可行方案，再统一指标方向并注明权重依据。",
+  "risk": "替换权重或归一化方法后复算排序，解释名次变化。",
+  "layout": "以备选方案为索引，单列敏感性和出处。引文保留页码或时间码，分开记录材料与解释。",
+  "materials": [
+    "备选方案来源记录",
+    "多目标方案评价工作表",
+    "敏感性复核说明"
+  ],
+  "templateVariables": [
+    "备选方案",
+    "指标方向",
+    "单位",
+    "权重来源",
+    "约束",
+    "敏感性"
+  ],
+  "scenarios": [
+    {
+      "topic": "整理多目标方案评价的证据",
+      "procedure": "先按硬约束筛选可行方案，再统一指标方向并注明权重依据。"
+    },
+    {
+      "topic": "检查结论适用条件",
+      "procedure": "替换权重或归一化方法后复算排序，解释名次变化。"
+    }
+  ],
+  "checks": [
+    "备选方案与指标方向能否定位到同一份原始材料？",
+    "调整单位的口径后，敏感性的解释是否仍然成立？"
+  ],
+  "example": "抽取一条备选方案记录，沿“备选方案 → 指标方向 → 单位 → 权重来源 → 约束 → 敏感性”回查。遇到无法核实的环节就标明缺口。",
+  "references": [
+    {
+      "name": "Google OR-Tools 作业车间调度",
+      "url": "https://developers.google.com/optimization/scheduling/job_shop",
+      "use": "按题目核查资料的定义、适用范围与版本。",
+      "basis": "公开检索摘要与入口，正式引用前须回查原文",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "世界银行 成果衡量与影响评估",
+      "url": "https://blogs.worldbank.org/zh/opendata/finding-the-signal-in-the-score--how-the-world-bank-group-is-ali",
+      "use": "按题目核查资料的定义、适用范围与版本。",
+      "basis": "公开检索摘要与入口，正式引用前须回查原文",
+      "checked": "2026-12-14"
+    }
+  ]
+}

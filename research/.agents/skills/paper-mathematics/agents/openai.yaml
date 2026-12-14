@@ -1,0 +1,4 @@
+interface:
+  display_name: "数学研究"
+  short_description: "命题证明与反例的证据整理、方法选择与复核"
+  default_prompt: "使用 $paper-mathematics 复核命题证明与反例并整理底稿。"

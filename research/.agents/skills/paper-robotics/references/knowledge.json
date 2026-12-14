@@ -1,0 +1,73 @@
+{
+  "aliases": [
+    "机器人技术"
+  ],
+  "discipline": "机器人工程",
+  "skill": "paper-robotics",
+  "focus": "教学机械臂仿真轨迹",
+  "fields": [
+    "参考坐标系",
+    "时间戳",
+    "目标位姿",
+    "实际位姿",
+    "位置误差",
+    "角度误差"
+  ],
+  "deliverable": "教学机械臂仿真轨迹底稿",
+  "question": "轨迹偏差来自运动模型还是时间同步？",
+  "queries": [
+    "机器人工程 AND 教学机械臂仿真轨迹",
+    "ROS tf2 trajectory alignment"
+  ],
+  "method": "把仿真轨迹转换到同一坐标系并对齐时间，再分别统计姿态与位置误差。",
+  "risk": "坐标系方向、角度单位或时钟不一致时先修正数据映射。",
+  "layout": "以参考坐标系为索引，单列角度误差和出处。图表注明单位、版本与工况，原始记录和派生量分列。",
+  "materials": [
+    "仿真场景",
+    "坐标变换树",
+    "轨迹与时间戳"
+  ],
+  "templateVariables": [
+    "参考坐标系",
+    "时间戳",
+    "目标位姿",
+    "实际位姿",
+    "位置误差",
+    "角度误差"
+  ],
+  "scenarios": [
+    {
+      "topic": "整理教学机械臂仿真轨迹的证据",
+      "procedure": "把仿真轨迹转换到同一坐标系并对齐时间，再分别统计姿态与位置误差。"
+    },
+    {
+      "topic": "检查结论适用条件",
+      "procedure": "坐标系方向、角度单位或时钟不一致时先修正数据映射。"
+    },
+    {
+      "topic": "教学仿真",
+      "procedure": "按时间戳查询坐标变换，把目标与实际位姿统一到同一参考系，分别报告平移误差和角度误差。"
+    }
+  ],
+  "checks": [
+    "是否混用弧度和角度？",
+    "缺失变换的时刻是否单列？"
+  ],
+  "example": "时钟固定偏移会使动态误差变大，先用静止段和时间戳核对。",
+  "references": [
+    {
+      "name": "ROS 2 tf2 坐标系",
+      "url": "https://docs.ros.org/en/rolling/ROS-Framework/interfaces/Working-with-interfaces/About-Tf2/About-Tf2.html",
+      "use": "按题目核查资料的定义、适用范围与版本。",
+      "basis": "公开检索摘要与入口，正式引用前须回查原文",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "MathWorks 时域响应指标",
+      "url": "https://de.mathworks.com/help/control/ug/obtain-system-characteristics.html",
+      "use": "按题目核查资料的定义、适用范围与版本。",
+      "basis": "公开检索摘要与入口，正式引用前须回查原文",
+      "checked": "2026-12-14"
+    }
+  ]
+}

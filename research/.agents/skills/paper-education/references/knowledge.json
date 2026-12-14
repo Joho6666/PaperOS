@@ -1,0 +1,69 @@
+{
+  "aliases": [
+    "小学教育",
+    "学前教育",
+    "教育学专业"
+  ],
+  "question": "不同课堂活动中学生参与方式有何差异？",
+  "queries": [
+    "课堂观察 AND 学生参与 AND 编码",
+    "classroom observation AND student engagement"
+  ],
+  "method": "先确认知情同意与未成年人保护要求。固定观察时段和行为定义，双人试编码后再汇总班级差异。",
+  "materials": [
+    "授权与伦理说明",
+    "匿名观察记录",
+    "行为编码手册"
+  ],
+  "risk": "同班多次观察相互关联。核对缺勤、观察者效应和班级抽样范围。",
+  "layout": "观察摘录用匿名编号，表格分别列班级数、学生数和观察次数。",
+  "templateVariables": [
+    "participant_id",
+    "theme"
+  ],
+  "discipline": "教育学",
+  "skill": "paper-education",
+  "focus": "课堂观察与教学干预评价",
+  "scenarios": [
+    {
+      "topic": "怎样记录课堂参与",
+      "procedure": "确定观察单位和时段，以可观察行为定义代码。先核对授权与匿名化，再对同一片段独立试编码，登记分歧。"
+    },
+    {
+      "topic": "怎样评估教学干预",
+      "procedure": "核对分组发生在班级还是学生，列出基线、退出和有效追踪人数。分开报告整体流失与两组流失差异。"
+    }
+  ],
+  "example": "一个班反复观察多节课，观察次数增加并没有增加独立班级数。按班级和学生分别汇总，注明重复测量。",
+  "fields": [
+    "匿名班级",
+    "匿名参与者",
+    "观察时段",
+    "活动类型",
+    "行为代码",
+    "观察员",
+    "缺席原因",
+    "基线"
+  ],
+  "deliverable": "课堂观察记录与分组流失表",
+  "checks": [
+    "缺席是否误记成零参与？",
+    "样本数是否区分学生、班级与观察次数？"
+  ],
+  "references": [
+    {
+      "name": "世界银行 · Teach 课堂观察项目实施简报",
+      "url": "https://documents1.worldbank.org/curated/en/689911542659690667/pdf/132205-WP-PUBLIC-Teach-Implementation-Brief-English.pdf",
+      "use": "用行为记录描述课堂实践，核对观察工具适用对象。",
+      "checked": "2026-12-14",
+      "basis": "公开检索记录与摘要，引用前复核原文"
+    },
+    {
+      "name": "美国教育科学研究院 · WWC 手册第 5 版",
+      "url": "https://ies.ed.gov/ncee/wwc/Docs/referenceresources/Final_WWC-HandbookVer5_0-0-508.pdf",
+      "use": "比较组设计时核对基线可比性、总体流失与组间流失差异。",
+      "checked": "2026-12-14",
+      "basis": "公开检索记录与摘要，引用前复核原文"
+    }
+  ]
+}

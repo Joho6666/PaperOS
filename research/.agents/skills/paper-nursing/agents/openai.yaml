@@ -1,0 +1,4 @@
+interface:
+  display_name: "护理论文研究"
+  short_description: "随访量表与护理访谈，协助编制随访配对清单或主题证据表"
+  default_prompt: "用 $paper-nursing 检查项目设计和证据，给出可复核的随访配对清单或主题证据表。"

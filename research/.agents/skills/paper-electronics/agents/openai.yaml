@@ -1,0 +1,4 @@
+interface:
+  display_name: "电子信息研究"
+  short_description: "采样信号频谱与噪声的证据整理、方法选择与复核"
+  default_prompt: "使用 $paper-electronics 复核采样信号频谱与噪声并整理底稿。"

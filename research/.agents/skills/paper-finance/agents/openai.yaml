@@ -1,0 +1,4 @@
+interface:
+  display_name: "金融论文研究"
+  short_description: "公告事件研究与市场数据，协助编制事件日历与异常收益表"
+  default_prompt: "用 $paper-finance 检查项目设计和证据，给出可复核的事件日历与异常收益表。"

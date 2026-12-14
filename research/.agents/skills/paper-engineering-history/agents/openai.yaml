@@ -1,0 +1,4 @@
+interface:
+  display_name: "工程伦理与科技史研究"
+  short_description: "科技史与行业伦理文献的证据整理、方法选择与复核"
+  default_prompt: "使用 $paper-engineering-history 复核科技史与行业伦理文献并整理底稿。"

@@ -1,0 +1,73 @@
+{
+  "aliases": [
+    "英语专业"
+  ],
+  "discipline": "英语",
+  "skill": "paper-english",
+  "focus": "英语语篇与学习者语料",
+  "fields": [
+    "语篇编号",
+    "体裁",
+    "任务要求",
+    "语言水平",
+    "语言特征",
+    "例句位置"
+  ],
+  "deliverable": "英语语篇与学习者语料底稿",
+  "question": "两组文本中的情态表达差异是否来自体裁？",
+  "queries": [
+    "英语 AND 英语语篇与学习者语料",
+    "corpus linguistics modality register normalized frequency"
+  ],
+  "method": "按体裁和语言水平分层，用可核查语料分析语用差异，逐项说明水平分级依据。",
+  "risk": "母语语料与学习者语料需匹配写作任务和篇幅，避免归因于能力差异。",
+  "layout": "以语篇编号为索引，单列例句位置和出处。引文保留页码或时间码，分开记录材料与解释。",
+  "materials": [
+    "语料许可和来源",
+    "分词规则",
+    "索引行与频次表"
+  ],
+  "templateVariables": [
+    "语篇编号",
+    "体裁",
+    "任务要求",
+    "语言水平",
+    "语言特征",
+    "例句位置"
+  ],
+  "scenarios": [
+    {
+      "topic": "整理英语语篇与学习者语料的证据",
+      "procedure": "按体裁和语言水平分层，用可核查语料分析语用差异，逐项说明水平分级依据。"
+    },
+    {
+      "topic": "检查结论适用条件",
+      "procedure": "母语语料与学习者语料需匹配写作任务和篇幅，避免归因于能力差异。"
+    },
+    {
+      "topic": "语料比较",
+      "procedure": "统一分词规则，分体裁计算每万词频率，回查索引行并排除非目标义项。"
+    }
+  ],
+  "checks": [
+    "比较的分母相同吗？",
+    "多义形式是否经过复核？"
+  ],
+  "example": "若一组新闻较多，先在新闻子集内比较，再说明总体频率受构成影响。",
+  "references": [
+    {
+      "name": "欧洲委员会 CEFR 语言框架",
+      "url": "https://book.coe.int/en/education-and-modern-languages/11833-pdf-common-european-framework-of-reference-for-languages-learning-teaching-assessment-companion-volume-estonian-version.html",
+      "use": "按题目核查资料的定义、适用范围与版本。",
+      "basis": "公开检索摘要与入口，正式引用前须回查原文",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "TEI P5 校勘记",
+      "url": "https://tei-c.org/Vault/P5/4.11.0/doc/tei-p5-doc/en/html/TC.html",
+      "use": "按题目核查资料的定义、适用范围与版本。",
+      "basis": "公开检索摘要与入口，正式引用前须回查原文",
+      "checked": "2026-12-14"
+    }
+  ]
+}

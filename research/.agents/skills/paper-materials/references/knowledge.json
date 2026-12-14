@@ -1,0 +1,73 @@
+{
+  "aliases": [
+    "材料学"
+  ],
+  "discipline": "材料工程",
+  "skill": "paper-materials",
+  "focus": "材料批次与性能离散",
+  "fields": [
+    "样品编号",
+    "批次",
+    "状态",
+    "试样尺寸",
+    "性能单位",
+    "失效模式"
+  ],
+  "deliverable": "材料批次与性能离散底稿",
+  "question": "工况差异还是批次变化导致性能离散？",
+  "queries": [
+    "材料工程 AND 材料批次与性能离散",
+    "materials property variability batch effects"
+  ],
+  "method": "按批次关联表征图和测试曲线，标明取样位置与方向。",
+  "risk": "同一试样多次读数不能充当多个独立试样，异常点需保留原始记录。",
+  "layout": "以样品编号为索引，单列失效模式和出处。图表注明单位、版本与工况，原始记录和派生量分列。",
+  "materials": [
+    "材料批次表",
+    "试样记录",
+    "原始测试曲线"
+  ],
+  "templateVariables": [
+    "样品编号",
+    "批次",
+    "状态",
+    "试样尺寸",
+    "性能单位",
+    "失效模式"
+  ],
+  "scenarios": [
+    {
+      "topic": "整理材料批次与性能离散的证据",
+      "procedure": "按批次关联表征图和测试曲线，标明取样位置与方向。"
+    },
+    {
+      "topic": "检查结论适用条件",
+      "procedure": "同一试样多次读数不能充当多个独立试样，异常点需保留原始记录。"
+    },
+    {
+      "topic": "材料性能",
+      "procedure": "按试样编号连接制备记录和已取得的测试曲线，分别报告批内与批间变化。"
+    }
+  ],
+  "checks": [
+    "独立试样数是否可复算？",
+    "表征图是否有比例尺？"
+  ],
+  "example": "同一根试样重复测量多次，仅用于估计重复性。",
+  "references": [
+    {
+      "name": "NIST 材料数据仓库",
+      "url": "https://www.nist.gov/programs-projects/materials-data-repository",
+      "use": "按题目核查资料的定义、适用范围与版本。",
+      "basis": "公开检索摘要与入口，正式引用前须回查原文",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "NIST TN1297 测量不确定度",
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/TN/nbstechnicalnote1297-1993.pdf",
+      "use": "按题目核查资料的定义、适用范围与版本。",
+      "basis": "公开检索摘要与入口，正式引用前须回查原文",
+      "checked": "2026-12-14"
+    }
+  ]
+}

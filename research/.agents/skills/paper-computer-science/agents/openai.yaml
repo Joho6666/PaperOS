@@ -1,0 +1,4 @@
+interface:
+  display_name: "计算机论文研究"
+  short_description: "软件系统评测与可复现交付，协助编制实验复现清单与基线对照表"
+  default_prompt: "用 $paper-computer-science 检查项目设计和证据，给出可复核的实验复现清单与基线对照表。"

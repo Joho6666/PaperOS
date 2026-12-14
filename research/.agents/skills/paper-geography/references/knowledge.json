@@ -1,0 +1,73 @@
+{
+  "aliases": [
+    "地理学"
+  ],
+  "discipline": "地理科学",
+  "skill": "paper-geography",
+  "focus": "区域变化与空间尺度",
+  "fields": [
+    "行政单元",
+    "边界版本",
+    "年份",
+    "投影",
+    "面积",
+    "指标分母"
+  ],
+  "deliverable": "区域变化与空间尺度底稿",
+  "question": "行政边界变化能否解释密度突变？",
+  "queries": [
+    "地理科学 AND 区域变化与空间尺度",
+    "modifiable areal unit problem boundary change"
+  ],
+  "method": "统一边界和投影，按同尺度比较栅格和行政统计。",
+  "risk": "更换空间单元复算结论，防止区域平均掩盖局部差异。",
+  "layout": "以行政单元为索引，单列指标分母和出处。图表注明单位、版本与工况，原始记录和派生量分列。",
+  "materials": [
+    "边界版本",
+    "人口与面积表",
+    "空间匹配日志"
+  ],
+  "templateVariables": [
+    "行政单元",
+    "边界版本",
+    "年份",
+    "投影",
+    "面积",
+    "指标分母"
+  ],
+  "scenarios": [
+    {
+      "topic": "整理区域变化与空间尺度的证据",
+      "procedure": "统一边界和投影，按同尺度比较栅格和行政统计。"
+    },
+    {
+      "topic": "检查结论适用条件",
+      "procedure": "更换空间单元复算结论，防止区域平均掩盖局部差异。"
+    },
+    {
+      "topic": "空间尺度",
+      "procedure": "用同一版边界重算各期统计量，注明坐标参考系及跨区分摊方法。"
+    }
+  ],
+  "checks": [
+    "面积单位是否一致？",
+    "跨年边界是否可比？"
+  ],
+  "example": "区县合并前后先合计人口与面积，再计算密度，避免直接平均各区密度。",
+  "references": [
+    {
+      "name": "USGS Landsat 比例因子",
+      "url": "https://www.usgs.gov/faqs/how-do-i-use-a-scale-factor-landsat-level-2-science-products",
+      "use": "按题目核查资料的定义、适用范围与版本。",
+      "basis": "公开检索摘要与入口，正式引用前须回查原文",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "国家统计局 第七次人口普查公报",
+      "url": "https://www.stats.gov.cn/xxgk/sjfb/zxfb2020/202105/t20210511_1817197.html",
+      "use": "按题目核查资料的定义、适用范围与版本。",
+      "basis": "公开检索摘要与入口，正式引用前须回查原文",
+      "checked": "2026-12-14"
+    }
+  ]
+}

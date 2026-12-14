@@ -1,0 +1,4 @@
+interface:
+  display_name: "信息安全研究"
+  short_description: "信息治理与合规研究的证据整理、方法选择与复核"
+  default_prompt: "使用 $paper-information-security 复核信息治理与合规研究并整理底稿。"

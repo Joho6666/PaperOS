@@ -1,0 +1,4 @@
+interface:
+  display_name: "公共管理研究"
+  short_description: "公共政策执行评价的证据整理、方法选择与复核"
+  default_prompt: "使用 $paper-public-management 复核公共政策执行评价并整理底稿。"

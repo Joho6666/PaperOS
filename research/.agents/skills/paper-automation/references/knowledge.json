@@ -1,0 +1,73 @@
+{
+  "aliases": [
+    "控制工程"
+  ],
+  "discipline": "自动化",
+  "skill": "paper-automation",
+  "focus": "控制系统阶跃响应",
+  "fields": [
+    "模型版本",
+    "采样周期",
+    "参考值",
+    "超调量",
+    "调节时间",
+    "稳态误差"
+  ],
+  "deliverable": "控制系统阶跃响应底稿",
+  "question": "两套控制方案谁更快进入允许误差带？",
+  "queries": [
+    "自动化 AND 控制系统阶跃响应",
+    "step response settling time overshoot"
+  ],
+  "method": "统一初始条件、允许误差带和仿真时长，比较基线与候选控制器。",
+  "risk": "输出未进入并保持在误差带内时标为未稳定，核查饱和与噪声。",
+  "layout": "以模型版本为索引，单列稳态误差和出处。图表注明单位、版本与工况，原始记录和派生量分列。",
+  "materials": [
+    "仿真模型版本",
+    "输入与采样配置",
+    "阶跃响应记录"
+  ],
+  "templateVariables": [
+    "模型版本",
+    "采样周期",
+    "参考值",
+    "超调量",
+    "调节时间",
+    "稳态误差"
+  ],
+  "scenarios": [
+    {
+      "topic": "整理控制系统阶跃响应的证据",
+      "procedure": "统一初始条件、允许误差带和仿真时长，比较基线与候选控制器。"
+    },
+    {
+      "topic": "检查结论适用条件",
+      "procedure": "输出未进入并保持在误差带内时标为未稳定，核查饱和与噪声。"
+    },
+    {
+      "topic": "动态响应",
+      "procedure": "先约定误差带，调节时间取进入后不再越界的最早时刻，记录观察窗长度。"
+    }
+  ],
+  "checks": [
+    "稳态定义一致吗？",
+    "观察期是否足够？"
+  ],
+  "example": "曲线两次穿过误差带时，第一次穿越不能作为调节时间。",
+  "references": [
+    {
+      "name": "MathWorks 时域响应指标",
+      "url": "https://de.mathworks.com/help/control/ug/obtain-system-characteristics.html",
+      "use": "按题目核查资料的定义、适用范围与版本。",
+      "basis": "公开检索摘要与入口，正式引用前须回查原文",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "ACM · Artifact Review and Badging",
+      "url": "https://www.acm.org/publications/policies/artifact-review-and-badging-current",
+      "use": "按题目核查资料的定义、适用范围与版本。",
+      "basis": "公开检索摘要与入口，正式引用前须回查原文",
+      "checked": "2026-12-14"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "aliases": [
+    "环境科学"
+  ],
+  "discipline": "环境工程",
+  "skill": "paper-environmental",
+  "focus": "水质时序与监测质控",
+  "fields": [
+    "站点",
+    "采样日期",
+    "水质指标",
+    "单位",
+    "检出限",
+    "质量标记"
+  ],
+  "deliverable": "水质时序与监测质控底稿",
+  "question": "不同月份的污染物浓度变化能否解释为治理效果？",
+  "queries": [
+    "环境工程 AND 水质时序与监测质控",
+    "water quality monitoring detection limits"
+  ],
+  "method": "对齐站点和季节，分别统计缺测、未检出与有效记录。",
+  "risk": "比较异常峰值前核对质控标记与监测频率变化。",
+  "layout": "以站点为索引，单列质量标记和出处。图表注明单位、版本与工况，原始记录和派生量分列。",
+  "materials": [
+    "站点与采样说明",
+    "监测原始表",
+    "质控与缺测日志"
+  ],
+  "templateVariables": [
+    "站点",
+    "采样日期",
+    "水质指标",
+    "单位",
+    "检出限",
+    "质量标记"
+  ],
+  "scenarios": [
+    {
+      "topic": "整理水质时序与监测质控的证据",
+      "procedure": "对齐站点和季节，分别统计缺测、未检出与有效记录。"
+    },
+    {
+      "topic": "检查结论适用条件",
+      "procedure": "比较异常峰值前核对质控标记与监测频率变化。"
+    },
+    {
+      "topic": "监测数据",
+      "procedure": "对照上下游或背景站同月记录，另列流量、检出限和有效观测天数。"
+    }
+  ],
+  "checks": [
+    "是否把未检出填成零？",
+    "是否区分浓度与负荷？"
+  ],
+  "example": "监测站迁移和检测限调整可能带来断点，应分阶段报告。",
+  "references": [
+    {
+      "name": "美国 EPA 水质数据考量",
+      "url": "https://www.epa.gov/n-steps-online/data-considerations",
+      "use": "按题目核查资料的定义、适用范围与版本。",
+      "basis": "公开检索摘要与入口，正式引用前须回查原文",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "美国 EPA 连续监测数据质控",
+      "url": "https://assessments.epa.gov/risk/document/%26deid%3d365551",
+      "use": "按题目核查资料的定义、适用范围与版本。",
+      "basis": "公开检索摘要与入口，正式引用前须回查原文",
+      "checked": "2026-12-14"
+    }
+  ]
+}

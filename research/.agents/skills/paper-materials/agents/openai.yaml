@@ -1,0 +1,4 @@
+interface:
+  display_name: "材料工程研究"
+  short_description: "材料批次与性能离散的证据整理、方法选择与复核"
+  default_prompt: "使用 $paper-materials 复核材料批次与性能离散并整理底稿。"

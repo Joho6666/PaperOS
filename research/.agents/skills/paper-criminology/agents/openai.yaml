@@ -1,0 +1,4 @@
+interface:
+  display_name: "犯罪学论文研究"
+  short_description: "裁判文书样本与案件编码，协助编制文书与案件计数对照表"
+  default_prompt: "用 $paper-criminology 检查项目设计和证据，给出可复核的文书与案件计数对照表。"

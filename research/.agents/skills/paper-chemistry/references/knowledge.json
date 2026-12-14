@@ -1,0 +1,73 @@
+{
+  "aliases": [
+    "分析化学"
+  ],
+  "discipline": "化学",
+  "skill": "paper-chemistry",
+  "focus": "分析化学数据与校准",
+  "fields": [
+    "样本编号",
+    "空白值",
+    "标准浓度",
+    "响应值",
+    "拟合区间",
+    "回算偏差"
+  ],
+  "deliverable": "分析化学数据与校准底稿",
+  "question": "低浓度端的回算偏差能否接受？",
+  "queries": [
+    "化学 AND 分析化学数据与校准",
+    "analytical calibration residuals back calculation"
+  ],
+  "method": "用已有记录核对浓度单位、空白校正和校准区间，展示原始点与拟合线。",
+  "risk": "样本超出校准范围时标为超范围，不能直接外推定量。",
+  "layout": "以样本编号为索引，单列回算偏差和出处。图表注明单位、版本与工况，原始记录和派生量分列。",
+  "materials": [
+    "校准原表",
+    "空白记录",
+    "回算偏差表"
+  ],
+  "templateVariables": [
+    "样本编号",
+    "空白值",
+    "标准浓度",
+    "响应值",
+    "拟合区间",
+    "回算偏差"
+  ],
+  "scenarios": [
+    {
+      "topic": "整理分析化学数据与校准的证据",
+      "procedure": "用已有记录核对浓度单位、空白校正和校准区间，展示原始点与拟合线。"
+    },
+    {
+      "topic": "检查结论适用条件",
+      "procedure": "样本超出校准范围时标为超范围，不能直接外推定量。"
+    },
+    {
+      "topic": "校准范围",
+      "procedure": "在已有分析记录中逐点比较标称值与回算值，空白单列，核查单位和稀释记录。"
+    }
+  ],
+  "checks": [
+    "校准和验证是否用同一批记录？",
+    "是否把未检出直接写成零？"
+  ],
+  "example": "全区间相关系数很高时，最低点仍可能偏离。把各点偏差列在拟合图旁。",
+  "references": [
+    {
+      "name": "NIST TN1297 测量不确定度",
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/TN/nbstechnicalnote1297-1993.pdf",
+      "use": "按题目核查资料的定义、适用范围与版本。",
+      "basis": "公开检索摘要与入口，正式引用前须回查原文",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "美国 EPA 水质数据考量",
+      "url": "https://www.epa.gov/n-steps-online/data-considerations",
+      "use": "按题目核查资料的定义、适用范围与版本。",
+      "basis": "公开检索摘要与入口，正式引用前须回查原文",
+      "checked": "2026-12-14"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "生物科学研究"
+  short_description: "公开物种记录与分布偏差的证据整理、方法选择与复核"
+  default_prompt: "使用 $paper-biology 复核公开物种记录与分布偏差并整理底稿。"

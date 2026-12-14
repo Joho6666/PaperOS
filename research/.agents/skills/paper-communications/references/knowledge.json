@@ -1,0 +1,73 @@
+{
+  "aliases": [
+    "通信技术"
+  ],
+  "discipline": "通信工程",
+  "skill": "paper-communications",
+  "focus": "数字通信误码曲线",
+  "fields": [
+    "调制方式",
+    "信噪比定义",
+    "比特数",
+    "错误数",
+    "随机种子",
+    "置信区间"
+  ],
+  "deliverable": "数字通信误码曲线底稿",
+  "question": "有限比特测试能支持怎样的误码率判断？",
+  "queries": [
+    "通信工程 AND 数字通信误码曲线",
+    "bit error rate confidence interval"
+  ],
+  "method": "固定信道假设与编码率，逐个信噪点记录错误数和总比特数。",
+  "risk": "零错误样本仍报告试验规模与误码率上界，不能写成零风险。",
+  "layout": "以调制方式为索引，单列置信区间和出处。图表注明单位、版本与工况，原始记录和派生量分列。",
+  "materials": [
+    "信道与调制设置",
+    "逐点错误计数",
+    "置信区间底稿"
+  ],
+  "templateVariables": [
+    "调制方式",
+    "信噪比定义",
+    "比特数",
+    "错误数",
+    "随机种子",
+    "置信区间"
+  ],
+  "scenarios": [
+    {
+      "topic": "整理数字通信误码曲线的证据",
+      "procedure": "固定信道假设与编码率，逐个信噪点记录错误数和总比特数。"
+    },
+    {
+      "topic": "检查结论适用条件",
+      "procedure": "零错误样本仍报告试验规模与误码率上界，不能写成零风险。"
+    },
+    {
+      "topic": "误码评估",
+      "procedure": "逐个信噪点以错误比特数除以有效总比特数，说明置信度与独立性假设。"
+    }
+  ],
+  "checks": [
+    "横轴是 Eb/N0 还是 SNR？",
+    "是否区分误包与误比特？"
+  ],
+  "example": "低误码区若仅跑很短序列，曲线末端须同时标注试验规模。",
+  "references": [
+    {
+      "name": "MathWorks 误码率置信区间",
+      "url": "https://kr.mathworks.com/help/releases/R2025a/comm/ref/berconfint.html",
+      "use": "按题目核查资料的定义、适用范围与版本。",
+      "basis": "公开检索摘要与入口，正式引用前须回查原文",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "SciPy Welch 功率谱估计",
+      "url": "https://docs.scipy.org/doc/scipy-0.17.0/reference/generated/scipy.signal.welch.html",
+      "use": "按题目核查资料的定义、适用范围与版本。",
+      "basis": "公开检索摘要与入口，正式引用前须回查原文",
+      "checked": "2026-12-14"
+    }
+  ]
+}

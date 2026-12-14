@@ -1,0 +1,4 @@
+interface:
+  display_name: "社会学研究"
+  short_description: "人口结构与社会分层的证据整理、方法选择与复核"
+  default_prompt: "使用 $paper-sociology 复核人口结构与社会分层并整理底稿。"

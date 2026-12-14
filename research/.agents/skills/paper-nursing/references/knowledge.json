@@ -1,0 +1,66 @@
+{
+  "aliases": [
+    "护理学"
+  ],
+  "question": "出院后不同随访时点的自我管理评分如何变化？",
+  "queries": [
+    "延续护理 AND 自我管理 AND 随访",
+    "transitional care AND self management AND follow up"
+  ],
+  "method": "先核对伦理审批或豁免范围和量表使用条件。按匿名编号配对，分时点核对有效样本与失访原因。",
+  "materials": [
+    "伦理与数据使用说明",
+    "量表计分依据",
+    "脱敏随访表"
+  ],
+  "risk": "区分失访与零分，比较留存者和失访者基线。单组前后变化不足以证明干预有效。",
+  "layout": "流程图列出各时点人数，表注写明量表方向与配对样本量。",
+  "templateVariables": [
+    "participant_id",
+    "outcome"
+  ],
+  "discipline": "护理",
+  "skill": "paper-nursing",
+  "focus": "随访量表与护理访谈",
+  "scenarios": [
+    {
+      "topic": "随访评分如何比较",
+      "procedure": "依据目标人群、测量属性与可行性选择量表。按匿名编号配对基线和随访，区分退出、漏答与真正零分。"
+    },
+    {
+      "topic": "访谈如何支持主题",
+      "procedure": "按 COREQ 核对招募、访谈者关系、记录方式和编码过程。主题同时连接脱敏引语与不符合主题的片段。"
+    }
+  ],
+  "example": "出院后部分对象未接通电话，不能把未接通填为症状消失。按时点列实际配对人数和失访原因。",
+  "fields": [
+    "匿名编号",
+    "工具版本",
+    "随访时间窗",
+    "量表方向",
+    "配对状态",
+    "缺失原因",
+    "证据定位"
+  ],
+  "deliverable": "随访配对清单或主题证据表",
+  "checks": [
+    "是否已确认伦理审批或豁免及资料使用范围？",
+    "是否隐去罕见病史和时间地点组合导致的识别风险？"
+  ],
+  "references": [
+    {
+      "name": "COSMIN · 结局测量工具的选择",
+      "url": "https://www.cosmin.nl/finding-right-tool/select-best-measurement-instrument/",
+      "use": "从可靠性、效度、反应度和可行性审查量表。",
+      "checked": "2026-12-14",
+      "basis": "公开检索记录与摘要，引用前复核原文"
+    },
+    {
+      "name": "EQUATOR · COREQ 访谈与焦点小组报告清单",
+      "url": "https://www.equator-network.org/reporting-guidelines/coreq/",
+      "use": "质性研究交代研究团队、受访者关系、抽样和分析过程。",
+      "checked": "2026-12-14",
+      "basis": "公开检索记录与摘要，引用前复核原文"
+    }
+  ]
+}

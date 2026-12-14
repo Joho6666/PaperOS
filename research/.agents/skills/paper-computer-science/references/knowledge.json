@@ -1,0 +1,69 @@
+{
+  "aliases": [
+    "计算机科学与技术",
+    "计算机应用技术"
+  ],
+  "question": "同等负载下两种实现的响应时间和错误率如何变化？",
+  "queries": [
+    "性能测试 AND 并发负载 AND 响应时间",
+    "benchmarking AND tail latency AND throughput"
+  ],
+  "method": "查框架官方文档与版本记录。固定硬件、数据规模和并发数，预热后重复运行基线与候选实现，保留逐次日志。",
+  "materials": [
+    "环境与版本清单",
+    "可复现实验脚本",
+    "原始测试日志"
+  ],
+  "risk": "统计超时和失败请求，不能只计算成功样本均值。注明 P95 所用样本与算法。",
+  "layout": "架构图标明边界，测试表列负载、单位、重复次数和版本。",
+  "templateVariables": [
+    "test_id",
+    "metric"
+  ],
+  "discipline": "计算机",
+  "skill": "paper-computer-science",
+  "focus": "软件系统评测与可复现交付",
+  "scenarios": [
+    {
+      "topic": "性能是否真的改善",
+      "procedure": "固定版本、硬件、并发、测试数据与预热条件。在获授权的本地环境重复比较基线和候选，按场景并列 P95、吞吐与失败率。"
+    },
+    {
+      "topic": "他人能否重现实验",
+      "procedure": "记录代码版本、依赖锁文件、启动参数与输入摘要。在干净目录按说明复跑最小样例，核对预期与实际结果。"
+    }
+  ],
+  "example": "缓存开启后延迟降低但超时请求被过滤。把失败数和请求总数放回表格，分冷启动与稳定期重新比较。",
+  "fields": [
+    "场景编号",
+    "提交版本",
+    "环境",
+    "负载",
+    "请求数",
+    "失败数",
+    "P95毫秒",
+    "吞吐单位",
+    "日志位置"
+  ],
+  "deliverable": "实验复现清单与基线对照表",
+  "checks": [
+    "P95 是否错误地由多轮分位数直接平均？",
+    "是否保留失败和超时日志？"
+  ],
+  "references": [
+    {
+      "name": "Grafana k6 · Thresholds",
+      "url": "https://grafana.com/docs/k6/latest/using-k6/thresholds/",
+      "use": "区分请求错误率与耗时分位数，按场景预先定义测试标准。",
+      "checked": "2026-12-14",
+      "basis": "公开检索记录与摘要，引用前复核原文"
+    },
+    {
+      "name": "ACM · Artifact Review and Badging",
+      "url": "https://www.acm.org/publications/policies/artifact-review-and-badging-current",
+      "use": "区分材料可获取、可运行与结果被复现，交接时分别验收。",
+      "checked": "2026-12-14",
+      "basis": "公开检索记录与摘要，引用前复核原文"
+    }
+  ]
+}

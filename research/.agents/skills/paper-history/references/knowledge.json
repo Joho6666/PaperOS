@@ -1,0 +1,73 @@
+{
+  "aliases": [
+    "史学"
+  ],
+  "discipline": "历史学",
+  "skill": "paper-history",
+  "focus": "史料考订与互证",
+  "fields": [
+    "档号",
+    "作者",
+    "成文日期",
+    "记述时期",
+    "版本",
+    "来源关系"
+  ],
+  "deliverable": "史料考订与互证底稿",
+  "question": "两份记载能否作为独立见证？",
+  "queries": [
+    "历史学 AND 史料考订与互证",
+    "historical source criticism textual transmission"
+  ],
+  "method": "区分同时代记载与追述，按来源关系画出转引链，再按事件时间整理证据。",
+  "risk": "多篇报道可能同出一份通稿，核实彼此独立性再称互证。",
+  "layout": "以档号为索引，单列来源关系和出处。引文保留页码或时间码，分开记录材料与解释。",
+  "materials": [
+    "史料版本目录",
+    "原文定位卡",
+    "史源关系表"
+  ],
+  "templateVariables": [
+    "档号",
+    "作者",
+    "成文日期",
+    "记述时期",
+    "版本",
+    "来源关系"
+  ],
+  "scenarios": [
+    {
+      "topic": "整理史料考订与互证的证据",
+      "procedure": "区分同时代记载与追述，按来源关系画出转引链，再按事件时间整理证据。"
+    },
+    {
+      "topic": "检查结论适用条件",
+      "procedure": "多篇报道可能同出一份通稿，核实彼此独立性再称互证。"
+    },
+    {
+      "topic": "史料互证",
+      "procedure": "按事件、成文、刊印三个时间排序，追查引文来源和转抄关系。"
+    }
+  ],
+  "checks": [
+    "记述者是否在场？",
+    "后人增补是否进入正文？"
+  ],
+  "example": "两份地方志若都抄自同一碑文，应标为同源记载，另找独立材料核对。",
+  "references": [
+    {
+      "name": "美国国会图书馆 历史照片解读",
+      "url": "https://blogs.loc.gov/teachers/2026/08/exploring-korean-folk-traditions-through-a-hundred-year-old-photograph/",
+      "use": "按题目核查资料的定义、适用范围与版本。",
+      "basis": "公开检索摘要与入口，正式引用前须回查原文",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "中国哲学书电子化计划",
+      "url": "https://ctext.org/all-texts/zhs",
+      "use": "按题目核查资料的定义、适用范围与版本。",
+      "basis": "公开检索摘要与入口，正式引用前须回查原文",
+      "checked": "2026-12-14"
+    }
+  ]
+}

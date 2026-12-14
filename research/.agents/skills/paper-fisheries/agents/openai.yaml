@@ -1,0 +1,4 @@
+interface:
+  display_name: "水产学研究"
+  short_description: "渔业资源与产量统计的证据整理、方法选择与复核"
+  default_prompt: "使用 $paper-fisheries 复核渔业资源与产量统计并整理底稿。"

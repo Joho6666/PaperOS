@@ -1,0 +1,4 @@
+interface:
+  display_name: "机械工程研究"
+  short_description: "零件静力分析与设计复核的证据整理、方法选择与复核"
+  default_prompt: "使用 $paper-mechanical 复核零件静力分析与设计复核并整理底稿。"

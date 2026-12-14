@@ -1,0 +1,4 @@
+interface:
+  display_name: "新闻传播论文研究"
+  short_description: "媒介样本与内容分析，协助编制转载关系表与独立编码矩阵"
+  default_prompt: "用 $paper-communication 检查项目设计和证据，给出可复核的转载关系表与独立编码矩阵。"

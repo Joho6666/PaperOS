@@ -4,6 +4,8 @@ PaperOS 是 [Cindy](https://github.com/makecindy/cindy) 的中文写作插件。
 
 **[下载 PaperOS 2.1.0 安装包](https://github.com/Joho6666/PaperOS/raw/refs/heads/main/dist/paperos-2.1.0.cindy)** · [插件源码](paperos/) · [测试](tests/)
 
+**[论文研究工作台 1.8.0](research/)** 是单独安装的配套插件。可按专业名称或代码查找研究方法、证据清单和底稿。[下载安装包](https://github.com/Joho6666/PaperOS/raw/refs/heads/main/dist/joho-research-1.8.0.cindy) · [下载 883 个本科专业对照表](https://github.com/Joho6666/PaperOS/raw/refs/heads/main/research/majors-2026.xlsx)
+
 ![自由画布中的写作和演示分支](docs/canvas.png)
 
 ## 快速使用

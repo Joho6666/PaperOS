@@ -1,0 +1,69 @@
+{
+  "aliases": [
+    "森林资源"
+  ],
+  "discipline": "林学",
+  "skill": "paper-forestry",
+  "focus": "森林覆盖变化",
+  "fields": [
+    "样地",
+    "林型",
+    "测年",
+    "面积",
+    "影像版本",
+    "覆盖度"
+  ],
+  "deliverable": "森林覆盖变化底稿",
+  "question": "研究森林覆盖变化时，如何从样地追溯到覆盖度，哪些记录不能直接比较？",
+  "queries": [
+    "林学 AND 森林覆盖变化",
+    "森林覆盖变化 AND 覆盖度"
+  ],
+  "method": "以相同林地定义核实地面记录和影像分类的对应关系。",
+  "risk": "林冠覆盖和森林面积含义不同，核对分类阈值变化。",
+  "layout": "以样地为索引，单列覆盖度和出处。图表注明单位、版本与工况，原始记录和派生量分列。",
+  "materials": [
+    "样地来源记录",
+    "森林覆盖变化工作表",
+    "覆盖度复核说明"
+  ],
+  "templateVariables": [
+    "样地",
+    "林型",
+    "测年",
+    "面积",
+    "影像版本",
+    "覆盖度"
+  ],
+  "scenarios": [
+    {
+      "topic": "整理森林覆盖变化的证据",
+      "procedure": "以相同林地定义核实地面记录和影像分类的对应关系。"
+    },
+    {
+      "topic": "检查结论适用条件",
+      "procedure": "林冠覆盖和森林面积含义不同，核对分类阈值变化。"
+    }
+  ],
+  "checks": [
+    "样地与林型能否定位到同一份原始材料？",
+    "调整测年的口径后，覆盖度的解释是否仍然成立？"
+  ],
+  "example": "抽取一条样地记录，沿“样地 → 林型 → 测年 → 面积 → 影像版本 → 覆盖度”回查。遇到无法核实的环节就标明缺口。",
+  "references": [
+    {
+      "name": "USGS Landsat 比例因子",
+      "url": "https://www.usgs.gov/faqs/how-do-i-use-a-scale-factor-landsat-level-2-science-products",
+      "use": "按题目核查资料的定义、适用范围与版本。",
+      "basis": "公开检索摘要与入口，正式引用前须回查原文",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "GBIF 数据质量建议",
+      "url": "https://techdocs.gbif.org/en/data-publishing/data-quality-recommendations",
+      "use": "按题目核查资料的定义、适用范围与版本。",
+      "basis": "公开检索摘要与入口，正式引用前须回查原文",
+      "checked": "2026-12-14"
+    }
+  ]
+}

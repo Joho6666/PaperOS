@@ -1,0 +1,4 @@
+interface:
+  display_name: "市场营销论文研究"
+  short_description: "渠道归因与转化实验，协助编制渠道分母表与归因对照表"
+  default_prompt: "用 $paper-marketing 检查项目设计和证据，给出可复核的渠道分母表与归因对照表。"

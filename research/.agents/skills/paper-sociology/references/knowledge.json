@@ -1,0 +1,73 @@
+{
+  "aliases": [
+    "社会调查"
+  ],
+  "discipline": "社会学",
+  "skill": "paper-sociology",
+  "focus": "人口结构与社会分层",
+  "fields": [
+    "调查轮次",
+    "抽样单元",
+    "人口口径",
+    "组别",
+    "权重",
+    "结果变量"
+  ],
+  "deliverable": "人口结构与社会分层底稿",
+  "question": "受访者对同一制度为何有不同体验？",
+  "queries": [
+    "社会学 AND 人口结构与社会分层",
+    "qualitative negative case analysis interviews"
+  ],
+  "method": "建立调查轮次间变量对照表，先比较样本结构再解释群体差异。",
+  "risk": "户籍与常住人口范围不同，跨年比较要注明流动人口定义。",
+  "layout": "以调查轮次为索引，单列结果变量和出处。引文保留页码或时间码，分开记录材料与解释。",
+  "materials": [
+    "知情同意范围说明",
+    "匿名摘录与行号",
+    "编码修订日志"
+  ],
+  "templateVariables": [
+    "调查轮次",
+    "抽样单元",
+    "人口口径",
+    "组别",
+    "权重",
+    "结果变量"
+  ],
+  "scenarios": [
+    {
+      "topic": "整理人口结构与社会分层的证据",
+      "procedure": "建立调查轮次间变量对照表，先比较样本结构再解释群体差异。"
+    },
+    {
+      "topic": "检查结论适用条件",
+      "procedure": "户籍与常住人口范围不同，跨年比较要注明流动人口定义。"
+    },
+    {
+      "topic": "访谈分析",
+      "procedure": "先做匿名个案时间线，再跨个案比较资源条件、行动和结果，单列反例。"
+    }
+  ],
+  "checks": [
+    "是否遗漏不符合主题的材料？",
+    "引用片段是否可能暴露身份？"
+  ],
+  "example": "两人都提到等待，分别核实是流程延迟还是信息不足，保留不确定编码。",
+  "references": [
+    {
+      "name": "国家统计局 第七次人口普查公报",
+      "url": "https://www.stats.gov.cn/xxgk/sjfb/zxfb2020/202105/t20210511_1817197.html",
+      "use": "按题目核查资料的定义、适用范围与版本。",
+      "basis": "公开检索摘要与入口，正式引用前须回查原文",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "AAPOR / WAPOR · 比较调查质量工作组报告",
+      "url": "https://aapor.org/wp-content/uploads/2022/11/AAPOR-WAPOR-Task-Force-Report-on-Quality-in-Comparative-Surveys_Full-Report.pdf",
+      "use": "按题目核查资料的定义、适用范围与版本。",
+      "basis": "公开检索摘要与入口，正式引用前须回查原文",
+      "checked": "2026-12-14"
+    }
+  ]
+}

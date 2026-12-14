@@ -1,0 +1,4 @@
+interface:
+  display_name: "机器人工程研究"
+  short_description: "教学机械臂仿真轨迹的证据整理、方法选择与复核"
+  default_prompt: "使用 $paper-robotics 复核教学机械臂仿真轨迹并整理底稿。"

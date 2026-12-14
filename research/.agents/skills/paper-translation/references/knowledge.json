@@ -1,0 +1,73 @@
+{
+  "aliases": [
+    "翻译学"
+  ],
+  "discipline": "翻译",
+  "skill": "paper-translation",
+  "focus": "译本对读与翻译实践",
+  "fields": [
+    "原文单元",
+    "目标受众",
+    "译文",
+    "策略",
+    "备选译文",
+    "复核理由"
+  ],
+  "deliverable": "译本对读与翻译实践底稿",
+  "question": "称谓变化怎样影响人物关系的呈现？",
+  "queries": [
+    "翻译 AND 译本对读与翻译实践",
+    "parallel corpus translation terms of address"
+  ],
+  "method": "确定文本功能与读者，整理术语表，再从语义、语用和风格比较备选表达。",
+  "risk": "译法差异需回查上下文，不能仅凭词面不同认定误译。",
+  "layout": "以原文单元为索引，单列复核理由和出处。引文保留页码或时间码，分开记录材料与解释。",
+  "materials": [
+    "原文与译本版权页",
+    "句段对齐表",
+    "分类规则及分歧记录"
+  ],
+  "templateVariables": [
+    "原文单元",
+    "目标受众",
+    "译文",
+    "策略",
+    "备选译文",
+    "复核理由"
+  ],
+  "scenarios": [
+    {
+      "topic": "整理译本对读与翻译实践的证据",
+      "procedure": "确定文本功能与读者，整理术语表，再从语义、语用和风格比较备选表达。"
+    },
+    {
+      "topic": "检查结论适用条件",
+      "procedure": "译法差异需回查上下文，不能仅凭词面不同认定误译。"
+    },
+    {
+      "topic": "译本比较",
+      "procedure": "按说话者、听者与场合对齐原文和两个译本，分列省译、增译和替换。"
+    }
+  ],
+  "checks": [
+    "源文本版次是否一致？",
+    "省译判断是否考虑上下文补偿？"
+  ],
+  "example": "同一称谓在公开与私下场合用法不同，按语境分别比较，避免只统计词频。",
+  "references": [
+    {
+      "name": "TEI P5 校勘记",
+      "url": "https://tei-c.org/Vault/P5/4.11.0/doc/tei-p5-doc/en/html/TC.html",
+      "use": "按题目核查资料的定义、适用范围与版本。",
+      "basis": "公开检索摘要与入口，正式引用前须回查原文",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "欧洲委员会 CEFR 语言框架",
+      "url": "https://book.coe.int/en/education-and-modern-languages/11833-pdf-common-european-framework-of-reference-for-languages-learning-teaching-assessment-companion-volume-estonian-version.html",
+      "use": "按题目核查资料的定义、适用范围与版本。",
+      "basis": "公开检索摘要与入口，正式引用前须回查原文",
+      "checked": "2026-12-14"
+    }
+  ]
+}

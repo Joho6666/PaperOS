@@ -1,0 +1,73 @@
+{
+  "aliases": [
+    "基础数学"
+  ],
+  "discipline": "数学",
+  "skill": "paper-mathematics",
+  "focus": "命题证明与反例",
+  "fields": [
+    "命题",
+    "量词",
+    "定义域",
+    "前提",
+    "推导依据",
+    "反例"
+  ],
+  "deliverable": "命题证明与反例底稿",
+  "question": "逐点极限能否与积分交换？",
+  "queries": [
+    "数学 AND 命题证明与反例",
+    "uniform convergence interchange integral"
+  ],
+  "method": "展开量词，检查必要和充分方向，归纳证明分别列基例、假设与递推。",
+  "risk": "删去一个条件构造边界反例，有限数值验证不能替代一般证明。",
+  "layout": "以命题为索引，单列反例和出处。图表注明单位、版本与工况，原始记录和派生量分列。",
+  "materials": [
+    "命题原文",
+    "定理出处与条件",
+    "证明草稿"
+  ],
+  "templateVariables": [
+    "命题",
+    "量词",
+    "定义域",
+    "前提",
+    "推导依据",
+    "反例"
+  ],
+  "scenarios": [
+    {
+      "topic": "整理命题证明与反例的证据",
+      "procedure": "展开量词，检查必要和充分方向，归纳证明分别列基例、假设与递推。"
+    },
+    {
+      "topic": "检查结论适用条件",
+      "procedure": "删去一个条件构造边界反例，有限数值验证不能替代一般证明。"
+    },
+    {
+      "topic": "一致收敛",
+      "procedure": "先标区间，再写误差上确界。若用控制收敛定理，另证可积控制函数存在。"
+    }
+  ],
+  "checks": [
+    "量词顺序是否与命题相符？",
+    "反例是否满足其余前提？"
+  ],
+  "example": "在闭区间 [0,1] 上，xⁿ 的逐点极限在右端跳跃，可用连续函数一致极限的连续性排除一致收敛。",
+  "references": [
+    {
+      "name": "MIT 实分析与归纳法",
+      "url": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/resources/18100a-lecture-1-multicammp4/",
+      "use": "按题目核查资料的定义、适用范围与版本。",
+      "basis": "公开检索摘要与入口，正式引用前须回查原文",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "ACM · Artifact Review and Badging",
+      "url": "https://www.acm.org/publications/policies/artifact-review-and-badging-current",
+      "use": "按题目核查资料的定义、适用范围与版本。",
+      "basis": "公开检索摘要与入口，正式引用前须回查原文",
+      "checked": "2026-12-14"
+    }
+  ]
+}

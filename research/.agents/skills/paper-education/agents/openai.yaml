@@ -1,0 +1,4 @@
+interface:
+  display_name: "教育学论文研究"
+  short_description: "课堂观察与教学干预评价，协助编制课堂观察记录与分组流失表"
+  default_prompt: "用 $paper-education 检查项目设计和证据，给出可复核的课堂观察记录与分组流失表。"

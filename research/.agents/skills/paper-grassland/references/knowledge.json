@@ -1,0 +1,69 @@
+{
+  "aliases": [
+    "草地科学"
+  ],
+  "discipline": "草学",
+  "skill": "paper-grassland",
+  "focus": "草地季节变化",
+  "fields": [
+    "样方",
+    "面积",
+    "植被类型",
+    "月份",
+    "覆盖度",
+    "降水"
+  ],
+  "deliverable": "草地季节变化底稿",
+  "question": "研究草地季节变化时，如何从样方追溯到降水，哪些记录不能直接比较？",
+  "queries": [
+    "草学 AND 草地季节变化",
+    "草地季节变化 AND 降水"
+  ],
+  "method": "按同一物候期比较样方与遥感记录，明确草地分类界限。",
+  "risk": "将降水异常年份单独比较，防止短期波动被当成长趋势。",
+  "layout": "以样方为索引，单列降水和出处。图表注明单位、版本与工况，原始记录和派生量分列。",
+  "materials": [
+    "样方来源记录",
+    "草地季节变化工作表",
+    "降水复核说明"
+  ],
+  "templateVariables": [
+    "样方",
+    "面积",
+    "植被类型",
+    "月份",
+    "覆盖度",
+    "降水"
+  ],
+  "scenarios": [
+    {
+      "topic": "整理草地季节变化的证据",
+      "procedure": "按同一物候期比较样方与遥感记录，明确草地分类界限。"
+    },
+    {
+      "topic": "检查结论适用条件",
+      "procedure": "将降水异常年份单独比较，防止短期波动被当成长趋势。"
+    }
+  ],
+  "checks": [
+    "样方与面积能否定位到同一份原始材料？",
+    "调整植被类型的口径后，降水的解释是否仍然成立？"
+  ],
+  "example": "抽取一条样方记录，沿“样方 → 面积 → 植被类型 → 月份 → 覆盖度 → 降水”回查。遇到无法核实的环节就标明缺口。",
+  "references": [
+    {
+      "name": "USGS Landsat 比例因子",
+      "url": "https://www.usgs.gov/faqs/how-do-i-use-a-scale-factor-landsat-level-2-science-products",
+      "use": "按题目核查资料的定义、适用范围与版本。",
+      "basis": "公开检索摘要与入口，正式引用前须回查原文",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Copernicus ERA5 逐时再分析",
+      "url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels-timeseries",
+      "use": "按题目核查资料的定义、适用范围与版本。",
+      "basis": "公开检索摘要与入口，正式引用前须回查原文",
+      "checked": "2026-12-14"
+    }
+  ]
+}

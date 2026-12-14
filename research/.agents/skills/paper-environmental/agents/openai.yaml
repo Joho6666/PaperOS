@@ -1,0 +1,4 @@
+interface:
+  display_name: "环境工程研究"
+  short_description: "水质时序与监测质控的证据整理、方法选择与复核"
+  default_prompt: "使用 $paper-environmental 复核水质时序与监测质控并整理底稿。"

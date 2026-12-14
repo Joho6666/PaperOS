@@ -1,0 +1,73 @@
+{
+  "aliases": [
+    "物流管理"
+  ],
+  "discipline": "物流工程",
+  "skill": "paper-logistics",
+  "focus": "库存控制与配送成本",
+  "fields": [
+    "货品编码",
+    "期间需求",
+    "补货提前期",
+    "缺货量",
+    "库存费用",
+    "服务水平"
+  ],
+  "deliverable": "库存控制与配送成本底稿",
+  "question": "相同服务目标下哪种补货方案占用资金更少？",
+  "queries": [
+    "物流工程 AND 库存控制与配送成本",
+    "reorder point censored demand inventory"
+  ],
+  "method": "按货品和周期对齐销量、缺货和补货记录，固定服务目标比较库存方案。",
+  "risk": "缺货期销量偏低时标注受限需求，配送模型另查容量和时间窗。",
+  "layout": "以货品编码为索引，单列服务水平和出处。引文保留页码或时间码，分开记录材料与解释。",
+  "materials": [
+    "库存流水",
+    "采购到货记录",
+    "缺货与服务水平记录"
+  ],
+  "templateVariables": [
+    "货品编码",
+    "期间需求",
+    "补货提前期",
+    "缺货量",
+    "库存费用",
+    "服务水平"
+  ],
+  "scenarios": [
+    {
+      "topic": "整理库存控制与配送成本的证据",
+      "procedure": "按货品和周期对齐销量、缺货和补货记录，固定服务目标比较库存方案。"
+    },
+    {
+      "topic": "检查结论适用条件",
+      "procedure": "缺货期销量偏低时标注受限需求，配送模型另查容量和时间窗。"
+    },
+    {
+      "topic": "库存策略",
+      "procedure": "在相同历史需求下回放补货。连续复查时再订货点可按提前期需求期望加安全库存估算，交代前提。"
+    }
+  ],
+  "checks": [
+    "提前期和需求时间单位是否一致？",
+    "是否区分订单满足率与周期服务水平？"
+  ],
+  "example": "门店无货期间销量为零，不等于顾客需求为零。对受限区间做替代情景比较。",
+  "references": [
+    {
+      "name": "Google 班轮网络设计",
+      "url": "https://developers.google.com/optimization/service/reference/rest/v1/shipping/designShippingNetwork",
+      "use": "按题目核查资料的定义、适用范围与版本。",
+      "basis": "公开检索摘要与入口，正式引用前须回查原文",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "Google OR-Tools 作业车间调度",
+      "url": "https://developers.google.com/optimization/scheduling/job_shop",
+      "use": "按题目核查资料的定义、适用范围与版本。",
+      "basis": "公开检索摘要与入口，正式引用前须回查原文",
+      "checked": "2026-12-14"
+    }
+  ]
+}

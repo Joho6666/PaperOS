@@ -1,0 +1,70 @@
+{
+  "aliases": [
+    "国际经济与贸易",
+    "国际贸易",
+    "国际商务专业"
+  ],
+  "question": "同一产品对两个目的市场的出口份额如何变化？",
+  "queries": [
+    "出口结构 AND 目的市场 AND 海关统计",
+    "export market share AND HS classification"
+  ],
+  "method": "从海关统计或 UN Comtrade 取相同报告国、流向和年份的数据。先对齐 HS 版本，再用目的地出口额除以该产品全球出口额。",
+  "materials": [
+    "贸易数据下载记录",
+    "HS版本对照表",
+    "份额计算底稿"
+  ],
+  "risk": "进口与出口可能采用不同计价基础。核查转口、币种和缺报，分母为零时留空。",
+  "layout": "表下注明报告国、伙伴国、HS 位数、计价币种和下载日期。",
+  "templateVariables": [
+    "indicator",
+    "year"
+  ],
+  "discipline": "国际商务",
+  "skill": "paper-international-business",
+  "focus": "贸易数据与商品编码",
+  "scenarios": [
+    {
+      "topic": "商品编码跨版如何衔接",
+      "procedure": "按年份列 HS 版本，标注一对一、拆分和合并。无法精确分摊时聚合到共同层级，保留转换前后金额供复算。"
+    },
+    {
+      "topic": "如何比较市场份额",
+      "procedure": "固定报告国、流向、产品和币种。用目的地金额除以同口径全球金额，世界合计行不再与各国明细相加。"
+    }
+  ],
+  "example": "旧编码拆成两个新编码，先核查新编码是否完整覆盖原范围。覆盖不全时缩短可比期或并入上级类目，不能按一半分配。",
+  "fields": [
+    "报告国",
+    "伙伴",
+    "流向",
+    "年度",
+    "HS版本",
+    "产品编码",
+    "金额及币种",
+    "换码依据",
+    "分母"
+  ],
+  "deliverable": "商品换码与出口份额底稿",
+  "checks": [
+    "分母是否重复包含世界合计？",
+    "镜像数据是否混用到岸与离岸价格？"
+  ],
+  "references": [
+    {
+      "name": "联合国统计司 · 分类对应表与转换表的使用",
+      "url": "https://unstats.un.org/wiki/spaces/I2CG/pages/6325442/E.+Correspondence+and+conversion+tables+and+their+use",
+      "use": "区分严格对应与近似转换，处理跨版商品编码。",
+      "checked": "2026-12-14",
+      "basis": "公开检索记录与摘要，引用前复核原文"
+    },
+    {
+      "name": "UN Comtrade · API 文档",
+      "url": "https://comtradeplus.un.org/en/api-docs",
+      "use": "核查报告方、伙伴、时期、频率和分类参数，保留请求条件。",
+      "checked": "2026-12-14",
+      "basis": "公开检索记录与摘要，引用前复核原文"
+    }
+  ]
+}

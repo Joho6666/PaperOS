@@ -1,0 +1,73 @@
+{
+  "aliases": [
+    "数理统计"
+  ],
+  "discipline": "统计学",
+  "skill": "paper-statistics",
+  "focus": "统计估计与模型诊断",
+  "fields": [
+    "抽样单位",
+    "估计目标",
+    "权重",
+    "缺失机制",
+    "估计值",
+    "区间"
+  ],
+  "deliverable": "统计估计与模型诊断底稿",
+  "question": "同一对象的多次记录会怎样影响标准误？",
+  "queries": [
+    "统计学 AND 统计估计与模型诊断",
+    "clustered standard errors repeated observations"
+  ],
+  "method": "从总体与抽样设计定义目标参数，按独立单位估计误差并报告区间。",
+  "risk": "对缺失处理和极端观测做敏感性分析，不能只保留显著模型。",
+  "layout": "以抽样单位为索引，单列区间和出处。图表注明单位、版本与工况，原始记录和派生量分列。",
+  "materials": [
+    "脱敏数据字典",
+    "抽样设计说明",
+    "模型与区间输出"
+  ],
+  "templateVariables": [
+    "抽样单位",
+    "估计目标",
+    "权重",
+    "缺失机制",
+    "估计值",
+    "区间"
+  ],
+  "scenarios": [
+    {
+      "topic": "整理统计估计与模型诊断的证据",
+      "procedure": "从总体与抽样设计定义目标参数，按独立单位估计误差并报告区间。"
+    },
+    {
+      "topic": "检查结论适用条件",
+      "procedure": "对缺失处理和极端观测做敏感性分析，不能只保留显著模型。"
+    },
+    {
+      "topic": "分组抽样",
+      "procedure": "按对象统计记录数，区分独立样本与重复观测，比较按对象聚类和忽略聚类时的区间。"
+    }
+  ],
+  "checks": [
+    "独立抽样单位是什么？",
+    "缺失是否集中在特定群体？"
+  ],
+  "example": "若一个人有多次回访，访视次数不等于受访人数，应分别报告两项。",
+  "references": [
+    {
+      "name": "AAPOR · Response Rates — An Overview",
+      "url": "https://aapor.org/wp-content/uploads/2022/12/Response-Rates-Overview-508.pdf",
+      "use": "按题目核查资料的定义、适用范围与版本。",
+      "basis": "公开检索摘要与入口，正式引用前须回查原文",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "ICH E9(R1) 估计目标与敏感性分析",
+      "url": "https://ich.org/guidelines/e9-r1/",
+      "use": "按题目核查资料的定义、适用范围与版本。",
+      "basis": "公开检索摘要与入口，正式引用前须回查原文",
+      "checked": "2026-12-14"
+    }
+  ]
+}

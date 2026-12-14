@@ -1,0 +1,67 @@
+{
+  "aliases": [
+    "临床医学"
+  ],
+  "question": "观察性队列对同一结局的定义和随访窗口是否一致？",
+  "queries": [
+    "队列研究 AND 结局定义 AND 失访",
+    "cohort studies AND outcome ascertainment AND attrition"
+  ],
+  "method": "在 PubMed 检索并对照原始方案。逐篇核对入组起点、结局判定、随访长度和混杂调整，按可比性分层整理。",
+  "materials": [
+    "检索与筛选记录",
+    "研究特征提取表",
+    "偏倚评价依据"
+  ],
+  "risk": "不同时间窗或效应量不能直接合并。重叠队列需核对重复入组。",
+  "layout": "证据表列分母、效应量及置信区间，区分粗估计与调整估计。",
+  "templateVariables": [
+    "case_id",
+    "endpoint"
+  ],
+  "discipline": "医学",
+  "skill": "paper-medicine",
+  "focus": "观察性研究与系统综述",
+  "scenarios": [
+    {
+      "topic": "观察性研究如何选清单",
+      "procedure": "根据入组方式区分队列、病例对照与横断面。核对时间起点、结局定义、混杂调整及缺失，分列粗估计和调整估计。"
+    },
+    {
+      "topic": "如何追踪综述样本",
+      "procedure": "保存每个数据库的检索日期和原式。去重后区分文献记录、全文报告与独立研究，列出全文排除理由。"
+    }
+  ],
+  "example": "同一队列在不同年份发布短期和长期结果。关联为同一研究下的两份报告，按预设时间窗提取，避免重复计人。",
+  "fields": [
+    "研究编号",
+    "报告编号",
+    "研究设计",
+    "入组起点",
+    "结局及窗口",
+    "分母",
+    "效应量及区间",
+    "排除理由"
+  ],
+  "deliverable": "研究与报告映射表",
+  "checks": [
+    "是否混合不同随访期或不同效应尺度？",
+    "是否把报告清单当作偏倚评分？"
+  ],
+  "references": [
+    {
+      "name": "STROBE · 观察性研究分设计清单",
+      "url": "https://www.strobe-statement.org/checklists/",
+      "use": "按队列、病例对照或横断面设计选择报告条目。",
+      "checked": "2026-12-14",
+      "basis": "公开检索记录与摘要，引用前复核原文"
+    },
+    {
+      "name": "PRISMA 2020 · 文献筛选流程图",
+      "url": "https://www.prisma-statement.org/prisma-2020-flow-diagram",
+      "use": "系统综述区分记录、报告与研究，记录各阶段排除原因。",
+      "checked": "2026-12-14",
+      "basis": "公开检索记录与摘要，引用前复核原文"
+    }
+  ]
+}

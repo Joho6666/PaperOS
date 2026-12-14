@@ -1,0 +1,4 @@
+interface:
+  display_name: "工业设计研究"
+  short_description: "产品原型与人机评价的证据整理、方法选择与复核"
+  default_prompt: "使用 $paper-industrial-design 复核产品原型与人机评价并整理底稿。"

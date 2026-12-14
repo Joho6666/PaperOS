@@ -1,0 +1,4 @@
+interface:
+  display_name: "法医学研究"
+  short_description: "公开鉴定文献评价的证据整理、方法选择与复核"
+  default_prompt: "使用 $paper-forensic-medicine 复核公开鉴定文献评价并整理底稿。"

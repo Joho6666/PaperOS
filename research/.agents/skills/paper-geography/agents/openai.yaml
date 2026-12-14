@@ -1,0 +1,4 @@
+interface:
+  display_name: "地理科学研究"
+  short_description: "区域变化与空间尺度的证据整理、方法选择与复核"
+  default_prompt: "使用 $paper-geography 复核区域变化与空间尺度并整理底稿。"

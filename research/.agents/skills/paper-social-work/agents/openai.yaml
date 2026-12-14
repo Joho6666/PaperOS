@@ -1,0 +1,4 @@
+interface:
+  display_name: "社会工作研究"
+  short_description: "服务过程评估的证据整理、方法选择与复核"
+  default_prompt: "使用 $paper-social-work 复核服务过程评估并整理底稿。"

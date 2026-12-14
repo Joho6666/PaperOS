@@ -1,0 +1,69 @@
+{
+  "aliases": [
+    "影视研究"
+  ],
+  "discipline": "戏剧与影视学",
+  "skill": "paper-film",
+  "focus": "镜头与叙事结构",
+  "fields": [
+    "片名版本",
+    "场次",
+    "起止时间码",
+    "景别",
+    "声音",
+    "叙事功能"
+  ],
+  "deliverable": "镜头与叙事结构底稿",
+  "question": "研究镜头与叙事结构时，如何从片名版本追溯到叙事功能，哪些记录不能直接比较？",
+  "queries": [
+    "戏剧与影视学 AND 镜头与叙事结构",
+    "镜头与叙事结构 AND 叙事功能"
+  ],
+  "method": "按固定场次或镜头切分材料，将画面、声音和叙事解释分栏。",
+  "risk": "不同剪辑版时长不一致，比较镜头数量前统一切分规则。",
+  "layout": "以片名版本为索引，单列叙事功能和出处。引文保留页码或时间码，分开记录材料与解释。",
+  "materials": [
+    "片名版本来源记录",
+    "镜头与叙事结构工作表",
+    "叙事功能复核说明"
+  ],
+  "templateVariables": [
+    "片名版本",
+    "场次",
+    "起止时间码",
+    "景别",
+    "声音",
+    "叙事功能"
+  ],
+  "scenarios": [
+    {
+      "topic": "整理镜头与叙事结构的证据",
+      "procedure": "按固定场次或镜头切分材料，将画面、声音和叙事解释分栏。"
+    },
+    {
+      "topic": "检查结论适用条件",
+      "procedure": "不同剪辑版时长不一致，比较镜头数量前统一切分规则。"
+    }
+  ],
+  "checks": [
+    "片名版本与场次能否定位到同一份原始材料？",
+    "调整起止时间码的口径后，叙事功能的解释是否仍然成立？"
+  ],
+  "example": "抽取一条片名版本记录，沿“片名版本 → 场次 → 起止时间码 → 景别 → 声音 → 叙事功能”回查。遇到无法核实的环节就标明缺口。",
+  "references": [
+    {
+      "name": "美国国会图书馆 历史照片解读",
+      "url": "https://blogs.loc.gov/teachers/2026/08/exploring-korean-folk-traditions-through-a-hundred-year-old-photograph/",
+      "use": "按题目核查资料的定义、适用范围与版本。",
+      "basis": "公开检索摘要与入口，正式引用前须回查原文",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "宾夕法尼亚大学 · Systematic and Random Disagreement and the Reliability of Nominal Data",
+      "url": "https://repository.upenn.edu/entities/publication/01edc743-ca61-44fe-8eb0-37923026b390",
+      "use": "按题目核查资料的定义、适用范围与版本。",
+      "basis": "公开检索摘要与入口，正式引用前须回查原文",
+      "checked": "2026-12-14"
+    }
+  ]
+}

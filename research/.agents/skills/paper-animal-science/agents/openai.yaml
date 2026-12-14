@@ -1,0 +1,4 @@
+interface:
+  display_name: "动物科学研究"
+  short_description: "畜牧生产统计口径的证据整理、方法选择与复核"
+  default_prompt: "使用 $paper-animal-science 复核畜牧生产统计口径并整理底稿。"

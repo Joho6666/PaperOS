@@ -1,0 +1,4 @@
+interface:
+  display_name: "林业工程研究"
+  short_description: "木材利用率与加工损耗的证据整理、方法选择与复核"
+  default_prompt: "使用 $paper-forest-engineering 复核木材利用率与加工损耗并整理底稿。"

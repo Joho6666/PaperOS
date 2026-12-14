@@ -1,0 +1,73 @@
+{
+  "aliases": [
+    "实验心理学"
+  ],
+  "discipline": "心理学",
+  "skill": "paper-psychology",
+  "focus": "行为数据与心理测量",
+  "fields": [
+    "匿名被试",
+    "量表版本",
+    "条件",
+    "试次",
+    "反应时",
+    "正确率"
+  ],
+  "deliverable": "行为数据与心理测量底稿",
+  "question": "两个群体的量表均分可以直接比较吗？",
+  "queries": [
+    "心理学 AND 行为数据与心理测量",
+    "measurement invariance group mean comparison"
+  ],
+  "method": "按被试和条件整理试次，事先规定无效反应规则，分别查看准确率与反应时。",
+  "risk": "剔除极端值前后各报结果，注意速度和准确率的权衡。",
+  "layout": "以匿名被试为索引，单列正确率和出处。图表注明单位、版本与工况，原始记录和派生量分列。",
+  "materials": [
+    "量表版本及授权",
+    "脱敏计分表",
+    "等值性分析输出"
+  ],
+  "templateVariables": [
+    "匿名被试",
+    "量表版本",
+    "条件",
+    "试次",
+    "反应时",
+    "正确率"
+  ],
+  "scenarios": [
+    {
+      "topic": "整理行为数据与心理测量的证据",
+      "procedure": "按被试和条件整理试次，事先规定无效反应规则，分别查看准确率与反应时。"
+    },
+    {
+      "topic": "检查结论适用条件",
+      "procedure": "剔除极端值前后各报结果，注意速度和准确率的权衡。"
+    },
+    {
+      "topic": "量表比较",
+      "procedure": "先查量表授权与译本，核对反向题，检查跨组测量等值性的证据。"
+    }
+  ],
+  "checks": [
+    "缺项按什么规则处理？",
+    "样本能否支持分组模型？"
+  ],
+  "example": "若两组对同一题的理解不同，先报告可能的测量差异，再讨论均值。",
+  "references": [
+    {
+      "name": "COSMIN · 结局测量工具的选择",
+      "url": "https://www.cosmin.nl/finding-right-tool/select-best-measurement-instrument/",
+      "use": "按题目核查资料的定义、适用范围与版本。",
+      "basis": "公开检索摘要与入口，正式引用前须回查原文",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "AAPOR / WAPOR · 比较调查质量工作组报告",
+      "url": "https://aapor.org/wp-content/uploads/2022/11/AAPOR-WAPOR-Task-Force-Report-on-Quality-in-Comparative-Surveys_Full-Report.pdf",
+      "use": "按题目核查资料的定义、适用范围与版本。",
+      "basis": "公开检索摘要与入口，正式引用前须回查原文",
+      "checked": "2026-12-14"
+    }
+  ]
+}

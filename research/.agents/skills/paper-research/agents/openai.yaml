@@ -1,0 +1,4 @@
+interface:
+  display_name: "论文研究助手"
+  short_description: "协助选题、文献、数据和学术诚信检查"
+  default_prompt: "使用 $paper-research 把这个论文任务拆成研究问题、来源卡片、提纲和可执行待办。"

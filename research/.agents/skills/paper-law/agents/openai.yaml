@@ -1,0 +1,4 @@
+interface:
+  display_name: "法学论文研究"
+  short_description: "规范解释与类案比较，协助编制争点与反例矩阵"
+  default_prompt: "用 $paper-law 检查项目设计和证据，给出可复核的争点与反例矩阵。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "工业工程研究"
+  short_description: "产线瓶颈与工序排程的证据整理、方法选择与复核"
+  default_prompt: "使用 $paper-industrial 复核产线瓶颈与工序排程并整理底稿。"

@@ -1,0 +1,73 @@
+{
+  "aliases": [
+    "精益生产"
+  ],
+  "discipline": "工业工程",
+  "skill": "paper-industrial",
+  "focus": "产线瓶颈与工序排程",
+  "fields": [
+    "工件编号",
+    "工序",
+    "前置约束",
+    "资源",
+    "加工时间",
+    "等待时间"
+  ],
+  "deliverable": "产线瓶颈与工序排程底稿",
+  "question": "缩短单道工序会不会缩短整个订单周期？",
+  "queries": [
+    "工业工程 AND 产线瓶颈与工序排程",
+    "job shop scheduling makespan"
+  ],
+  "method": "先按实际工序还原甘特图，再核对资源冲突和工艺先后约束。",
+  "risk": "改善方案纳入换线与停机时间，先验证可行再报告完工时间。",
+  "layout": "以工件编号为索引，单列等待时间和出处。引文保留页码或时间码，分开记录材料与解释。",
+  "materials": [
+    "工艺路线",
+    "工序工时表",
+    "设备占用甘特图"
+  ],
+  "templateVariables": [
+    "工件编号",
+    "工序",
+    "前置约束",
+    "资源",
+    "加工时间",
+    "等待时间"
+  ],
+  "scenarios": [
+    {
+      "topic": "整理产线瓶颈与工序排程的证据",
+      "procedure": "先按实际工序还原甘特图，再核对资源冲突和工艺先后约束。"
+    },
+    {
+      "topic": "检查结论适用条件",
+      "procedure": "改善方案纳入换线与停机时间，先验证可行再报告完工时间。"
+    },
+    {
+      "topic": "作业排程",
+      "procedure": "逐项核验前置约束和设备占用，计算最后完工时刻与最早开工时刻之差。"
+    }
+  ],
+  "checks": [
+    "同一设备是否出现重叠排程？",
+    "是否考虑换型时间？"
+  ],
+  "example": "非瓶颈工序提速可能只增加在制品，需同时核对排队和交付时间。",
+  "references": [
+    {
+      "name": "Google OR-Tools 作业车间调度",
+      "url": "https://developers.google.com/optimization/scheduling/job_shop",
+      "use": "按题目核查资料的定义、适用范围与版本。",
+      "basis": "公开检索摘要与入口，正式引用前须回查原文",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "NIST TN1297 测量不确定度",
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/TN/nbstechnicalnote1297-1993.pdf",
+      "use": "按题目核查资料的定义、适用范围与版本。",
+      "basis": "公开检索摘要与入口，正式引用前须回查原文",
+      "checked": "2026-12-14"
+    }
+  ]
+}

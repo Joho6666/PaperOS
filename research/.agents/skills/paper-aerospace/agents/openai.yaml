@@ -1,0 +1,4 @@
+interface:
+  display_name: "航空航天研究"
+  short_description: "民航运营与气象延误的证据整理、方法选择与复核"
+  default_prompt: "使用 $paper-aerospace 复核民航运营与气象延误并整理底稿。"

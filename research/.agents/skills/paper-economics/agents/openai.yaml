@@ -1,0 +1,4 @@
+interface:
+  display_name: "经济学论文研究"
+  short_description: "面板数据与分批政策评估，协助编制政策批次与对照可用性表"
+  default_prompt: "用 $paper-economics 检查项目设计和证据，给出可复核的政策批次与对照可用性表。"

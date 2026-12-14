@@ -1,0 +1,4 @@
+interface:
+  display_name: "农学研究"
+  short_description: "作物产量与区位差异的证据整理、方法选择与复核"
+  default_prompt: "使用 $paper-agronomy 复核作物产量与区位差异并整理底稿。"

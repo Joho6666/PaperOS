@@ -1,0 +1,73 @@
+{
+  "aliases": [
+    "建筑设计"
+  ],
+  "discipline": "建筑学",
+  "skill": "paper-architecture",
+  "focus": "建筑空间与使用评价",
+  "fields": [
+    "房间编号",
+    "使用类型",
+    "净面积",
+    "图纸版次",
+    "观察时段",
+    "使用人数"
+  ],
+  "deliverable": "建筑空间与使用评价底稿",
+  "question": "相同面积的房间为何在高峰时段表现不同？",
+  "queries": [
+    "建筑学 AND 建筑空间与使用评价",
+    "post occupancy evaluation space utilization"
+  ],
+  "method": "按图纸和空间编号核对面积口径，再将实地观察与设计用途对照。",
+  "risk": "净使用面积与建筑面积不能混作分母，单个时段不能代表全天。",
+  "layout": "以房间编号为索引，单列使用人数和出处。图表注明单位、版本与工况，原始记录和派生量分列。",
+  "materials": [
+    "平面图",
+    "面积计算表",
+    "匿名分时观察表"
+  ],
+  "templateVariables": [
+    "房间编号",
+    "使用类型",
+    "净面积",
+    "图纸版次",
+    "观察时段",
+    "使用人数"
+  ],
+  "scenarios": [
+    {
+      "topic": "整理建筑空间与使用评价的证据",
+      "procedure": "按图纸和空间编号核对面积口径，再将实地观察与设计用途对照。"
+    },
+    {
+      "topic": "检查结论适用条件",
+      "procedure": "净使用面积与建筑面积不能混作分母，单个时段不能代表全天。"
+    },
+    {
+      "topic": "空间使用",
+      "procedure": "统一可用面积定义，以时间片统计占用人数和观察时长，分开报告平均占用与峰值。"
+    }
+  ],
+  "checks": [
+    "图纸是否有比例尺和指北针？",
+    "样本是否覆盖不同使用时段？"
+  ],
+  "example": "走廊被计入一间教室面积时，先恢复原分区再比较使用密度。",
+  "references": [
+    {
+      "name": "buildingSMART IFC 数据管理指南",
+      "url": "https://comms.buildingsmart.org/hubfs/BxLT%20IFC%20Guideline%20FM.pdf",
+      "use": "按题目核查资料的定义、适用范围与版本。",
+      "basis": "公开检索摘要与入口，正式引用前须回查原文",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "联合国 城乡发展指标元数据",
+      "url": "https://unstats.un.org/sdgs/metadata/files/Metadata-11-0a-01.pdf",
+      "use": "按题目核查资料的定义、适用范围与版本。",
+      "basis": "公开检索摘要与入口，正式引用前须回查原文",
+      "checked": "2026-12-14"
+    }
+  ]
+}

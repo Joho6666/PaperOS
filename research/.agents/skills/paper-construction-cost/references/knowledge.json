@@ -1,0 +1,73 @@
+{
+  "aliases": [
+    "造价工程"
+  ],
+  "discipline": "工程造价",
+  "skill": "paper-construction-cost",
+  "focus": "工程量与计价核对",
+  "fields": [
+    "清单编码",
+    "项目特征",
+    "图号",
+    "计算式",
+    "计量单位",
+    "综合单价"
+  ],
+  "deliverable": "工程量与计价核对底稿",
+  "question": "两份清单总价差来自工程量还是综合单价？",
+  "queries": [
+    "工程造价 AND 工程量与计价核对",
+    "bill of quantities quantity price decomposition"
+  ],
+  "method": "按招标文件与适用版本核对项目特征，逐项追溯图纸尺寸和扣减项。",
+  "risk": "清单规则与定额口径不一致时分别列示，核对地区价期及含税条件。",
+  "layout": "以清单编码为索引，单列综合单价和出处。引文保留页码或时间码，分开记录材料与解释。",
+  "materials": [
+    "招标与计价依据",
+    "工程量计算书",
+    "地区价期与单价表"
+  ],
+  "templateVariables": [
+    "清单编码",
+    "项目特征",
+    "图号",
+    "计算式",
+    "计量单位",
+    "综合单价"
+  ],
+  "scenarios": [
+    {
+      "topic": "整理工程量与计价核对的证据",
+      "procedure": "按招标文件与适用版本核对项目特征，逐项追溯图纸尺寸和扣减项。"
+    },
+    {
+      "topic": "检查结论适用条件",
+      "procedure": "清单规则与定额口径不一致时分别列示，核对地区价期及含税条件。"
+    },
+    {
+      "topic": "工程量复核",
+      "procedure": "对齐项目特征与单位后，按旧单价乘数量差和新数量乘单价差拆分分项价差，汇总回查。"
+    }
+  ],
+  "checks": [
+    "是否按合同确定标准版本？",
+    "税费是否重复计取？"
+  ],
+  "example": "同编码材料等级不同时先分项，不能直接归入价格变化。",
+  "references": [
+    {
+      "name": "住建部 工程量清单计价标准公告",
+      "url": "https://www.mohurd.gov.cn/gongkai/zc/wjk/art/2024/art_6186304e164c4c4982904f8734983235.html",
+      "use": "按题目核查资料的定义、适用范围与版本。",
+      "basis": "公开检索摘要与入口，正式引用前须回查原文",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "buildingSMART IFC 数据管理指南",
+      "url": "https://comms.buildingsmart.org/hubfs/BxLT%20IFC%20Guideline%20FM.pdf",
+      "use": "按题目核查资料的定义、适用范围与版本。",
+      "basis": "公开检索摘要与入口，正式引用前须回查原文",
+      "checked": "2026-12-14"
+    }
+  ]
+}

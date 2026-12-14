@@ -1,0 +1,68 @@
+{
+  "aliases": [
+    "营销管理",
+    "市场营销专业"
+  ],
+  "question": "不同获客渠道的到访用户在相同观察期内转化率有何差异？",
+  "queries": [
+    "渠道归因 AND 转化率 AND 用户行为",
+    "marketing attribution AND conversion rate AND acquisition channel"
+  ],
+  "method": "查平台指标说明，固定归因窗口和用户去重规则。按首次到访分组，计算完成目标的唯一用户数占同组到访用户数的比例。",
+  "materials": [
+    "渠道归因规则",
+    "匿名事件汇总",
+    "转化漏斗底稿"
+  ],
+  "risk": "排查跨渠道重复用户和窗口未满的样本。渠道差异可能来自客群选择。",
+  "layout": "漏斗表逐层写明分母和观察期，区分订单数与购买人数。",
+  "templateVariables": [
+    "respondent_id",
+    "construct"
+  ],
+  "discipline": "市场营销",
+  "skill": "paper-marketing",
+  "focus": "渠道归因与转化实验",
+  "scenarios": [
+    {
+      "topic": "渠道转化率如何定义",
+      "procedure": "先定获客用户或会话口径。固定归因窗口和去重键，同一人跨渠道访问时分别留存首触和成交会话。"
+    },
+    {
+      "topic": "何时可以说明增量",
+      "procedure": "若有随机实验，核对分流单位、组间污染、预定主指标和观察期。若只有日志，报告渠道关联和客群差异。"
+    }
+  ],
+  "example": "用户首次从搜索进入，后从广告回访购买。首触归因与成交会话归因可能不同，不把两套结果相加。",
+  "fields": [
+    "匿名用户",
+    "会话编号",
+    "首触渠道",
+    "本次渠道",
+    "到访时间",
+    "观察截止",
+    "目标事件",
+    "实验组"
+  ],
+  "deliverable": "渠道分母表与归因对照表",
+  "checks": [
+    "是否把订单数当成购买人数？",
+    "新用户的转化窗口是否已经完整？"
+  ],
+  "references": [
+    {
+      "name": "Google Analytics · 用户获取与流量获取报告",
+      "url": "https://support.google.com/analytics/answer/14731736?hl=zh-Hans",
+      "use": "区分首次用户来源和会话来源，避免分母跨口径。",
+      "checked": "2026-12-14",
+      "basis": "公开检索记录与摘要，引用前复核原文"
+    },
+    {
+      "name": "Kohavi · 在线对照实验课程材料",
+      "url": "https://www.exp-platform.com/Documents/2014-10-11MITCodeKohaviExP.pdf",
+      "use": "核对随机分流、对照组与评价指标，区分观察性比较与实验。",
+      "checked": "2026-12-14",
+      "basis": "公开检索记录与摘要，引用前复核原文"
+    }
+  ]
+}

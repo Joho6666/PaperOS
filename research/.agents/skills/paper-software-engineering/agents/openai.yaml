@@ -1,0 +1,4 @@
+interface:
+  display_name: "软件工程研究"
+  short_description: "需求与测试追溯的证据整理、方法选择与复核"
+  default_prompt: "使用 $paper-software-engineering 复核需求与测试追溯并整理底稿。"

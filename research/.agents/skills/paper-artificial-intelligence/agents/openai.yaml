@@ -1,0 +1,4 @@
+interface:
+  display_name: "人工智能研究"
+  short_description: "模型泛化与消融实验的证据整理、方法选择与复核"
+  default_prompt: "使用 $paper-artificial-intelligence 复核模型泛化与消融实验并整理底稿。"

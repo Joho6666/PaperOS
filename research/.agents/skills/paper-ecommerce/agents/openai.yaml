@@ -1,0 +1,4 @@
+interface:
+  display_name: "电子商务研究"
+  short_description: "电商漏斗与退货分析的证据整理、方法选择与复核"
+  default_prompt: "使用 $paper-ecommerce 复核电商漏斗与退货分析并整理底稿。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "安全工程研究"
+  short_description: "职业健康与事件统计的证据整理、方法选择与复核"
+  default_prompt: "使用 $paper-safety 复核职业健康与事件统计并整理底稿。"

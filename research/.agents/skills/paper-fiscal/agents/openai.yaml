@@ -1,0 +1,4 @@
+interface:
+  display_name: "财政学研究"
+  short_description: "预算执行与政策评价的证据整理、方法选择与复核"
+  default_prompt: "使用 $paper-fiscal 复核预算执行与政策评价并整理底稿。"

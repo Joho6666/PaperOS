@@ -1,0 +1,4 @@
+interface:
+  display_name: "国际商务论文研究"
+  short_description: "贸易数据与商品编码，协助编制商品换码与出口份额底稿"
+  default_prompt: "用 $paper-international-business 检查项目设计和证据，给出可复核的商品换码与出口份额底稿。"

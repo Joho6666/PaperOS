@@ -1,0 +1,4 @@
+interface:
+  display_name: "具身智能研究"
+  short_description: "仿真交互任务评测的证据整理、方法选择与复核"
+  default_prompt: "使用 $paper-embodied-intelligence 复核仿真交互任务评测并整理底稿。"

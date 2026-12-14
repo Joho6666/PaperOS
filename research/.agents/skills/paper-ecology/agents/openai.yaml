@@ -1,0 +1,4 @@
+interface:
+  display_name: "生态学研究"
+  short_description: "土地覆盖与物种丰富度的证据整理、方法选择与复核"
+  default_prompt: "使用 $paper-ecology 复核土地覆盖与物种丰富度并整理底稿。"

@@ -1,0 +1,73 @@
+{
+  "aliases": [
+    "实验物理"
+  ],
+  "discipline": "物理学",
+  "skill": "paper-physics",
+  "focus": "物理量测量与拟合",
+  "fields": [
+    "物理量",
+    "量纲",
+    "仪器分辨率",
+    "重复读数",
+    "残差",
+    "不确定度"
+  ],
+  "deliverable": "物理量测量与拟合底稿",
+  "question": "不同摆长下的周期偏差能否用计时误差解释？",
+  "queries": [
+    "物理学 AND 物理量测量与拟合",
+    "simple pendulum effective length residuals"
+  ],
+  "method": "从理论式列出单位和可观测量，拟合后绘制残差随自变量变化。",
+  "risk": "高拟合度不能排除系统误差，核查零点漂移和仪器上限。",
+  "layout": "以物理量为索引，单列不确定度和出处。图表注明单位、版本与工况，原始记录和派生量分列。",
+  "materials": [
+    "仪器记录",
+    "逐次读数",
+    "拟合结果与残差图"
+  ],
+  "templateVariables": [
+    "物理量",
+    "量纲",
+    "仪器分辨率",
+    "重复读数",
+    "残差",
+    "不确定度"
+  ],
+  "scenarios": [
+    {
+      "topic": "整理物理量测量与拟合的证据",
+      "procedure": "从理论式列出单位和可观测量，拟合后绘制残差随自变量变化。"
+    },
+    {
+      "topic": "检查结论适用条件",
+      "procedure": "高拟合度不能排除系统误差，核查零点漂移和仪器上限。"
+    },
+    {
+      "topic": "周期测量",
+      "procedure": "按摆长分组，比较周期平方对摆长的拟合残差，注明摆长测量起点与振幅。"
+    }
+  ],
+  "checks": [
+    "单周期与多周期计时是否正确换算？",
+    "截距是否被强制设为零？"
+  ],
+  "example": "若短摆残差集中偏向一侧，先查有效摆长的零点偏移，再讨论模型偏差。",
+  "references": [
+    {
+      "name": "NIST TN1297 测量不确定度",
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/TN/nbstechnicalnote1297-1993.pdf",
+      "use": "按题目核查资料的定义、适用范围与版本。",
+      "basis": "公开检索摘要与入口，正式引用前须回查原文",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "SciPy Welch 功率谱估计",
+      "url": "https://docs.scipy.org/doc/scipy-0.17.0/reference/generated/scipy.signal.welch.html",
+      "use": "按题目核查资料的定义、适用范围与版本。",
+      "basis": "公开检索摘要与入口，正式引用前须回查原文",
+      "checked": "2026-12-14"
+    }
+  ]
+}

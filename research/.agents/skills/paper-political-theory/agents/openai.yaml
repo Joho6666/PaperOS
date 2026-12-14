@@ -1,0 +1,4 @@
+interface:
+  display_name: "马克思主义理论研究"
+  short_description: "理论文本与历史语境的证据整理、方法选择与复核"
+  default_prompt: "使用 $paper-political-theory 复核理论文本与历史语境并整理底稿。"

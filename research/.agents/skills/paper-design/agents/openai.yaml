@@ -1,0 +1,4 @@
+interface:
+  display_name: "设计学研究"
+  short_description: "原型迭代与用户研究的证据整理、方法选择与复核"
+  default_prompt: "使用 $paper-design 复核原型迭代与用户研究并整理底稿。"

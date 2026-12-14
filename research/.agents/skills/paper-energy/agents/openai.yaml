@@ -1,0 +1,4 @@
+interface:
+  display_name: "能源动力研究"
+  short_description: "换热系统能量收支的证据整理、方法选择与复核"
+  default_prompt: "使用 $paper-energy 复核换热系统能量收支并整理底稿。"

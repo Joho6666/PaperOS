@@ -1,0 +1,69 @@
+{
+  "aliases": [
+    "新闻学",
+    "传播学",
+    "新闻与传播"
+  ],
+  "question": "同一事件在不同媒介的报道框架有何差异？",
+  "queries": [
+    "新闻框架 AND 内容分析 AND 编码一致性",
+    "news framing AND content analysis AND intercoder reliability"
+  ],
+  "method": "固定媒体、日期和关键词，记录检索排序。区分原创与转载，以篇或段为单位独立编码，保留分歧处理前的记录。",
+  "materials": [
+    "样本链接与采集时间",
+    "框架编码手册",
+    "独立编码记录"
+  ],
+  "risk": "推荐流可能随账号变化。互动量不等于受众认同，转载也不等于独立观点。",
+  "layout": "截图隐去账号信息，表注说明多选编码时比例可能超过百分之百。",
+  "templateVariables": [
+    "item_id",
+    "theme"
+  ],
+  "discipline": "新闻传播",
+  "skill": "paper-communication",
+  "focus": "媒介样本与内容分析",
+  "scenarios": [
+    {
+      "topic": "如何抽取报道",
+      "procedure": "固定平台、媒体、时间窗、关键词和排序。用原始链接或内容指纹识别转载，分别记录文本来源与传播次数。"
+    },
+    {
+      "topic": "如何核对编码一致性",
+      "procedure": "冻结编码手册，保留两人独立判断。按变量量尺选择一致性指标，先计算再协商，逐类列出分歧。"
+    }
+  ],
+  "example": "同稿被多家媒体转载。分析框架多样性时按独立稿件归并，研究扩散时保留转载关系，并分别说明分母。",
+  "fields": [
+    "稿件编号",
+    "原稿组",
+    "采集时间",
+    "媒体",
+    "编码员",
+    "框架代码",
+    "手册版本",
+    "分歧说明"
+  ],
+  "deliverable": "转载关系表与独立编码矩阵",
+  "checks": [
+    "是否把互动数等同于认同？",
+    "一致性是否用协商后的编码虚高计算？"
+  ],
+  "references": [
+    {
+      "name": "宾夕法尼亚大学 · Systematic and Random Disagreement and the Reliability of Nominal Data",
+      "url": "https://repository.upenn.edu/entities/publication/01edc743-ca61-44fe-8eb0-37923026b390",
+      "use": "区分系统分歧与随机分歧，解释名义编码的可靠性。",
+      "checked": "2026-12-14",
+      "basis": "公开检索记录与摘要，引用前复核原文"
+    },
+    {
+      "name": "CRAN · irrCAC 软件包示例",
+      "url": "https://cran.r-project.org/web/packages/irrCAC/readme/README.html",
+      "use": "核对编码矩阵、量尺与可用的一致性统计量。",
+      "checked": "2026-12-14",
+      "basis": "公开检索记录与摘要，引用前复核原文"
+    }
+  ]
+}

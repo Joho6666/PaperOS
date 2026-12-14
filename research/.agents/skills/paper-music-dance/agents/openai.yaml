@@ -1,0 +1,4 @@
+interface:
+  display_name: "音乐与舞蹈学研究"
+  short_description: "表演版本与动作分析的证据整理、方法选择与复核"
+  default_prompt: "使用 $paper-music-dance 复核表演版本与动作分析并整理底稿。"

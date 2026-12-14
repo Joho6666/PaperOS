@@ -1,0 +1,278 @@
+[
+  {
+    "name": "COMSOL 模型收敛与精度",
+    "url": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_modeling.19.043.html"
+  },
+  {
+    "name": "MathWorks 时域响应指标",
+    "url": "https://de.mathworks.com/help/control/ug/obtain-system-characteristics.html"
+  },
+  {
+    "name": "SciPy Welch 功率谱估计",
+    "url": "https://docs.scipy.org/doc/scipy-0.17.0/reference/generated/scipy.signal.welch.html"
+  },
+  {
+    "name": "MathWorks 误码率置信区间",
+    "url": "https://kr.mathworks.com/help/releases/R2025a/comm/ref/berconfint.html"
+  },
+  {
+    "name": "buildingSMART IFC 数据管理指南",
+    "url": "https://comms.buildingsmart.org/hubfs/BxLT%20IFC%20Guideline%20FM.pdf"
+  },
+  {
+    "name": "住建部 工程量清单计价标准公告",
+    "url": "https://www.mohurd.gov.cn/gongkai/zc/wjk/art/2024/art_6186304e164c4c4982904f8734983235.html"
+  },
+  {
+    "name": "OpenFOAM 离散格式示例",
+    "url": "https://doc.openfoam.com/2606/tools/processing/numerics/schemes/divergence/example"
+  },
+  {
+    "name": "Google OR-Tools 作业车间调度",
+    "url": "https://developers.google.com/optimization/scheduling/job_shop"
+  },
+  {
+    "name": "Google 班轮网络设计",
+    "url": "https://developers.google.com/optimization/service/reference/rest/v1/shipping/designShippingNetwork"
+  },
+  {
+    "name": "scikit-learn 数据泄漏与常见误区",
+    "url": "https://scikit-learn.org/dev/_sources/common_pitfalls.rst.txt"
+  },
+  {
+    "name": "ROS 2 tf2 坐标系",
+    "url": "https://docs.ros.org/en/rolling/ROS-Framework/interfaces/Working-with-interfaces/About-Tf2/About-Tf2.html"
+  },
+  {
+    "name": "MQTT 协议规范入口",
+    "url": "https://mqtt.org/mqtt-specification/"
+  },
+  {
+    "name": "NIST TN1297 测量不确定度",
+    "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/TN/nbstechnicalnote1297-1993.pdf"
+  },
+  {
+    "name": "美国 EPA 水质数据考量",
+    "url": "https://www.epa.gov/n-steps-online/data-considerations"
+  },
+  {
+    "name": "USGS Landsat 比例因子",
+    "url": "https://www.usgs.gov/faqs/how-do-i-use-a-scale-factor-landsat-level-2-science-products"
+  },
+  {
+    "name": "GBIF 数据质量建议",
+    "url": "https://techdocs.gbif.org/en/data-publishing/data-quality-recommendations"
+  },
+  {
+    "name": "MIT 实分析与归纳法",
+    "url": "https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/resources/18100a-lecture-1-multicammp4/"
+  },
+  {
+    "name": "Astropy 时间系统",
+    "url": "https://docs.astropy.org/en/v7.0.x/time/index.html"
+  },
+  {
+    "name": "Copernicus ERA5 逐时再分析",
+    "url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels-timeseries"
+  },
+  {
+    "name": "中国哲学书电子化计划",
+    "url": "https://ctext.org/all-texts/zhs"
+  },
+  {
+    "name": "TEI P5 校勘记",
+    "url": "https://tei-c.org/Vault/P5/4.11.0/doc/tei-p5-doc/en/html/TC.html"
+  },
+  {
+    "name": "欧洲委员会 CEFR 语言框架",
+    "url": "https://book.coe.int/en/education-and-modern-languages/11833-pdf-common-european-framework-of-reference-for-languages-learning-teaching-assessment-companion-volume-estonian-version.html"
+  },
+  {
+    "name": "UNESCO 文化指标应用案例",
+    "url": "https://whc.unesco.org/fr/actualites/2881"
+  },
+  {
+    "name": "世界卫生组织 身体活动",
+    "url": "https://www.who.int/zh/news-room/fact-sheets/detail/physical-activity"
+  },
+  {
+    "name": "FAO 作物产量与面积",
+    "url": "https://data.fao.org/catalog/dataset/d24a448b-3b62-4c09-8c1d-4a39bb599876"
+  },
+  {
+    "name": "WHO 世界卫生统计",
+    "url": "https://www.who.int/data/gho/data/themes/topics/topic-details/GHO/world-health-statistics"
+  },
+  {
+    "name": "世界银行 成果衡量与影响评估",
+    "url": "https://blogs.worldbank.org/zh/opendata/finding-the-signal-in-the-score--how-the-world-bank-group-is-ali"
+  },
+  {
+    "name": "徐汇区重大行政决策公开专栏",
+    "url": "https://www.xuhui.gov.cn/xxgk/portal/zdxzjc/titleList?menuCode=zdxzjcml2025&subject=5&year=2025"
+  },
+  {
+    "name": "ICOM CIDOC 藏品记录字段",
+    "url": "https://icom.museum/wp-content/uploads/2018/07/CIDOC_EthnoGroup_CoreDataStandards_42249.pdf"
+  },
+  {
+    "name": "美国国会图书馆 歌曲与原始资料",
+    "url": "https://blogs.loc.gov/teachers/2014/11/storytelling-and-songwriting-making-connections-through-primary-sources/"
+  },
+  {
+    "name": "国家统计局 第七次人口普查公报",
+    "url": "https://www.stats.gov.cn/xxgk/sjfb/zxfb2020/202105/t20210511_1817197.html"
+  },
+  {
+    "name": "交通运输部 2025年行业统计公报",
+    "url": "https://xxgk.mot.gov.cn/2020/jigou/zhghs/202606/t20260618_4207752.html"
+  },
+  {
+    "name": "国家标准全文公开系统 公告示例",
+    "url": "https://openstd.samr.gov.cn/bzgk/std/nd?no=2801"
+  },
+  {
+    "name": "UNESCO 中国非遗名录",
+    "url": "https://ich.unesco.org/en/state/china-CN"
+  },
+  {
+    "name": "联合国 城乡发展指标元数据",
+    "url": "https://unstats.un.org/sdgs/metadata/files/Metadata-11-0a-01.pdf"
+  },
+  {
+    "name": "MIT 电路定律课程材料",
+    "url": "https://ocw.mit.edu/courses/6-071j-introduction-to-electronics-signals-and-measurement-spring-2006/resources/03_kirchhoff1/"
+  },
+  {
+    "name": "SUMO 道路车辆排放统计",
+    "url": "https://sumo.dlr.de/userdoc/Simulation/Output/Lane-_or_Edge-based_Emissions_Measures.html"
+  },
+  {
+    "name": "NIST 材料数据仓库",
+    "url": "https://www.nist.gov/programs-projects/materials-data-repository"
+  },
+  {
+    "name": "ICH E9(R1) 估计目标与敏感性分析",
+    "url": "https://ich.org/guidelines/e9-r1/"
+  },
+  {
+    "name": "UNESCO 教育统计资料",
+    "url": "https://www.uis.unesco.org/en/articles/unesco-institute-statistics-uncovers-its-brand-new-knowledge-products"
+  },
+  {
+    "name": "联合国条约集",
+    "url": "https://treaties.un.org/pages/Overview.aspx?path=overview%2Foverview%2Fpage1_fr.xml"
+  },
+  {
+    "name": "美国国会图书馆 历史照片解读",
+    "url": "https://blogs.loc.gov/teachers/2026/08/exploring-korean-folk-traditions-through-a-hundred-year-old-photograph/"
+  },
+  {
+    "name": "美国 EPA 连续监测数据质控",
+    "url": "https://assessments.epa.gov/risk/document/%26deid%3d365551"
+  },
+  {
+    "name": "联合国毒品和犯罪问题办公室 · ICCS 2015",
+    "url": "https://www.unodc.org/documents/data-and-analysis/statistics/crime/ICCS/ICCS_2015_web.pdf"
+  },
+  {
+    "name": "密歇根大学 NACJD · 数据整理示例",
+    "url": "https://www.icpsr.umich.edu/files/NACJD/gis/excel.pdf"
+  },
+  {
+    "name": "最高人民法院 · 关于统一法律适用加强类案检索的指导意见（试行）",
+    "url": "https://www.court.gov.cn/fabu/xiangqing/243981.html"
+  },
+  {
+    "name": "人民法院案例库",
+    "url": "https://rmfyalk.court.gov.cn/"
+  },
+  {
+    "name": "联合国统计司 · 分类对应表与转换表的使用",
+    "url": "https://unstats.un.org/wiki/spaces/I2CG/pages/6325442/E.+Correspondence+and+conversion+tables+and+their+use"
+  },
+  {
+    "name": "UN Comtrade · API 文档",
+    "url": "https://comtradeplus.un.org/en/api-docs"
+  },
+  {
+    "name": "AAPOR / WAPOR · 比较调查质量工作组报告",
+    "url": "https://aapor.org/wp-content/uploads/2022/11/AAPOR-WAPOR-Task-Force-Report-on-Quality-in-Comparative-Surveys_Full-Report.pdf"
+  },
+  {
+    "name": "AAPOR · Response Rates — An Overview",
+    "url": "https://aapor.org/wp-content/uploads/2022/12/Response-Rates-Overview-508.pdf"
+  },
+  {
+    "name": "Callaway 与 Sant’Anna · did 软件包入门",
+    "url": "https://bcallaway11.github.io/did/articles/did-basics.md"
+  },
+  {
+    "name": "国家统计局 · 分省年度数据查询答复",
+    "url": "https://www.stats.gov.cn/hd/lyzx/zxgk/202405/t20240524_1953670.html"
+  },
+  {
+    "name": "世界银行 · Teach 课堂观察项目实施简报",
+    "url": "https://documents1.worldbank.org/curated/en/689911542659690667/pdf/132205-WP-PUBLIC-Teach-Implementation-Brief-English.pdf"
+  },
+  {
+    "name": "美国教育科学研究院 · WWC 手册第 5 版",
+    "url": "https://ies.ed.gov/ncee/wwc/Docs/referenceresources/Final_WWC-HandbookVer5_0-0-508.pdf"
+  },
+  {
+    "name": "Grafana k6 · Thresholds",
+    "url": "https://grafana.com/docs/k6/latest/using-k6/thresholds/"
+  },
+  {
+    "name": "ACM · Artifact Review and Badging",
+    "url": "https://www.acm.org/publications/policies/artifact-review-and-badging-current"
+  },
+  {
+    "name": "COSMIN · 结局测量工具的选择",
+    "url": "https://www.cosmin.nl/finding-right-tool/select-best-measurement-instrument/"
+  },
+  {
+    "name": "EQUATOR · COREQ 访谈与焦点小组报告清单",
+    "url": "https://www.equator-network.org/reporting-guidelines/coreq/"
+  },
+  {
+    "name": "STROBE · 观察性研究分设计清单",
+    "url": "https://www.strobe-statement.org/checklists/"
+  },
+  {
+    "name": "PRISMA 2020 · 文献筛选流程图",
+    "url": "https://www.prisma-statement.org/prisma-2020-flow-diagram"
+  },
+  {
+    "name": "宾夕法尼亚大学 · Systematic and Random Disagreement and the Reliability of Nominal Data",
+    "url": "https://repository.upenn.edu/entities/publication/01edc743-ca61-44fe-8eb0-37923026b390"
+  },
+  {
+    "name": "CRAN · irrCAC 软件包示例",
+    "url": "https://cran.r-project.org/web/packages/irrCAC/readme/README.html"
+  },
+  {
+    "name": "财政部 · 企业会计准则第 1 号——存货",
+    "url": "http://kjs.mof.gov.cn/zt/kjzzss/kuaijizhunzeshishi/200806/t20080618_46216.htm"
+  },
+  {
+    "name": "巨潮资讯 · 威帝股份 2025 年年度报告",
+    "url": "https://www.cninfo.com.cn/new/disclosure/detail?announcementId=1225259149&announcementTime=2026-04-30&orgId=9900023114&stockCode=603023"
+  },
+  {
+    "name": "沃顿 WRDS · CIZ 事件研究宏",
+    "url": "https://wrds-www.wharton.upenn.edu/pages/wrds-research/macros/run-an-event-study-ciz-format-macro/"
+  },
+  {
+    "name": "上海证券交易所 · 科创板公司公告示例",
+    "url": "https://star.sse.com.cn/star/market/stocklist/info/announcement/index.shtml?COMPANY_CODE=688057"
+  },
+  {
+    "name": "Google Analytics · 用户获取与流量获取报告",
+    "url": "https://support.google.com/analytics/answer/14731736?hl=zh-Hans"
+  },
+  {
+    "name": "Kohavi · 在线对照实验课程材料",
+    "url": "https://www.exp-platform.com/Documents/2014-10-11MITCodeKohaviExP.pdf"
+  }
+]

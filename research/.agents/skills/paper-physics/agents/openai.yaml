@@ -1,0 +1,4 @@
+interface:
+  display_name: "物理学研究"
+  short_description: "物理量测量与拟合的证据整理、方法选择与复核"
+  default_prompt: "使用 $paper-physics 复核物理量测量与拟合并整理底稿。"

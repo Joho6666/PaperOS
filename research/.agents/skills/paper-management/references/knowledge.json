@@ -1,0 +1,69 @@
+{
+  "aliases": [
+    "工商管理",
+    "企业管理",
+    "人力资源管理"
+  ],
+  "question": "实习生情绪劳动与离职意愿的关联是否因岗位而异？",
+  "queries": [
+    "情绪劳动 AND 离职意愿 AND 实习生",
+    "emotional labor AND turnover intention AND interns"
+  ],
+  "method": "从量表原文核对维度和授权。预先写明反向计分、缺项处理和岗位分组，复核每组有效人数再比较。",
+  "materials": [
+    "量表出处与计分表",
+    "匿名问卷",
+    "样本筛选日志"
+  ],
+  "risk": "同期自评存在共同方法偏差。横截面关联不能直接推出离职原因。",
+  "layout": "变量表列出题项来源和分值方向，结果表标注各组有效人数。",
+  "templateVariables": [
+    "variable",
+    "sample_id"
+  ],
+  "discipline": "管理学",
+  "skill": "paper-management",
+  "focus": "组织行为问卷与量表",
+  "scenarios": [
+    {
+      "topic": "原量表能否用于新岗位",
+      "procedure": "核对构念、量表版本、使用条件和译文。让目标岗位受访者试答并解释题意，把歧义和修订原因记入版本表。"
+    },
+    {
+      "topic": "怎样比较岗位组",
+      "procedure": "先冻结题项方向与缺项规则，分别报接触、符合条件、完成、进入分析的人数。跨组推断前核对测量可比性。"
+    }
+  ],
+  "example": "实习生把情绪掩饰理解为服从制度。先检查题项语义和岗位语境，未解决前不把组间差异解读为情绪劳动差异。",
+  "fields": [
+    "匿名编号",
+    "岗位组",
+    "构念",
+    "题项版本",
+    "计分方向",
+    "有效范围",
+    "缺项处理",
+    "纳入标记"
+  ],
+  "deliverable": "量表计分表和样本流转表",
+  "checks": [
+    "反向题是否只反转一次？",
+    "便利抽样能否支持对全行业的推断？"
+  ],
+  "references": [
+    {
+      "name": "AAPOR / WAPOR · 比较调查质量工作组报告",
+      "url": "https://aapor.org/wp-content/uploads/2022/11/AAPOR-WAPOR-Task-Force-Report-on-Quality-in-Comparative-Surveys_Full-Report.pdf",
+      "use": "问卷跨群体使用前要核实构念可比性、翻译与预测试。",
+      "checked": "2026-12-14",
+      "basis": "公开检索记录与摘要，引用前复核原文"
+    },
+    {
+      "name": "AAPOR · Response Rates — An Overview",
+      "url": "https://aapor.org/wp-content/uploads/2022/12/Response-Rates-Overview-508.pdf",
+      "use": "核对调查对象资格和响应口径，避免用回收率替代偏差评估。",
+      "checked": "2026-12-14",
+      "basis": "公开检索记录与摘要，引用前复核原文"
+    }
+  ]
+}

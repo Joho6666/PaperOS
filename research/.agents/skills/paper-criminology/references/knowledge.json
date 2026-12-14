@@ -1,0 +1,67 @@
+{
+  "aliases": [
+    "犯罪学专业"
+  ],
+  "question": "同一地区不同年份公开裁判文书中的案件构成有何变化？",
+  "queries": [
+    "裁判文书 AND 样本偏差 AND 犯罪学",
+    "sentencing AND selection bias AND court records"
+  ],
+  "method": "在裁判文书公开平台记录检索日、案由、法院层级和时间范围。按案件或被告择一计数，关联一审与二审，抽一批文书让两人独立编码。",
+  "materials": [
+    "筛选与去重日志",
+    "匿名案件编码表",
+    "分歧复核记录"
+  ],
+  "risk": "公开文书有选择性。没有总体分母时，只报告样本文书构成。",
+  "layout": "样本筛选图列出排除数，个案引文去除可识别线索。",
+  "templateVariables": [
+    "case_id",
+    "date",
+    "region"
+  ],
+  "discipline": "犯罪学",
+  "skill": "paper-criminology",
+  "focus": "裁判文书样本与案件编码",
+  "scenarios": [
+    {
+      "topic": "一案多份文书如何计数",
+      "procedure": "先按匿名案组连接不同审级，再保留文书级明细。报告案件数时每组计一次，报告被告人时另建人案对应表。"
+    },
+    {
+      "topic": "不同地区公开量能否比较",
+      "procedure": "固定裁判日期与检索截止日，列出检索平台、地区覆盖、重复和缺失。只掌握公开样本时将结论限于样本。"
+    }
+  ],
+  "example": "同案一审和二审跨年，按裁判年统计文书会出现两条。做案件趋势时预先选择首次或终审年份，再换另一口径作敏感性检查。",
+  "fields": [
+    "匿名案组",
+    "文书编号",
+    "审级",
+    "裁判日期",
+    "纳入理由",
+    "编码依据段落",
+    "复核人"
+  ],
+  "deliverable": "文书与案件计数对照表",
+  "checks": [
+    "一案多人能否追溯到同一案组？",
+    "是否把公开数量误写为地区发生率？"
+  ],
+  "references": [
+    {
+      "name": "联合国毒品和犯罪问题办公室 · ICCS 2015",
+      "url": "https://www.unodc.org/documents/data-and-analysis/statistics/crime/ICCS/ICCS_2015_web.pdf",
+      "use": "核对犯罪事件、人员等不同计数单位和记录规则。",
+      "checked": "2026-12-14",
+      "basis": "公开检索记录与摘要，引用前复核原文"
+    },
+    {
+      "name": "密歇根大学 NACJD · 数据整理示例",
+      "url": "https://www.icpsr.umich.edu/files/NACJD/gis/excel.pdf",
+      "use": "从电子编码簿核对字段和地理标识，移植时保留本地编码体系。",
+      "checked": "2026-12-14",
+      "basis": "公开检索记录与摘要，引用前复核原文"
+    }
+  ]
+}

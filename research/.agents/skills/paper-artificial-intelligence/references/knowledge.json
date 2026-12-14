@@ -1,0 +1,73 @@
+{
+  "aliases": [
+    "机器学习"
+  ],
+  "discipline": "人工智能",
+  "skill": "paper-artificial-intelligence",
+  "focus": "模型泛化与消融实验",
+  "fields": [
+    "数据版本",
+    "分组键",
+    "训练划分",
+    "模型版本",
+    "随机种子",
+    "主指标"
+  ],
+  "deliverable": "模型泛化与消融实验底稿",
+  "question": "模型提升能否在未见过的主体上保持？",
+  "queries": [
+    "人工智能 AND 模型泛化与消融实验",
+    "grouped cross validation data leakage ablation"
+  ],
+  "method": "按主体或时间隔离测试集，只用训练数据拟合预处理，保持基线预算一致。",
+  "risk": "消融每次仅改变一个因素，类别不均衡时补充分组召回率与混淆矩阵。",
+  "layout": "以数据版本为索引，单列主指标和出处。图表注明单位、版本与工况，原始记录和派生量分列。",
+  "materials": [
+    "数据划分清单",
+    "训练配置版本",
+    "逐次评估结果"
+  ],
+  "templateVariables": [
+    "数据版本",
+    "分组键",
+    "训练划分",
+    "模型版本",
+    "随机种子",
+    "主指标"
+  ],
+  "scenarios": [
+    {
+      "topic": "整理模型泛化与消融实验的证据",
+      "procedure": "按主体或时间隔离测试集，只用训练数据拟合预处理，保持基线预算一致。"
+    },
+    {
+      "topic": "检查结论适用条件",
+      "procedure": "消融每次仅改变一个因素，类别不均衡时补充分组召回率与混淆矩阵。"
+    },
+    {
+      "topic": "模型评估",
+      "procedure": "按主体分组后划分训练和测试集，同一划分比较基线与候选模型。记录每个随机种子的差值。"
+    }
+  ],
+  "checks": [
+    "是否用测试集选超参数？",
+    "是否报告失败类别？"
+  ],
+  "example": "同一人多张图片随机拆分会泄漏身份线索，改按主体划分后重测。",
+  "references": [
+    {
+      "name": "scikit-learn 数据泄漏与常见误区",
+      "url": "https://scikit-learn.org/dev/_sources/common_pitfalls.rst.txt",
+      "use": "按题目核查资料的定义、适用范围与版本。",
+      "basis": "公开检索摘要与入口，正式引用前须回查原文",
+      "checked": "2026-12-14"
+    },
+    {
+      "name": "ACM · Artifact Review and Badging",
+      "url": "https://www.acm.org/publications/policies/artifact-review-and-badging-current",
+      "use": "按题目核查资料的定义、适用范围与版本。",
+      "basis": "公开检索摘要与入口，正式引用前须回查原文",
+      "checked": "2026-12-14"
+    }
+  ]
+}
