@@ -288,6 +288,7 @@ function inferCategory(cat,degree='',title=''){
  if(/实训|作业|课程论文|调研报告|实习报告|实验报告|考察报告|社会实践|结课/.test(text)&&!/毕业论文|学位论文|硕士|博士|开题/.test(text))return 'report';
  if(/开题|任务书|申报书|立项|计划书/.test(text)&&!/竞赛|挑战杯|创业/.test(text))return 'proposal';
  if(/期刊|会议论文|投稿|SCI|CSSCI|核心期刊/.test(text))return 'journal';
+ if(/毕业答辩|毕业设计答辩|毕业论文答辩|学位答辩|学位论文答辩|毕设答辩/.test(text))return 'thesis';
  if(/竞赛|挑战杯|互联网\+|创新大赛|路演|汇报PPT|答辩PPT|PPT/.test(text))return 'competition';
  if(/报告/.test(text)&&!/毕业论文|学位论文|硕士|博士|开题/.test(text))return 'report';
  return 'thesis';
@@ -343,7 +344,7 @@ function searchProjectDB(d,projectTitle,query=''){
 }
 function read(){
  const d=JSON.parse(localStorage.getItem('research')??'{}')
- for(const k of ['projects','sources','outlines','data','formats','checks','reports','browserTasks','adapters','notes','kbFiles']){
+ for(const k of ['projects','sources','outlines','data','formats','checks','reports','browserTasks','adapters','notes','kbFiles','cases']){
   d[k]??=[]
   if(!Array.isArray(d[k]))throw Error('数据结构异常，停止写入 '+k)
  }
@@ -9464,6 +9465,7 @@ function render(){
  $('metaHeading').textContent='项目设置';$('closeMeta').hidden=false;$('deleteProject').hidden=false;
 
  renderHero(current);
+ renderMatchedCases(current);
  renderRoadmap(current);
  renderKB(current);
  showPolicy();showDraft();renderGuide(current.discipline);reviewPanel();
@@ -10046,12 +10048,64 @@ function handoffToWriting(stage=null,useBoard=false){
  updateLinkedBanner(p.title);warn('');switchTab(false);preview();
 }
 
-function switchTab(study){
- el('writePane').hidden=study;el('studyPane').hidden=!study;
- el('writeTab').setAttribute('aria-pressed',String(!study));el('studyTab').setAttribute('aria-pressed',String(study));
- if(study&&snapshot!==localStorage.getItem(key))sync();window.scrollTo(0,0);
+function renderMatchedCases(p){
+ const box=$('wsMatchedCases'),profEl=$('wsCaseProfile');
+ if(!box||!window.paperCases)return;
+ ensureProject(p);
+ const res=window.paperCases.matchForProject(p);
+ if(profEl)profEl.textContent=' · '+res.profile.taskType+'（优先参考：'+res.profile.refs+'）';
+ box.replaceChildren();
+ if(!res.matched.length){
+  mk(box,'div','当前分类暂无已录入的同类型合格案例（已自动隔离跨分类作品、普通初稿与未脱敏私稿）。点右上角「打开案例库」录入，或在 AI 制作前自动检索拆解。','empty-hint');
+  return;
+ }
+ for(const c of res.matched){
+  const item=mk(box,'div','','ws-case-item');
+  const top=mk(item,'div','','ws-case-top');
+  mk(top,'span',c.grade+'级','ws-grade g-'+c.grade.toLowerCase());
+  mk(top,'strong',c.title);
+  mk(top,'span',[c.docType,c.school,c.year].filter(Boolean).join(' · '),'ws-case-meta');
+  if(c.strengths||c.structure)mk(item,'div',[c.structure?('结构：'+c.structure):'',c.strengths?('亮点：'+c.strengths):''].filter(Boolean).join(' ｜ '),'ws-case-desc');
+ }
 }
-el('studyTab').onclick=()=>switchTab(true);el('writeTab').onclick=()=>switchTab(false);
+
+if($('openCasesLibBtn'))$('openCasesLibBtn').onclick=()=>{window.paperCases?.openWithFilter?.(current?.category||'all')};
+if($('togglePromoteCase'))$('togglePromoteCase').onclick=()=>{
+ const box=$('promoteCaseBox');if(!box||!current||current.id==='new')return;
+ box.hidden=!box.hidden;
+ if(!box.hidden){$('promoteMsg').textContent='';$('promoteStructure').value='';$('promoteStrengths').value='';$('promoteAward').value='';$('promoteSanitized').checked=false}
+};
+if($('cancelPromoteCase'))$('cancelPromoteCase').onclick=()=>{if($('promoteCaseBox'))$('promoteCaseBox').hidden=true};
+if($('savePromoteCase'))$('savePromoteCase').onclick=()=>{
+ if(!current||current.id==='new'||!window.paperCases)return;
+ try{
+  const rec=window.paperCases.promoteProject(current,{
+   reviewStatus:$('promoteStatus').value,
+   grade:$('promoteGrade').value,
+   awardEvidence:$('promoteAward').value,
+   structure:$('promoteStructure').value,
+   strengths:$('promoteStrengths').value,
+   sanitized:$('promoteSanitized').checked
+  });
+  $('promoteMsg').textContent='已沉淀为自有历史案例（'+rec.grade+'级）';
+  setTimeout(()=>{if($('promoteCaseBox'))$('promoteCaseBox').hidden=true;sync()},500);
+ }catch(err){$('promoteMsg').textContent=err.message}
+};
+
+function switchTab(mode){
+ const target=mode===true?'study':mode===false?'write':mode;
+ el('writePane').hidden=target!=='write';
+ el('studyPane').hidden=target!=='study';
+ if(el('casesPane'))el('casesPane').hidden=target!=='cases';
+ el('writeTab').setAttribute('aria-pressed',String(target==='write'));
+ el('studyTab').setAttribute('aria-pressed',String(target==='study'));
+ if(el('casesTab'))el('casesTab').setAttribute('aria-pressed',String(target==='cases'));
+ if(target==='study'&&snapshot!==localStorage.getItem(key))sync();
+ if(target==='cases')window.paperCases?.render?.();
+ window.scrollTo(0,0);
+}
+el('studyTab').onclick=()=>switchTab('study');el('writeTab').onclick=()=>switchTab('write');
+if(el('casesTab'))el('casesTab').onclick=()=>switchTab('cases');
 el('unlink').onclick=()=>{delete el('linked').dataset.project;el('linked').hidden=true;window.paperShelf?.setScope?.('all');preview()};
 $('sendWriting').onclick=()=>handoffToWriting(null,false);
 $('sendBoard').onclick=()=>handoffToWriting(stageProgress(current).currentStage,true);

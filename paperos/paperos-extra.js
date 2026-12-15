@@ -75,11 +75,12 @@
     });
   }
   function showPane(name){
-    ["writePane","studyPane","refinePane","creatorPane","settingsPane"].forEach(function(id){ var el = $(id); if(el) el.hidden = true; });
-    var target = name === "write" ? "writePane" : name === "study" ? "studyPane" : name === "refine" ? "refinePane" : name === "creator" ? "creatorPane" : "settingsPane";
+    ["writePane","studyPane","casesPane","refinePane","creatorPane","settingsPane"].forEach(function(id){ var el = $(id); if(el) el.hidden = true; });
+    var target = name === "write" ? "writePane" : name === "study" ? "studyPane" : name === "cases" ? "casesPane" : name === "refine" ? "refinePane" : name === "creator" ? "creatorPane" : "settingsPane";
     if($(target)) $(target).hidden = false;
-    var map = {writeTab:"write", studyTab:"study", refineTab:"refine", creatorTab:"creator", settingsTab:"settings"};
+    var map = {writeTab:"write", studyTab:"study", casesTab:"cases", refineTab:"refine", creatorTab:"creator", settingsTab:"settings"};
     Object.keys(map).forEach(function(id){ var b = $(id); if(b) b.setAttribute("aria-pressed", String(map[id] === name)); });
+    if(name === "cases" && window.paperCases && window.paperCases.render) window.paperCases.render();
     window.scrollTo(0, 0);
   }
   function wireNav(){
@@ -96,18 +97,20 @@
     addTab("settingsTab", "设置中心", '<circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1l2-1.5-2-3.4-2.4 1a7 7 0 0 0-1.7-1L14.5 3h-4l-.3 2.6a7 7 0 0 0-1.7 1L6 5.6 4 9l2 1.5a7 7 0 0 0 0 3L4 15l2 3.4 2.5-1a7 7 0 0 0 1.7 1l.3 2.6h4l.3-2.6a7 7 0 0 0 1.7-1l2.4 1 2-3.4-2-1.5c.1-.3.1-.7.1-1Z"/>');
     $("writeTab").addEventListener("click", function(){ showPane("write"); });
     $("studyTab").addEventListener("click", function(){ showPane("study"); });
+    if($("casesTab")) $("casesTab").addEventListener("click", function(){ showPane("cases"); });
     $("refineTab").onclick = function(){ showPane("refine"); };
     $("creatorTab").onclick = function(){ showPane("creator"); };
     $("settingsTab").onclick = function(){ showPane("settings"); renderSettings(); };
     var obs = new MutationObserver(function(){
-      var wp = $("writePane"), sp = $("studyPane");
-      if((wp && !wp.hidden) || (sp && !sp.hidden)){
+      var wp = $("writePane"), sp = $("studyPane"), cp = $("casesPane");
+      if((wp && !wp.hidden) || (sp && !sp.hidden) || (cp && !cp.hidden)){
         ["refinePane","creatorPane","settingsPane"].forEach(function(id){ if($(id)) $(id).hidden = true; });
-        if(wp && !wp.hidden){ $("writeTab").setAttribute("aria-pressed","true"); ["studyTab","refineTab","creatorTab","settingsTab"].forEach(function(id){ if($(id)) $(id).setAttribute("aria-pressed","false"); }); }
-        if(sp && !sp.hidden){ $("studyTab").setAttribute("aria-pressed","true"); ["writeTab","refineTab","creatorTab","settingsTab"].forEach(function(id){ if($(id)) $(id).setAttribute("aria-pressed","false"); }); }
+        if(wp && !wp.hidden){ $("writeTab").setAttribute("aria-pressed","true"); ["studyTab","casesTab","refineTab","creatorTab","settingsTab"].forEach(function(id){ if($(id)) $(id).setAttribute("aria-pressed","false"); }); }
+        if(sp && !sp.hidden){ $("studyTab").setAttribute("aria-pressed","true"); ["writeTab","casesTab","refineTab","creatorTab","settingsTab"].forEach(function(id){ if($(id)) $(id).setAttribute("aria-pressed","false"); }); }
+        if(cp && !cp.hidden){ $("casesTab").setAttribute("aria-pressed","true"); ["writeTab","studyTab","refineTab","creatorTab","settingsTab"].forEach(function(id){ if($(id)) $(id).setAttribute("aria-pressed","false"); }); }
       }
     });
-    ["writePane","studyPane"].forEach(function(id){ if($(id)) obs.observe($(id), {attributes:true, attributeFilter:["hidden"]}); });
+    ["writePane","studyPane","casesPane"].forEach(function(id){ if($(id)) obs.observe($(id), {attributes:true, attributeFilter:["hidden"]}); });
   }
 
   function createPanes(){
@@ -244,7 +247,7 @@
       '    </section>',
 
       '    <section class="p3-card p3-tool-panel" id="tool-quality" hidden>',
-      '      <h2>质检修复与检测记录</h2><p style="color:var(--sub);font-size:12.5px">本地问题检查与安全修复；外部检测报告请同时在“研究项目 → 检测与答辩”中登记真实结果。</p>',
+      '      <h2>质检修复与检测记录</h2><p style="color:var(--sub);font-size:12.5px">本地问题检查与安全修复；外部检测报告请同时在“研究项目 → 查重与验收”中登记真实结果。</p>',
       '      <div class="p3-two"><div><label>待检查文本<textarea id="qaInput" rows="10" placeholder="粘贴正文或导师批注..."></textarea></label><div class="p3-inline-actions"><button type="button" id="qaCheck" class="p3-primary">开始检查</button><button type="button" id="qaFix">应用安全修复建议</button><button type="button" id="qaToRefine">转入对照修改</button></div><div id="qaResult"></div></div>',
       '        <div><h3>检测报告记录</h3><div class="p3-row"><label>平台<input type="text" id="detPlatform" placeholder="PaperPass / 维普 / Originality"></label><label>类型<select id="detType"><option>查重</option><option>AIGC</option><option>内容质量</option></select></label></div><div class="p3-row"><label>分数或结论<input type="text" id="detScore" placeholder="例如：12.5% 或待核对"></label><label>日期<input type="text" id="detDate" placeholder="YYYY-MM-DD"></label></div><label>备注<input type="text" id="detNote" placeholder="报告编号、版本或复核说明"></label><div class="p3-inline-actions"><button type="button" id="detSave">保存记录</button></div><div id="detList" class="p3-list"></div></div></div>',
       '    </section>',
@@ -843,7 +846,7 @@
       if(!platform || !score){ notice($("toolsNotice"), "请填写平台和分数/结论。", "error"); return; }
       state.detectionNotes.unshift({id:makeId("det"), at:new Date().toISOString(), platform:platform, type:$("detType").value, score:score, date:$("detDate").value || new Date().toISOString().slice(0,10), note:$("detNote").value.trim()});
       saveState(); $("detPlatform").value=""; $("detScore").value=""; $("detNote").value=""; renderDetList();
-      notice($("toolsNotice"), "已保存本地检测记录；正式报告核验请在“研究项目 → 检测与答辩”中登记。", "ok");
+      notice($("toolsNotice"), "已保存本地检测记录；正式报告核验请在“研究项目 → 查重与验收”中登记。", "ok");
     };
     renderDetList();
   }

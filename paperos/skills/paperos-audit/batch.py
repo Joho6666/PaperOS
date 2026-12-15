@@ -2,6 +2,7 @@ import sys, json, argparse, re, hashlib, tempfile, os
 from pathlib import Path
 from check import check
 from proposal import inspect_proposal
+from slides_review import review_slides
 
 EXT={'WORD':'docx','PPT':'pptx','PDF':'pdf','EXCEL':'xlsx'}
 def references(p):
@@ -54,6 +55,8 @@ def audit(jobs,root):
                 if folder.is_symlink() or p.is_symlink() or not p.is_file():raise ValueError('不是普通交付文件')
                 info=check(p);info.update(path=str(p.relative_to(root)),sha256=hashlib.sha256(p.read_bytes()).hexdigest());files.append(info)
                 if info.get('flags'):errors.append(kind+' '+', '.join(info['flags'][:6]))
+                if kind=='PPT' and job.get('ppt_review'):
+                    errors.extend(review_slides(p,job,info))
                 if kind=='PPT' and job.get('slide_count') and info['parts']!=job['slide_count']:errors.append('幻灯片页数不符')
                 if kind=='WORD':
                     errors.extend(references(p))

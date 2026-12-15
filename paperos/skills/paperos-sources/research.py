@@ -15,7 +15,20 @@ def prepare(jobs):
             output.append(dict(id=j['id'],title=j['title'],mode='local',directions=[],examples=[]));continue
         if '竞赛' in topics and '答辩' in topics:topics.remove('答辩')
         queries=['研究综述 分歧','研究方法 样本 变量','实证 局限 对照']
+        if j.get('ppt_review'):
+            stage={'proposal':'开题答辩 研究计划 拟写章节','final':'毕业答辩 研究结果 证据和局限'}.get(j['ppt_review']['phase'],'同类演示')
+            queries[:0]=['本校 本专业 '+stage+' 评分标准 学校母版','同专业 相近课题 '+stage+' 优秀 PPT 完整实稿','高校 优秀展示 评优公示 '+stage+' 答辩课件']
         if j.get('benchmark'):queries[:0]=['研究对象 核心问题 本科毕业论文 全文','相邻主题 研究方法 硕士学位论文 高校机构库']
+        if re.search(r'实训报告|实验报告|实习报告', t) and not re.search(r'毕业论文|学位论文', t):
+            queries[:0]=['同专业 优秀实训报告 评分标准 完整样例','实训报告 结构 原始记录 复盘 示范']
+        elif re.search(r'调研报告|调查报告|社会实践', t) and not re.search(r'毕业论文|学位论文', t):
+            queries[:0]=['同类型 真实调研报告 样本 问卷 统计分析 范文','高校 社会实践 优秀调研报告 公示全文']
+        elif re.search(r'外文翻译|英文翻译', t):
+            queries[:0]=['学校 外文翻译 模板 往届优秀译稿 对照']
+        elif re.search(r'课程作业|结课作业|课程论文|案例分析', t) and not re.search(r'毕业论文|学位论文', t):
+            queries[:0]=['同课程 高分作业 教师示例 评分点 对照范文']
+        elif re.search(r'工科毕业设计|单片机|STM32|FPGA|控制系统|嵌入式', t, re.I) and re.search(r'毕业|毕设|设计', t):
+            queries[:0]=['相近 工科毕业设计 原理图 程序流程图 测试记录 全文']
         if '竞赛' in topics:queries+=['赛事全称 年份 赛道 组别 官方评审细则','同赛道 公示 获奖项目 演示']
         if '答辩' in topics:queries+=['本学院 届次 答辩通知 陈述时间 评分表']
         output.append(dict(id=j['id'],title=j['title'],mode=j.get('research','standard'),directions=queries,examples=[x for x in examples if x['topic'] in topics]))

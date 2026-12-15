@@ -73,6 +73,7 @@ window.paperFiles = (() => {
     if (/实训|作业|课程论文|课程报告|调研报告|实习报告|实验报告|考察报告|社会实践|结课|日志/.test(text) && !/毕业论文|学位论文|硕士|博士/.test(text)) return 'report';
     if (/开题|任务书|申报书|立项/.test(text) && !/竞赛|挑战杯|创业/.test(text)) return 'proposal';
     if (/期刊|会议论文|投稿|SCI|CSSCI|核心期刊/.test(text)) return 'journal';
+ if(/毕业答辩|毕业设计答辩|毕业论文答辩|学位答辩|学位论文答辩|毕设答辩/.test(text))return 'thesis';
     if (/竞赛|挑战杯|互联网\+|创新大赛|路演|汇报PPT|答辩PPT/.test(text)) return 'competition';
     if (/毕业论文|毕业设计|学位论文|硕士论文|博士论文|本科论文|毕设/.test(text)) return 'thesis';
     if (/报告/.test(text) && !/查重|检测|开题|毕业/.test(text)) return 'report';

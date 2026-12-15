@@ -426,3 +426,23 @@ article p{margin:4px 0}
   .row{display:block}
   .compact-search{width:100%}
 }
+
+
+/* PaperOS 3.0 Matched Cases Strip inside Project Workspace */
+.ws-cases-card{margin-bottom:14px}
+.ws-inline-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ws-matched-cases{display:grid;gap:8px;margin-top:8px}
+.ws-case-item{padding:9px 11px;border-radius:10px;border:1px solid var(--border-default);background:var(--well-bg)}
+.ws-case-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:13px}
+.ws-grade{font-size:11px;font-weight:700;padding:1px 7px;border-radius:6px;color:#fff}
+.ws-grade.g-s{background:#0f7a62}
+.ws-grade.g-a{background:#1d6fa5}
+.ws-grade.g-b{background:#52606d}
+.ws-grade.g-c{background:#8b959e}
+.ws-case-meta{font-size:12px;color:var(--muted)}
+.ws-case-desc{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.5}
+.promote-box{margin-top:10px;padding:11px 12px;border-radius:10px;background:var(--accent-soft);border:1px dashed color-mix(in srgb,var(--accent) 35%,var(--border-default));display:grid;gap:8px}
+.promote-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}
+.promote-row select,.promote-row input{width:100%;min-width:0;padding:6px 8px;border:1px solid var(--border-default);border-radius:8px;background:var(--card-bg);color:var(--ink);font:inherit;font-size:12.5px}
+.promote-check{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--ink)}
+.promote-check input{width:auto}

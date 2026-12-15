@@ -1446,6 +1446,176 @@
           }
         }
       }
+    },
+    {
+      "name": "exemplar_library",
+      "description": "管理并检索 PaperOS 独立优秀案例库。支持按 S/A/B/C 四级质量分级录入和拆解真实范文（学校、专业、学历层次、年份、文种、方向、方法、来源、全文可用性、评优依据、章节结构、字数分布、图表数量、可借鉴写法、存在问题与使用限制），按 9 类任务自动匹配参考案例（严格隔离作业报告与毕业论文、禁止普通初稿和未脱敏私人稿件跨项目串用），并支持将已通过或导师认可的自有历史项目脱敏沉淀入库。",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "action"
+        ],
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "list",
+              "add",
+              "update",
+              "delete",
+              "match",
+              "promote_from_project",
+              "matrix"
+            ],
+            "description": "list 按条件查看案例库；add/update/delete 维护案例；match 按当前任务精准匹配 S/A/B/C 级参考案例；promote_from_project 将已通过或导师认可的历史项目沉淀为私人案例；matrix 查看七大核心能力、七步工作流与九类任务案例匹配标准。"
+          },
+          "case_id": {
+            "type": "string",
+            "description": "update/delete 时的案例 ID"
+          },
+          "project": {
+            "type": "string",
+            "description": "关联或待沉淀的当前项目完整题名"
+          },
+          "title": {
+            "type": "string",
+            "description": "案例题名或待匹配任务题目"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "thesis",
+              "report",
+              "proposal",
+              "journal",
+              "competition"
+            ],
+            "description": "所属项目分类分区（thesis 毕业论文 / report 作业与实训调研报告 / proposal 开题申报 / journal 期刊论文 / competition 竞赛汇报）"
+          },
+          "doc_type": {
+            "type": "string",
+            "description": "文种类型，如 本科开题报告 / 毕业论文 / 开题答辩PPT / 毕业答辩PPT / 课程作业 / 实训报告 / 调研报告 / 外文翻译 / 工科毕业设计"
+          },
+          "school": {
+            "type": "string",
+            "description": "学校或发布机构"
+          },
+          "major": {
+            "type": "string",
+            "description": "专业或学科方向"
+          },
+          "degree": {
+            "type": "string",
+            "description": "学历层次（本科 / 硕士 / 博士 / 通用）"
+          },
+          "year": {
+            "type": "string",
+            "description": "年份，如 2025"
+          },
+          "topic": {
+            "type": "string",
+            "description": "课题方向与核心关键词"
+          },
+          "method": {
+            "type": "string",
+            "description": "研究方法或技术路线"
+          },
+          "source_url": {
+            "type": "string",
+            "description": "原始来源网址、文献出处或归档位置（公开案例必填）"
+          },
+          "full_text_available": {
+            "type": "string",
+            "enum": [
+              "全文",
+              "节选",
+              "摘要",
+              "模板"
+            ],
+            "description": "全文可用性（S 级必须为「全文」）"
+          },
+          "grade": {
+            "type": "string",
+            "enum": [
+              "S",
+              "A",
+              "B",
+              "C"
+            ],
+            "description": "案例质量等级：S=高校官方评优/获奖作品（须附评优依据与全文）；A=高校公开示范/教师推荐范文；B=来源明确完整真实作品；C=普通样例/商业模板/部分内容"
+          },
+          "award_evidence": {
+            "type": "string",
+            "description": "评优或获奖依据（S 级必填，缺少依据时不得标为 S 级）"
+          },
+          "structure": {
+            "type": "string",
+            "description": "章节结构或逐页演示结构拆解"
+          },
+          "word_stats": {
+            "type": "string",
+            "description": "字数分布或页数分布"
+          },
+          "visual_stats": {
+            "type": "string",
+            "description": "图表数量与类型分布"
+          },
+          "strengths": {
+            "type": "string",
+            "description": "值得借鉴的写法、论证或版面亮点"
+          },
+          "weaknesses": {
+            "type": "string",
+            "description": "存在的问题或薄弱环节"
+          },
+          "scope_limits": {
+            "type": "string",
+            "description": "适用场景与使用限制"
+          },
+          "visibility": {
+            "type": "string",
+            "enum": [
+              "public",
+              "private"
+            ],
+            "description": "public 公开外部案例 / private 用户自有历史作品"
+          },
+          "review_status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "delivered",
+              "passed",
+              "advisor_approved"
+            ],
+            "description": "审核状态：draft 普通初稿（绝不自动当范文）、delivered 已交付、passed 已通过、advisor_approved 导师认可"
+          },
+          "sanitized": {
+            "type": "boolean",
+            "description": "私人历史案例是否已脱敏（仅已脱敏且状态为 passed/advisor_approved 的私人案例才允许在同分类跨项目结构借鉴）"
+          },
+          "eligible_only": {
+            "type": "boolean",
+            "description": "list 时仅显示可作为参考范文的合格案例（过滤普通初稿与未脱敏跨项目私稿）"
+          },
+          "query": {
+            "type": "string",
+            "description": "关键词检索"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "案例标签"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          }
+        }
+      }
     }
   ],
   "mainView": {
@@ -1521,8 +1691,8 @@
     "requires": []
   },
   "command": "论文研究",
-  "releaseNotes": "PaperOS 3.2.0：在 2.11 项目分类与文件自动归档基础上，新增公式、引文、数字、变量与表格内容的确定性保护和校验；Word 多 run 改写保留上标引文、公式、编号与表格；AI 精修自动重试一次；加入 12 项质检门禁、原生批注 Word、修改说明表、报告 JSON 与质检包；新增任务幂等、恢复、进度、预计点数和用量账本；新增可编辑 PPTX、按模板规则排版的 Word 与本地评估集。",
-  "description": "多类型学术与报告项目工作台：支持项目分类、进度流程、独立知识库、受保护内容精修、创作排版、质检审计包、任务恢复、可编辑 PPTX/Word 输出与脱敏逆向资料检索。",
-  "whenToUse": "单篇优先 plan_batch，在当前对话完成，勿自动启动画布。项目、进度与知识库用 project_workspace、project_knowledge、zotero_sync；批量制作、画布与 AI 编排用 production_board；专业匹配用 resolve_research_skill；精修、创作、模板、用量与逆向资料用 refine_document、create_articles、manage_templates、usage_summary、reverse_reference。",
-  "version": "3.2.0"
+  "releaseNotes": "PaperOS 3.3.0 融合 3.2.0 受保护精修与可编辑 Office 导出、2.12.0 答辩 PPT 阶段/原稿三模式保护及全新独立「优秀案例库」：新增 exemplar_library 工具与顶栏「优秀案例库」主标签，落地 S/A/B/C 四级质量校验、九类任务精准匹配、案例驱动七步前置流程、私人历史作品脱敏隔离、项目内匹配案例视图与 paperos-sources/cases.py 案例对标核验脚本。",
+  "description": "案例驱动的学术与报告工作台：集成独立优秀案例库（S/A/B/C 分级、9 类任务精准匹配、结构拆解与私人历史作品脱敏隔离）、PPT 开题/毕业答辩阶段与三模式原稿保护、受保护内容精修对照与可编辑 Office 导出、五大项目分类流程与双维隔离资料库。",
+  "whenToUse": "单篇优先 plan_batch，在当前对话完成，勿自动启动画布。制作任何学术或报告材料前先用 exemplar_library(action=match) 检索并拆解同类型真实优秀案例（按 S/A/B/C 分级，严格隔离作业报告与毕业论文及未脱敏私稿）；项目、进度与知识库用 project_workspace、project_knowledge、zotero_sync；批量制作、画布与 AI 编排用 production_board；专业匹配用 resolve_research_skill；精修、创作、模板、用量与逆向资料用 refine_document、create_articles、manage_templates、usage_summary、reverse_reference。",
+  "version": "3.3.0"
 }

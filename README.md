@@ -2,7 +2,7 @@
 
 PaperOS 是 [Cindy](https://github.com/makecindy/cindy) 的中文学术与报告写作插件，配合仓库内的 `joho-thesis-writing`、`humanizer` 与 `paperpass-humanizer` Skills 使用，实现**严守学校原表模板、真范文对标、数据与文献验真、深度去 AI 味与排版自动验收**。
 
-**[下载 PaperOS 3.2.0 安装包](https://github.com/Joho6666/PaperOS/raw/refs/heads/main/dist/paperos-3.2.0.cindy)** · [插件源码](paperos/) · [配套 Skills](skills/) · **[API 与环境配置指南](docs/CONFIGURATION.md)** · [测试](tests/)
+**[下载 PaperOS 3.3.0 安装包](https://github.com/Joho6666/PaperOS/raw/refs/heads/main/dist/paperos-3.3.0.cindy)** · [插件源码](paperos/) · [配套 Skills](skills/) · **[API 与环境配置指南](docs/CONFIGURATION.md)** · [3.3.0 实现说明](docs/paperos-3.3.md) · [测试](tests/)
 
 **[论文研究工作台 1.8.0](research/)** 是单独安装的配套插件。可按专业名称或代码查找研究方法、证据清单和底稿。[下载安装包](https://github.com/Joho6666/PaperOS/raw/refs/heads/main/dist/joho-research-1.8.0.cindy) · [下载 883 个本科专业对照表](https://github.com/Joho6666/PaperOS/raw/refs/heads/main/research/majors-2026.xlsx)
 
@@ -10,7 +10,7 @@ PaperOS 是 [Cindy](https://github.com/makecindy/cindy) 的中文学术与报告
 
 ## 仓库目录结构
 
-- `paperos/`：**PaperOS 3.2.0** 插件源码（保留五大项目分类、分区资料库与自动归档，并新增受保护内容校验、Word 多 run 改写、自动重试、12 项质检门禁、原生批注与审计包、任务恢复、可编辑 PPTX/Word 输出及本地评估集）。
+- `paperos/`：**PaperOS 3.3.0** 插件源码（融合独立「优秀案例库」与 `exemplar_library` 工具、九类任务精准匹配与 S/A/B/C 分级、答辩 PPT 阶段与三模式原稿保护、五大项目分类与双维隔离资料库，以及 3.2.0 的受保护内容精修校验、Word 多 run 改写、12 项质检门禁、原生批注与审计包、可编辑 PPTX/Word 输出及本地评估集）。
 - `skills/`：同步提供的三套核心 Skills（可直接放入 `~/.agents/skills/` 使用）：
   - [skills/joho-thesis-writing](skills/joho-thesis-writing/)：中文毕业论文、开题报告与外文翻译全流程规则、多库文献验真脚本（`verify_refs.py`）、开题自动质检（`verify_proposal.py`）与 Word 交叉引用/脚注检查（`word_audit.py`、`link_refs.py`）。
   - [skills/paperpass-humanizer](skills/paperpass-humanizer/)：中文学术文本五步去 AI 味 / 降 AIGC 流水线与文体统计基线工具（`metrics.py`、`rewrite.mjs`、`punct-fix.mjs`）。
@@ -18,6 +18,13 @@ PaperOS 是 [Cindy](https://github.com/makecindy/cindy) 的中文学术与报告
 - `docs/CONFIGURATION.md`：**完整配置指南**，涵盖插件保险库密钥（`zotero_api_key`、`originality_api_key`）、本机 Zotero 7 免密直连、OpenAlex/Crossref/DeepSeek 环境变量、Cindy 配套插件及 LibreOffice/字体环境。
 - `research/`：论文研究工作台 1.8.0 与 883 个本科专业指南。
 - `dist/`：已打包好的 `.cindy` 插件安装包。
+
+## PaperOS 3.3.0 更新（案例驱动学术工作台）
+
+- **独立优秀案例库与 `exemplar_library` 工具**：顶栏新增「优秀案例库」主标签，支持 S/A/B/C 四级质量校验（S 级强制核验高校官方评优依据与完整全文）、六维结构化拆解（章节结构、字数分布、图表数量、可借鉴写法、存在问题与使用限制），并将案例检索与拆解嵌入七步前置流程。
+- **九类任务精准匹配与严格隔离**：覆盖本科开题报告、毕业论文、开题答辩 PPT、毕业答辩 PPT、课程作业、实训报告、调研报告、外文翻译、工科毕业设计；严格隔离作业/实训报告与毕业论文/开题答辩，普通初稿与未脱敏私人历史作品永不跨项目推荐。
+- **研究项目内联动**：项目页新增「匹配优秀案例」视图与「沉淀为历史案例」入口，配套 `paperos/skills/paperos-sources/cases.py` 逐题校验并生成 `案例对标.json` / `案例对标.md`。
+- **答辩 PPT 阶段与原稿三模式保护**：严格区分开题（将来时计划，禁止虚构样机/波形/结论）、毕业答辩与普通汇报，以及 `layout`（纯美化）/ `polish`（去 AI 味不改结构数字）/ `author`（重写），配套 `slides_review.py` 原稿基线检查。详见 [docs/paperos-3.3.md](docs/paperos-3.3.md)。
 
 ## PaperOS 3.2.0 更新
 
@@ -75,6 +82,6 @@ PaperOS 是 [Cindy](https://github.com/makecindy/cindy) 的中文学术与报告
     python tests/roundtrip.py paperos/skills/paperos-writing
     python experiments/revision_demo.py
     for t in workflow graph side_scan side_shelf host_scan; do python tests/$t.py; done
-    cd paperos && node test/core.test.cjs && node test/docx-tools.test.cjs && node test/runtime-extra.test.cjs && node test/paperos-audit.test.cjs && node test/paperos-office.test.cjs && node evals/run-evals.cjs
+    cd paperos && node test/core.test.cjs && node test/docx-tools.test.cjs && node test/runtime-extra.test.cjs && node test/paperos-audit.test.cjs && node test/paperos-office.test.cjs && node test/case-library.test.cjs && node evals/run-evals.cjs
 
 浏览器测试使用模拟的 Cindy 任务回执。真实模型多节点执行仍需在 Cindy 中复核。打包时请选择 paperos 目录，入口声明见 [ghost.json](paperos/ghost.json)。插件附带资料、写作、演示、验收四项技能。额外的学术搜索、润色和演示工具需按使用环境另行配置。
