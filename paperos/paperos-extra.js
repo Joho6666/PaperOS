@@ -6,7 +6,7 @@
   var RESEARCH_KEY = "research";
   var state = loadState();
   var refineState = {original:"", revised:"", diff:[], decisions:[], sourceDocx:null, sourceName:"", mode:"paragraph", lang:"zh", integrity:null, evaluation:null, previousAttempt:null, aiHistory:[], docxInfo:null};
-  var creatorDrafts = [];
+  var creatorDrafts = [], selectedDraft = 0;
   var activeCreatorJobId = "";
   var activeTool = "creator";
   var settingsTab = "global";
@@ -23,9 +23,9 @@
     catch(e){ return core.mergeDefaults(null); }
   }
   window.addEventListener("storage", function(event){
-    if(event.key===EXT_KEY) state=loadState();
+    if(event.key===EXT_KEY){ state=loadState(); window.dispatchEvent(new Event("paperos-settings")); }
   });
-  function saveState(){ localStorage.setItem(EXT_KEY, JSON.stringify(state)); }
+  function saveState(){ localStorage.setItem(EXT_KEY, JSON.stringify(state)); window.dispatchEvent(new Event("paperos-settings")); }
   function notice(el, msg, kind){ if(!el) return; el.textContent = msg || ""; el.className = "p3-notice" + (kind ? " " + kind : ""); }
   function downloadBlob(name, data, mime){
     var blob = data instanceof Blob ? data : new Blob([data], {type: mime || "application/octet-stream"});
@@ -49,7 +49,7 @@
     try{
       var d = JSON.parse(localStorage.getItem(RESEARCH_KEY) || "{}");
       d.notes = Array.isArray(d.notes) ? d.notes : [];
-      d.notes.unshift({id: makeId("note"), project: project, title: title, category: category || "初稿 / 修订稿", tags:["PaperOS 3.2"], sourceRef:"", content: content, pinned:false, created:new Date().toISOString(), updated:new Date().toISOString()});
+      d.notes.unshift({id: makeId("note"), project: project, title: title, category: category || "初稿 / 修订稿", tags:["PaperOS "+core.VERSION], sourceRef:"", content: content, pinned:false, created:new Date().toISOString(), updated:new Date().toISOString()});
       localStorage.setItem(RESEARCH_KEY, JSON.stringify(d));
       bc.postMessage({op:"research-change"});
       return true;
@@ -84,6 +84,8 @@
     var map = {writeTab:"write", studyTab:"study", casesTab:"cases", refineTab:"refine", creatorTab:"creator", settingsTab:"settings"};
     Object.keys(map).forEach(function(id){ var b = $(id); if(b) b.setAttribute("aria-pressed", String(map[id] === name)); });
     if(name === "cases" && window.paperCases && window.paperCases.render) window.paperCases.render();
+    if(name==="refine") fillProjectSelect($("refineProject"),true);
+    if(name==="creator") ["creatorProject","tbProject","prProject"].forEach(function(id){ fillProjectSelect($(id),true); });
     window.scrollTo(0, 0);
   }
   function wireNav(){
@@ -121,7 +123,7 @@
     wrap.id = "paperos3Wrap";
     wrap.innerHTML = [
       '<main id="refinePane" class="p3-pane" hidden>',
-      '  <div class="p3-head"><div><h1>精修与对照修改</h1><p>逐句对照、审阅修改、公式与引文保护、质检门禁、自动重试与批注审计导出。</p></div><span class="p3-badge">PaperOS 3.2</span></div>',
+      '  <div class="p3-head"><div><h1>精修对照</h1><p>导入原稿或粘贴正文。逐段核对修改后，再导出修订稿。</p></div></div>',
       '  <section class="p3-card">',
       '    <div class="p3-row">',
       '      <label>处理范围<select id="refineMode"><option value="paragraph">段落精修</option><option value="document">整篇文档</option></select></label>',
@@ -130,7 +132,7 @@
       '    </div>',
       '    <div class="p3-row" style="margin-top:10px">',
       '      <label class="p3-upload">导入 .txt / .md / .docx<input id="refineFile" type="file" accept=".txt,.md,.docx"></label>',
-      '      <button type="button" id="refineSample">填入学术样例</button><button type="button" id="refineClear">清空</button>',
+      '      <button type="button" id="refineSample">填入学术样例</button><button type="button" id="refineClear">清空</button><button type="button" id="refineResume" hidden>恢复任务</button><button type="button" id="refineLoadJob">最近任务</button>',
       '    </div>',
       '    <textarea id="refineInput" maxlength="20000" rows="10" placeholder="粘贴需要精修的论文段落（至少 50 字）..."></textarea>',
       '    <div class="p3-meta"><span id="refineCount">0 / 20,000 字符</span><span id="refineEstimate">预计 0 点</span></div>',
@@ -141,7 +143,7 @@
       '    <div id="refineNotice" class="p3-notice" role="status"></div>',
       '  </section>',
       '  <section id="refineCompareWrap" class="p3-card" hidden style="margin-top:16px">',
-      '    <div class="p3-row p3-between"><strong>对照审阅</strong><div class="p3-row"><button type="button" id="refineAcceptAll">全部接受</button><button type="button" id="refineRejectAll">全部还原</button><button type="button" id="refineResume" hidden>恢复任务</button><button type="button" id="refineLoadJob">最近任务</button></div></div>',
+      '    <div class="p3-row p3-between"><strong>对照审阅</strong><div class="p3-row"><button type="button" id="refineAcceptAll">全部接受</button><button type="button" id="refineRejectAll">全部还原</button></div></div>',
       '    <div id="refineDiff" class="p3-diff"></div><div id="refineGates" class="p3-notice"></div><div id="refineIntegrity" class="p3-notice"></div><div id="refinePrevWrap" hidden style="margin-top:8px"><h3>上一版（重试前）</h3><textarea id="refinePrevText" rows="5" readonly></textarea></div>',
       '    <div class="p3-row" style="margin-top:10px"><button type="button" id="refineApply" class="p3-primary">应用已选修改</button><button type="button" id="refineCopy">复制纯净全文</button><button type="button" id="refineExportDocx">导出对照 Word</button><button type="button" id="refinePatchDocx" hidden>导出保版式修订 Word</button><button type="button" id="refineAuditDocx">下载批注版 Word</button><button type="button" id="refineResponseDocx">下载说明表 Word</button><button type="button" id="refineReportJson">下载报告 JSON</button><button type="button" id="refineAuditZip">下载质检包</button><button type="button" id="refineSaveProject">写入项目资料</button><button type="button" id="refineSaveJob">保存任务</button></div>',
       '    <div id="refineResultWrap" hidden style="margin-top:12px"><h3>当前合成稿</h3><textarea id="refineResult" rows="8"></textarea></div>',
@@ -149,7 +151,7 @@
       '</main>',
 
       '<main id="creatorPane" class="p3-pane" hidden>',
-      '  <div class="p3-head"><div><h1>创作与论文工具</h1><p>任务书、开题报告、论文图表、排版、答辩 PPT 与质检，全部由设置中心统一配置。</p></div><span class="p3-badge" id="creatorModuleBadge">模块已启用</span></div>',
+      '  <div class="p3-head"><div><h1>创作与论文工具</h1><p>按交付内容选择工具，生成的草稿可编辑并写入项目。</p></div><span class="p3-badge" id="creatorModuleBadge">模块已启用</span></div>',
       '  <nav id="toolNav" class="p3-subnav" aria-label="论文工具">',
       '    <button type="button" data-tool="creator" aria-pressed="true">文章创作</button>',
       '    <button type="button" data-tool="taskbook" aria-pressed="false">任务书</button>',
@@ -174,8 +176,8 @@
       '        <div class="p3-inline-actions"><button type="button" id="creatorLocal" class="p3-primary">生成本地草稿</button><button type="button" id="creatorAI">发起 AI 创作</button><button type="button" id="creatorResume" hidden>恢复任务</button><button type="button" id="creatorCopyPrompt">复制 AI 指令</button><button type="button" id="creatorSaveJob">保存任务</button></div>',
       '        <div class="p3-meta"><span id="creatorEstimate">预计 0 点</span></div><div id="creatorNotice" class="p3-notice"></div>',
       '      </div><div>',
-      '        <div id="creatorDraftList" class="p3-list"></div>',
-      '        <textarea id="creatorDraftPreview" rows="12" placeholder="选择左侧草稿后在此预览和编辑..."></textarea>',
+      '        <div class="draft-heading"><strong>草稿编辑</strong><span id="draftPosition" aria-live="polite">尚未生成</span></div><div id="creatorDraftList" class="p3-list"></div>',
+      '        <textarea id="creatorDraftPreview" rows="12" placeholder="生成后，选择上方的草稿进行编辑。"></textarea>',
       '        <div class="p3-inline-actions"><button type="button" id="creatorSaveDraft">保存当前草稿</button><button type="button" id="creatorToProject">写入项目资料</button><button type="button" id="creatorExportMd">导出 Markdown</button></div>',
       '      </div></div>',
       '    </section>',
@@ -258,7 +260,7 @@
       '</main>',
 
       '<main id="settingsPane" class="p3-pane" hidden>',
-      '  <div class="p3-head"><div><h1>设置中心</h1><p>统一配置论文模块、默认模型、模板、对照修改、项目覆盖与本地用量。</p></div><span class="p3-badge" id="settingsStatus">PaperOS 3.2</span></div>',
+      '  <div class="p3-head"><div><h1>设置中心</h1><p>管理写作偏好、模板和各项目的独立设置。</p></div><span class="p3-badge" id="settingsStatus">PaperOS ' + core.VERSION + '</span></div>',
       '  <nav id="p3SettingsTabs" class="p3-tabs" aria-label="设置分类"><button type="button" data-stab="global" aria-pressed="true">全局设置</button><button type="button" data-stab="modules" aria-pressed="false">模块配置</button><button type="button" data-stab="templates" aria-pressed="false">模板与预设</button><button type="button" data-stab="overrides" aria-pressed="false">项目覆盖</button><button type="button" data-stab="usage" aria-pressed="false">用量统计</button><button type="button" data-stab="reverse" aria-pressed="false">逆向资料</button></nav>',
       '  <div id="settingsBody"></div>',
       '</main>'
@@ -270,6 +272,7 @@
     fillProjectSelect($("refineProject"), true);
     var input = $("refineInput");
     function updateMeta(){
+      input.maxLength = state.settings.global.freeTextLimit;
       var u = core.estimateUsage(input.value, state.settings.global.pointsPerK);
       $("refineCount").textContent = u.chars + " / " + state.settings.global.freeTextLimit + " 字符";
       $("refineCount").className = u.chars > state.settings.global.freeTextLimit ? "over" : "";
@@ -279,15 +282,17 @@
       refineState.original=""; refineState.revised=""; refineState.diff=[]; refineState.decisions=[];
       refineState.previousAttempt=null; refineState.aiHistory=[]; refineState.docxInfo=null;
       $("refineCompareWrap").hidden=true; $("refineResult").value=""; $("refineNotice").textContent="";
+      $("refineMode").value=refineState.mode;
       updateMeta();
     }
+    window.addEventListener("paperos-settings",updateMeta);
     input.addEventListener("input", resetReview);
     $("refineSample").onclick = function(){
       input.value = "综上所述，本研究具有重要意义。首先，随着调查的开展，本文对相关数据进行了分析；研究结果表明指标变化非常重要[1]，总体占比达到35.5%。其次，值得注意的是，该结论与既有研究基本一致[2]；最后，由此可见，后续仍需扩大样本范围并完善变量测量。";
-      refineState.sourceDocx = null; refineState.sourceName = "";
+      refineState.sourceDocx = null; refineState.sourceName = ""; refineState.mode="paragraph";
       $("refinePatchDocx").hidden = true; resetReview();
     };
-    $("refineClear").onclick = function(){ input.value = ""; refineState = {original:"", revised:"", diff:[], decisions:[], sourceDocx:null, sourceName:"", mode:"paragraph", lang:"zh", integrity:null, evaluation:null, previousAttempt:null, aiHistory:[], docxInfo:null}; $("refineCompareWrap").hidden = true; $("refinePatchDocx").hidden = true; resetReview(); };
+    $("refineClear").onclick = function(){ input.value = ""; $("refineMode").value="paragraph"; refineState = {original:"", revised:"", diff:[], decisions:[], sourceDocx:null, sourceName:"", mode:"paragraph", lang:$("refineLang").value, integrity:null, evaluation:null, previousAttempt:null, aiHistory:[], docxInfo:null}; $("refineCompareWrap").hidden = true; $("refinePatchDocx").hidden = true; resetReview(); };
     $("refineFile").onchange = async function(e){
       var f = e.target.files && e.target.files[0]; if(!f) return;
       try{
@@ -349,12 +354,12 @@
     }
     function renderReviewMeta(){
       var gates=currentGates();
-      var html='<strong>质检门禁：</strong>'+(gates.passed?'<span style="color:var(--green)">全部通过</span>':'<span style="color:#b13d2d">存在未通过项</span>')+'<div class="p3-list">';
+      var html='<strong>质检结果　</strong>'+(gates.passed?'<span style="color:var(--green)">全部通过</span>':'<span style="color:var(--error)">存在未通过项</span>')+'<div class="p3-list">';
       gates.checks.forEach(function(c){ var icon=c.skipped?'—':(c.passed?'✓':'✗'); html+='<div class="p3-list-item"><b>'+icon+' '+esc(c.name)+'</b><small>'+esc(c.detail||'')+'</small></div>'; });
       html+='</div>';
       if($("refineGates")) $("refineGates").innerHTML=html;
       var integrity=refineState.original ? core.verifyProtectedIntegrity(refineState.original, assembledResult()) : {ok:true,issues:[]};
-      if($("refineIntegrity")) $("refineIntegrity").innerHTML=integrity.ok?'<span style="color:var(--green)">受保护内容校验通过：公式、引文、数字与符号一致。</span>':'<span style="color:#b13d2d">受保护内容校验未通过：'+esc(integrity.issues.map(function(x){return x.type;}).join("、"))+'。有风险段落默认保留原文。</span>';
+      if($("refineIntegrity")) $("refineIntegrity").innerHTML=integrity.ok?'<span style="color:var(--green)">受保护内容校验通过：公式、引文、数字与符号一致。</span>':'<span style="color:var(--error)">受保护内容校验未通过：'+esc(integrity.issues.map(function(x){return x.type;}).join("、"))+'。有风险段落默认保留原文。</span>';
       if($("refinePrevWrap")){
         if(refineState.previousAttempt){ $("refinePrevWrap").hidden=false; $("refinePrevText").value=refineState.previousAttempt; }
         else $("refinePrevWrap").hidden=true;
@@ -414,6 +419,7 @@
     $("refineAI").onclick = async function(){
       var text = input.value.trim();
       if(text.length < 50){ notice($("refineNotice"), "请至少输入 50 字后再发起 AI 精修。", "error"); return; }
+      if(text.length > state.settings.global.freeTextLimit){ notice($("refineNotice"), "文本超过限制。", "error"); return; }
       $("refineAI").disabled = true;
       var baseKey=makeId("refine-req"), failedFatal=false;
       try{
@@ -438,6 +444,7 @@
         $("refineResume").hidden=true; $("refineAI").disabled = false;
       }catch(err){
         failedFatal=!!err.fatal;
+        if(!failedFatal && localStorage.getItem("paperos.extra.lastRefineResume")) $("refineResume").hidden=false;
         if(failedFatal){ try{ localStorage.removeItem("paperos.extra.lastRefineResume"); }catch(e){} $("refineResume").hidden=true; }
         notice($("refineNotice"), "AI 精修不可用：" + err.message + "。可再次点击 AI 精修重试，或先使用“规则精修”。", "error"); $("refineAI").disabled = false;
       }
@@ -540,7 +547,12 @@
     };
     $("refineLoadJob").onclick = function(){
       if(!state.refineJobs.length){ notice($("refineNotice"), "暂无保存的精修任务。", "error"); return; }
-      var j = state.refineJobs[0]; input.value = j.original; refineState.original = j.original; refineState.revised = j.revised; refineState.diff = core.diffParagraphs(j.original, j.revised); refineState.decisions = j.decisions && j.decisions.length ? j.decisions.slice() : refineState.diff.map(function(x){ return x.changed ? "pending" : "accept"; }); if(j.project) $("refineProject").value = j.project; updateMeta(); renderDiff(); notice($("refineNotice"), "已载入最近任务。", "ok");
+      var j = state.refineJobs[0];
+      if(input.value.trim() && input.value!==j.original && !confirm("载入将替换当前正文，确定继续？")) return;
+      $("refineClear").click();
+      refineState.mode=$("refineMode").value=j.mode||"paragraph";
+      $("refineProject").value=j.project||"";
+      input.value = j.original; refineState.original = j.original; refineState.revised = j.revised; refineState.diff = core.diffParagraphs(j.original, j.revised); refineState.decisions = j.decisions && j.decisions.length ? j.decisions.slice() : refineState.diff.map(function(x){ return x.changed ? "pending" : "accept"; }); if(j.project) $("refineProject").value = j.project; updateMeta(); renderDiff(); notice($("refineNotice"), "已载入最近任务。", "ok");
     };
     $("refineSaveProject").onclick = function(){
       var p = $("refineProject").value;
@@ -550,34 +562,40 @@
       notice($("refineNotice"), ok ? "已写入项目“" + p + "”的资料笔记。" : "写入失败，请检查项目数据。", ok ? "ok" : "error");
     };
     fillProjectSelect($("refineProject"), true); updateMeta();
-    try{ var saved=JSON.parse(localStorage.getItem("paperos.extra.lastRefineResume")||"null"); if(saved&&saved.jobId) $("refineResume").hidden=false; }catch(e){}
+    try{ var saved=JSON.parse(localStorage.getItem("paperos.extra.lastRefineResume")||"null"); if(saved&&saved.requestKey) $("refineResume").hidden=false; }catch(e){}
   }
 
   function buildCreatorPrompt(){
     return "你是论文与文章写作助手。请根据以下要求创作，严格区分真实材料、推断与待补内容，不编造文献、数据或研究经历。输出JSON数组，每项为{title, variant, angle, outline:[...], content:'完整正文'}。\n标题列表：" + JSON.stringify(core.splitParagraphs($("creatorTitles").value)) + "\n通用要求：" + $("creatorReq").value + "\n风格：" + $("creatorStyle").value + "\n每个标题篇数：" + $("creatorVariants").value + "\n目标字数：" + $("creatorLength").value + "\n差异化角度：" + $("creatorAngles").checked + "\n联网检索：" + $("creatorWeb").checked;
   }
   function renderCreatorDrafts(){
+    selectedDraft = 0;
     var box = $("creatorDraftList");
     if(!creatorDrafts.length){ box.innerHTML = '<div class="p3-notice">暂无草稿，请先生成。</div>'; $("creatorDraftPreview").value = ""; return; }
-    box.innerHTML = creatorDrafts.map(function(d, i){ return '<div class="p3-list-item' + (i === 0 ? ' active' : '') + '" data-index="' + i + '"><b>' + esc(d.title) + ' · 版本 ' + (d.variant || 1) + '</b><small>' + esc(d.angle || "") + ' · 约 ' + (d.length || "") + ' 字</small></div>'; }).join("");
-    Array.from(box.querySelectorAll(".p3-list-item")).forEach(function(el){ el.onclick = function(){ Array.from(box.children).forEach(function(x){ x.classList.remove("active"); }); el.classList.add("active"); $("creatorDraftPreview").value = creatorDrafts[Number(el.dataset.index)].content || ""; }; });
+    box.innerHTML = creatorDrafts.map(function(d, i){ return '<button type="button" class="p3-list-item' + (i === 0 ? ' active' : '') + '" data-index="' + i + '"><b>' + esc(d.title) + ' · 版本 ' + (d.variant || 1) + '</b><small>' + esc(d.angle || "") + ' · 约 ' + (d.length || "") + ' 字</small></button>'; }).join("");
+    Array.from(box.querySelectorAll(".p3-list-item")).forEach(function(el){ el.onclick = function(){ Array.from(box.children).forEach(function(x){ x.classList.remove("active"); }); el.classList.add("active"); selectedDraft = Number(el.dataset.index); $("draftPosition").textContent=(selectedDraft+1)+" / "+creatorDrafts.length; $("creatorDraftPreview").value = creatorDrafts[selectedDraft].content || ""; }; });
+    $("draftPosition").textContent="1 / "+creatorDrafts.length;
     $("creatorDraftPreview").value = creatorDrafts[0].content || "";
   }
   function saveCreatorDraftsToJob(note){
-    var job = {id: makeId("creator"), at:new Date().toISOString(), project:$("creatorProject").value || "", spec:{titles:core.splitParagraphs($("creatorTitles").value), style:$("creatorStyle").value, length:Number($("creatorLength").value), variants:Number($("creatorVariants").value), requirements:$("creatorReq").value, webSearch:$("creatorWeb").checked}, drafts:creatorDrafts};
+    var job = {id: makeId("creator"), at:new Date().toISOString(), project:$("creatorProject").value || "", spec:{titles:core.splitParagraphs($("creatorTitles").value), style:$("creatorStyle").value, length:Number($("creatorLength").value), variants:Number($("creatorVariants").value), requirements:$("creatorReq").value, webSearch:$("creatorWeb").checked}, drafts:clone(creatorDrafts)};
     state.creatorJobs.unshift(job); if(state.creatorJobs.length > 20) state.creatorJobs.length = 20; saveState();
     activeCreatorJobId = job.id; notice($("creatorNotice"), note || "已保存创作任务。", "ok");
   }
   function initCreator(){
     fillProjectSelect($("creatorProject"), true);
+    $("creatorDraftPreview").oninput = function(){
+      if(creatorDrafts[selectedDraft]) creatorDrafts[selectedDraft].content=this.value;
+    };
     function updateCreatorEstimate(){
       var titles=core.splitParagraphs($("creatorTitles").value), length=Number($("creatorLength").value)||0, variants=Number($("creatorVariants").value)||1;
-      var chars=titles.length*length*variants, rate=Number(state.settings.global.pointsPerK)||10;
+      var chars=titles.length*length*variants, rate=Number(state.settings.global.pointsPerK??10);
       $("creatorEstimate").textContent="预计 "+titles.length+" 个标题 × "+variants+" 篇 × 约 "+length+" 字 · 约 "+chars.toLocaleString()+" 字 · 预计 "+(chars/1000*rate).toFixed(2)+" 点";
     }
     ["creatorTitles","creatorLength","creatorVariants"].forEach(function(id){
       $(id).addEventListener("input",updateCreatorEstimate); $(id).addEventListener("change",updateCreatorEstimate);
     });
+    window.addEventListener("paperos-settings",updateCreatorEstimate);
     updateCreatorEstimate();
     try{ var savedCreator=JSON.parse(localStorage.getItem("paperos.extra.lastCreatorResume")||"null"); if(savedCreator&&savedCreator.requestKey) $("creatorResume").hidden=false; }catch(e){}
     $("creatorLocal").onclick = function(){
@@ -589,10 +607,10 @@
       recordUsage("creator", titles.join("\n"), "本地创作", $("creatorProject").value);
     };
     $("creatorSaveJob").onclick = function(){ if(!creatorDrafts.length){ notice($("creatorNotice"), "没有可保存的草稿。", "error"); return; } saveCreatorDraftsToJob(); };
-    $("creatorSaveDraft").onclick = function(){ if(!creatorDrafts.length) return; creatorDrafts[0].content = $("creatorDraftPreview").value; saveCreatorDraftsToJob("已保存当前草稿修改。"); };
+    $("creatorSaveDraft").onclick = function(){ if(!creatorDrafts.length) return; creatorDrafts[selectedDraft].content = $("creatorDraftPreview").value; saveCreatorDraftsToJob("已保存当前草稿修改。"); };
     $("creatorToProject").onclick = function(){
       var p = $("creatorProject").value; if(!p){ notice($("creatorNotice"), "请先选择项目。", "error"); return; }
-      var text = $("creatorDraftPreview").value || (creatorDrafts[0] && creatorDrafts[0].content) || ""; if(!text) return;
+      var text = $("creatorDraftPreview").value; if(!text.trim()){ notice($("creatorNotice"), "当前草稿没有正文。", "error"); return; }
       var ok = addProjectNote(p, "文章创作草稿 · " + nowText(), "初稿 / 修订稿", text);
       notice($("creatorNotice"), ok ? "已写入项目资料。" : "写入失败。", ok ? "ok" : "error");
     };
@@ -627,6 +645,7 @@
         }
         throw Error("等待超时，可点击“恢复任务”继续查看");
       }catch(err){
+        if(!jobFailed && localStorage.getItem("paperos.extra.lastCreatorResume")) $("creatorResume").hidden=false;
         if(jobFailed){ try{ localStorage.removeItem("paperos.extra.lastCreatorResume"); }catch(e){} $("creatorResume").hidden=true; }
         notice($("creatorNotice"), "AI 创作不可用："+err.message+"。可再次点击 AI 创作重试，或先生成本地草稿。", "error");
       }
@@ -905,6 +924,10 @@
       '<div class="p3-inline-actions"><button type="button" id="setSaveGlobal" class="p3-primary">保存全局设置</button><button type="button" id="setExportAll">导出全部设置与数据</button><label class="p3-upload">导入设置 JSON<input type="file" id="setImportAll" accept=".json"></label><button type="button" id="setResetAll" class="p3-danger">恢复默认设置</button></div>' +
       '<div id="setGlobalNotice" class="p3-notice"></div></section>';
     $("setSaveGlobal").onclick = function(){
+      for(const id of ["setPoints","setCharLimit","setWordMB"]){
+        const field=$(id); field.required=true;
+        if(!field.reportValidity()) return;
+      }
       g.model=$("setModel").value.trim() || "跟随当前任务"; g.pointsPerK=Number($("setPoints").value) || 0; g.style=$("setStyle").value.trim(); g.reviewMode=$("setReviewMode").value;
       g.citationProtection=$("setCitation").checked; g.numberProtection=$("setNumber").checked; g.webSearch=$("setWebSearch").checked; g.freeTextLimit=Number($("setCharLimit").value) || 20000; g.maxWordMB=Number($("setWordMB").value) || 20;
       saveState(); notice($("setGlobalNotice"), "全局设置已保存。", "ok");
@@ -1080,6 +1103,7 @@
       var link = document.createElement("link"); link.rel = "stylesheet"; link.href = "paperos-extra.css"; document.head.appendChild(link);
     }
     createPanes();
+    $("paperTabs").dataset.version="v"+core.VERSION;
     wireNav();
     initRefine();
     initCreator();

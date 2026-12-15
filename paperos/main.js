@@ -9720,9 +9720,9 @@ function inferTaskCaseProfile(job={},commonReq='',projectCategory=''){
  if(projectCategory==='report')return pick('实训报告');
  if(/工科毕业设计|毕业设计说明书|控制系统|单片机|STM32|FPGA|电路设计|嵌入式|硬件设计|机械设计/i.test(type+' '+title)&&(/毕业|毕设|设计/.test(type+' '+title)||projectCategory==='thesis'))return pick('工科毕业设计');
  if(/毕业论文|学位论文|硕士论文|博士论文|本科论文/.test(type))return pick('毕业论文');
- if(projectCategory==='journal')return {taskType:'期刊论文',category:'journal',allowedCategories:['journal'],matchDocTypes:['期刊论文','会议论文','学术论文'],refs:'目标期刊近三年实发范文与投稿指南'};
- if(projectCategory==='competition')return {taskType:'竞赛汇报',category:'competition',allowedCategories:['competition'],matchDocTypes:['竞赛汇报','路演PPT','竞赛答辩PPT'],refs:'同赛道获奖公示作品与官方评审细则'};
- return pick('课程作业');
+ if(projectCategory==='journal'||/^(期刊论文|会议论文|学术论文)$/.test(type))return {taskType:'期刊论文',category:'journal',allowedCategories:['journal'],matchDocTypes:['期刊论文','会议论文','学术论文'],refs:'目标期刊近三年实发范文与投稿指南'};
+ if(projectCategory==='competition'||/^(竞赛汇报|路演PPT|竞赛答辩PPT)$/.test(type))return {taskType:'竞赛汇报',category:'competition',allowedCategories:['competition'],matchDocTypes:['竞赛汇报','路演PPT','竞赛答辩PPT'],refs:'同赛道获奖公示作品与官方评审细则'};
+ return pick(projectCategory==='thesis'?'毕业论文':'课程作业');
 }
 function isEligibleExemplar(c,opts={}){
  if(!c||!c.title)return false;
@@ -10755,7 +10755,7 @@ globalThis.P3_REVERSE_INTEL = {"meta": {"source": "https://lyu.ai-or.com", "capt
 
 
   return {
-    VERSION: "3.2.0",
+    VERSION: "3.3.2",
     MODULE_DEFS: MODULE_DEFS, DEFAULT_TEMPLATES: DEFAULT_TEMPLATES, DEFAULT_SETTINGS: DEFAULT_SETTINGS,
     mergeDefaults: mergeDefaults, deepClone: deepClone,
     estimateUsage: estimateUsage, protectTokens: protectTokens, restoreTokens: restoreTokens, autoRevise: autoRevise,
@@ -10908,7 +10908,7 @@ globalThis.P3_REVERSE_INTEL = {"meta": {"source": "https://lyu.ai-or.com", "capt
         var res=globalThis.PaperOSCore.autoRevise(a.text, {english:!!a.english, protect:a.protect !== false});
         var job={id:p3Id("refine"),at:new Date().toISOString(),title:String(a.text||"").slice(0,24)+"…",project:a.project||"",original:String(a.text||""),revised:res.revised,decisions:[],result:res.revised,mode:a.mode||"paragraph"};
         d.refineJobs=d.refineJobs||[]; d.refineJobs.unshift(job); if(d.refineJobs.length>30) d.refineJobs.length=30;
-        var pts=(d.settings&&d.settings.global&&d.settings.global.pointsPerK)||10;
+        var pts=(d.settings&&d.settings.global&&d.settings.global.pointsPerK)??10;
         var usage=p3Estimate(a.text||"",pts);
         d.usageEvents=d.usageEvents||[]; d.usageEvents.unshift({id:p3Id("use"),at:new Date().toISOString(),kind:"refine-tool",project:a.project||"",chars:usage.chars,points:usage.estPoints,note:"Agent 工具规则精修"});
         p3WriteExt(d);
@@ -10922,7 +10922,7 @@ globalThis.P3_REVERSE_INTEL = {"meta": {"source": "https://lyu.ai-or.com", "capt
         var drafts=p3GenerateDrafts({titles:titles,requirements:a.requirements||"",style:a.style||"学术论文",length:a.length||1200,variants:a.variants||1,differentAngles:!!a.differentAngles});
         var job2={id:p3Id("creator"),at:new Date().toISOString(),project:a.project||"",spec:{titles:titles,style:a.style||"学术论文",length:a.length||1200,variants:a.variants||1,requirements:a.requirements||"",webSearch:false},drafts:drafts};
         d2.creatorJobs=d2.creatorJobs||[]; d2.creatorJobs.unshift(job2); if(d2.creatorJobs.length>20) d2.creatorJobs.length=20;
-        var pts2=(d2.settings&&d2.settings.global&&d2.settings.global.pointsPerK)||10;
+        var pts2=(d2.settings&&d2.settings.global&&d2.settings.global.pointsPerK)??10;
         var usage2=p3Estimate(titles.join("\n"),pts2);
         d2.usageEvents=d2.usageEvents||[]; d2.usageEvents.unshift({id:p3Id("use"),at:new Date().toISOString(),kind:"creator-tool",project:a.project||"",chars:usage2.chars,points:usage2.estPoints,note:"Agent 工具创作骨架"});
         p3WriteExt(d2);

@@ -1691,8 +1691,8 @@
     "requires": []
   },
   "command": "论文研究",
-  "releaseNotes": "修复精修时嵌套引文和跨行公式被改写、任务预览被当作成稿、待审阅段落在 Word 中标记错误等问题。项目用量按项目单独统计，窄窗口可访问全部工作台。",
+  "releaseNotes": "更新六个工作台的导航和版式，优化窄窗口与深色显示。修复多篇草稿保存错位、Word 上标与域被改写、精修恢复按钮不可见及案例文种筛选遗漏。",
   "description": "案例驱动的学术与报告工作台：集成独立优秀案例库（S/A/B/C 分级、9 类任务精准匹配、结构拆解与私人历史作品脱敏隔离）、PPT 开题/毕业答辩阶段与三模式原稿保护、受保护内容精修对照与可编辑 Office 导出、五大项目分类流程与双维隔离资料库。",
   "whenToUse": "学术论文与报告写作。单篇用 plan_batch 在当前对话完成，先用 exemplar_library 匹配同类真实案例，区分文种与私稿权限。项目、进度、知识库与 Zotero 用 project_workspace、project_knowledge、zotero_sync；批量画布用 production_board；专业匹配用 resolve_research_skill；精修、创作、模板、用量与逆向资料用 refine_document、create_articles、manage_templates、usage_summary、reverse_reference。",
-  "version": "3.3.1"
+  "version": "3.3.2"
 }

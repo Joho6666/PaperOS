@@ -47,6 +47,41 @@ with sync_playwright() as p, TemporaryDirectory() as d:
     assert t.input_value('#refineResult') == source
     t.fill('#refineInput','新稿')
     assert t.is_hidden('#refineCompareWrap')
+    t.click('#creatorTab')
+    t.fill('#creatorTitles','甲稿\n乙稿')
+    t.click('#creatorLocal')
+    items=t.locator('#creatorDraftList .p3-list-item')
+    first=t.input_value('#creatorDraftPreview')
+    items.nth(1).click()
+    t.fill('#creatorDraftPreview','乙稿新内容')
+    t.click('#creatorSaveDraft')
+    items.first.click()
+    assert t.input_value('#creatorDraftPreview')==first, 'editing draft two overwrote draft one'
+    t.fill('#creatorDraftPreview','甲稿新内容')
+    items.nth(1).click()
+    assert t.input_value('#creatorDraftPreview')=='乙稿新内容'
+    items.first.click()
+    assert t.input_value('#creatorDraftPreview')=='甲稿新内容'
+    jobs=t.evaluate("JSON.parse(localStorage.getItem('paperos.extra.v1')).creatorJobs")
+    assert jobs[0]['drafts'][1]['content']=='乙稿新内容'
+    assert jobs[1]['drafts'][1]['content']!='乙稿新内容'
+    t.click('#settingsTab')
+    t.fill('#setCharLimit','30000')
+    t.fill('#setPoints','0')
+    t.click('#setSaveGlobal')
+    t.click('#refineTab')
+    assert t.eval_on_selector('#refineInput','e=>e.maxLength')==30000
+    t.select_option('#refineLang','english')
+    t.click('#refineClear')
+    t.fill('#refineInput','In conclusion, the paper presents the results of a comparison of articles.')
+    t.click('#refineLocal')
+    t.click('#refineAcceptAll')
+    assert t.input_value('#refineResult').startswith('Overall,')
+    t.click('#casesTab')
+    t.select_option('#casesDocFilter','期刊论文')
+    t.click('#addCaseBtn')
+    assert t.input_value('#cfDocType')=='期刊论文'
+    assert t.input_value('#cfCategory')=='journal'
     assert not errors, errors
     browser.close()
     print('PASS navigation, review, Word export and reset')

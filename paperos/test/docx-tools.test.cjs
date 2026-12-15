@@ -170,3 +170,23 @@ test('distribute rewritten text across ordinary runs to retain mixed formatting'
   assert.match(xml, /<w:rPr><w:b\/><\/w:rPr>[\s\S]*?<w:t>[^<]+<\/w:t>/);
   assert.equal(await api.extractDocxText(result.buffer), revised);
 });
+
+test('protect single-run citations, links, equations and fields', async () => {
+  for (const body of [
+    '<w:r><w:rPr><w:vertAlign w:val="superscript"/></w:rPr><w:t>[1]</w:t></w:r>',
+    '<w:r><w:t>[12–15]</w:t></w:r>',
+    '<w:r><w:t>Y=3+2</w:t></w:r>',
+    '<w:hyperlink><w:r><w:t>来源</w:t></w:r></w:hyperlink>',
+    '<w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:t>目录</w:t></w:r>'
+  ]) {
+    const {buffer,xml}=rawFixture('<w:p>'+body+'</w:p>');
+    const result=await api.patchDocxParagraphs(buffer,['错误替换']);
+    assert.equal(result.skipped,1,body);
+    assert.equal(stored(result.buffer).get(path).toString(),xml);
+  }
+});
+test('skip edits when there is no text run after a protected citation',async()=>{
+  const result=await api.patchDocxParagraphs(rawFixture(citation).buffer,['正文[1]新增内容']);
+  assert.equal(result.skipped,1);
+  assert.equal(await api.extractDocxText(result.buffer),'正文[1]');
+});

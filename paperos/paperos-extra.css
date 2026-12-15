@@ -77,3 +77,26 @@
 /* The batch page uses a two-column section grid. Tool cards stack their own content. */
 .p3-pane section.p3-card{display:block}
 .p3-pane [hidden],.p3-pane[hidden]{display:none!important}
+
+/* Editorial workbench polish */
+.p3-pane{animation:paperos-enter .22s ease-out both}
+@keyframes paperos-enter{from{opacity:.72;transform:translateY(5px)}to{opacity:1;transform:none}}
+.p3-head{align-items:center;padding:10px 0 18px}
+.p3-head h1{letter-spacing:-.025em}
+.p3-card{box-shadow:0 1px 1px color-mix(in srgb,var(--ink) 5%,transparent),0 12px 30px color-mix(in srgb,var(--ink) 5%,transparent)}
+.p3-card h2{letter-spacing:-.015em}
+.draft-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 7px;color:var(--ink)}
+.draft-heading span{font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums}
+#creatorDraftList{max-height:190px;overflow:auto;padding:2px}
+#creatorDraftList .p3-list-item{width:100%;text-align:left;font:inherit;color:var(--ink);cursor:pointer}
+#creatorDraftList .p3-list-item:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+#paperTabs{backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 88%,transparent);box-shadow:0 1px 0 color-mix(in srgb,var(--ink) 8%,transparent)}
+#paperTabs button{position:relative}
+#paperTabs button[aria-pressed=true]::after{content:"";position:absolute;left:10%;right:10%;bottom:-1px;height:2px;border-radius:2px;background:var(--green)}
+.case-empty{min-height:180px;display:grid;place-items:center;align-content:center;gap:7px}
+.case-empty .folio-art{width:42px;height:42px;border-radius:12px;background:var(--tint);border:1px solid color-mix(in srgb,var(--green) 30%,var(--line));position:relative}
+.case-empty .folio-art::before,.case-empty .folio-art::after{content:"";position:absolute;left:11px;right:11px;height:2px;background:var(--green);border-radius:2px}
+.case-empty .folio-art::before{top:15px;box-shadow:0 7px 0 var(--green)}.case-empty .folio-art::after{top:29px;right:18px}
+.case-empty p{max-width:460px;text-align:center;margin:0}
+.case-empty .case-action{margin-top:4px;background:var(--green);color:var(--bg);border:0;border-radius:9px;padding:8px 13px;font:inherit;font-weight:650}
+@media(prefers-reduced-motion:reduce){.p3-pane{animation:none}}

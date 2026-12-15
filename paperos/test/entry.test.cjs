@@ -28,6 +28,7 @@ const args={
  production_board:{action:'preview',lines:project+' | 课程论文 | Word'},project_workspace:{action:'list'},project_knowledge:{project,action:'list'},
  exemplar_library:{action:'list'},zotero_sync:{action:'status'},refine_document:{text:'综上所述，见（张三[1]，2020）。'},create_articles:{titles:['示例']},manage_templates:{action:'list'}
 };
+assert.equal(sandbox.PaperOSCore.VERSION,manifest.version);
 (async()=>{
  const names=manifest.tools.map(t=>t.name),order=['create_project','set_detection_policy','register_manuscript','queue_browser_detection','prepare_browser_detection','update_browser_detection'];
  const calls=[...order,...names.filter(n=>!order.includes(n)&&n!=='delete_project'),'delete_project'];

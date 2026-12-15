@@ -9720,9 +9720,9 @@ function inferTaskCaseProfile(job={},commonReq='',projectCategory=''){
  if(projectCategory==='report')return pick('实训报告');
  if(/工科毕业设计|毕业设计说明书|控制系统|单片机|STM32|FPGA|电路设计|嵌入式|硬件设计|机械设计/i.test(type+' '+title)&&(/毕业|毕设|设计/.test(type+' '+title)||projectCategory==='thesis'))return pick('工科毕业设计');
  if(/毕业论文|学位论文|硕士论文|博士论文|本科论文/.test(type))return pick('毕业论文');
- if(projectCategory==='journal')return {taskType:'期刊论文',category:'journal',allowedCategories:['journal'],matchDocTypes:['期刊论文','会议论文','学术论文'],refs:'目标期刊近三年实发范文与投稿指南'};
- if(projectCategory==='competition')return {taskType:'竞赛汇报',category:'competition',allowedCategories:['competition'],matchDocTypes:['竞赛汇报','路演PPT','竞赛答辩PPT'],refs:'同赛道获奖公示作品与官方评审细则'};
- return pick('课程作业');
+ if(projectCategory==='journal'||/^(期刊论文|会议论文|学术论文)$/.test(type))return {taskType:'期刊论文',category:'journal',allowedCategories:['journal'],matchDocTypes:['期刊论文','会议论文','学术论文'],refs:'目标期刊近三年实发范文与投稿指南'};
+ if(projectCategory==='competition'||/^(竞赛汇报|路演PPT|竞赛答辩PPT)$/.test(type))return {taskType:'竞赛汇报',category:'competition',allowedCategories:['competition'],matchDocTypes:['竞赛汇报','路演PPT','竞赛答辩PPT'],refs:'同赛道获奖公示作品与官方评审细则'};
+ return pick(projectCategory==='thesis'?'毕业论文':'课程作业');
 }
 function isEligibleExemplar(c,opts={}){
  if(!c||!c.title)return false;

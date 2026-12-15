@@ -136,14 +136,15 @@
           nodes.push({ start: ts, end: ts + tm[1].length, run: null });
         }
         const protectedRun = /w:vertAlign|w:drawing|w:pict|w:object|w:fldChar|w:instrText|oMath|footnoteReference|endnoteReference|commentReference|<w:tab\b|<w:br\b|<w:hyperlink\b/i.test(raw) ||
-          /^(?:\s*\[\d]+(?:[-,]\d+)*\s*)$/.test(text) ||
+          /^\s*\[\d+(?:\s*[-–,，、]\s*\d+)*\]\s*$/.test(text) ||
           /[A-Za-zα-ωΑ-Ω][A-Za-z0-9_α-ωΑ-Ω]*(?:\s*[=<>+−\-×÷/]\s*[A-Za-z0-9_.α-ωΑ-Ω]+)+/.test(text);
         const run = { start, end, raw, textNodes, text, protected: protectedRun };
         runs.push(run);
         for (const node of nodes) if (!node.run && node.start >= start && node.end <= end) node.run = run;
       }
       const text = nodes.map(n => decodeXml(xml.slice(n.start, n.end))).join('');
-      if (text.trim()) result.push({ nodes, runs, text, start: pm.index, end: pm.index + pm[0].length, inTable: tableDepth > 0 });
+      if (text.trim()) result.push({ nodes, runs, text, start: pm.index, end: pm.index + pm[0].length, inTable: tableDepth > 0,
+        complex: /<w:(?:hyperlink|fldSimple|fldChar|instrText|drawing|object|pict|ins|del|br|tab)\b|<m:oMath/.test(body) });
     }
     return result;
   }
@@ -172,12 +173,12 @@
     let skipped = 0;
     list.forEach((paragraph, i) => {
       const revised = revisedParagraphs[i];
-      if (paragraph.inTable) { skipped++; return; }
+      if (paragraph.inTable || paragraph.complex || revised == null) { skipped++; return; }
       if (paragraph.nodes.length === 1) {
-        if (revised != null) edits.push({ ...paragraph.nodes[0], text: escapeXml(revised), pid: i });
+        if (paragraph.nodes[0].run.protected) { skipped++; return; }
+        edits.push({ ...paragraph.nodes[0], text: escapeXml(revised), pid: i });
         return;
       }
-      if (revised == null) { skipped++; return; }
       const protectedRuns = paragraph.runs.filter(run => run.protected && run.text);
       let cursor = 0, markers = [];
       let compatible = true;
@@ -194,7 +195,7 @@
       const assignments = new Map();
       function assignSegment(runs, text) {
         const usable = runs.filter(run => run.textNodes.length);
-        if (!usable.length) return;
+        if (!usable.length) { if (text.length) compatible = false; return; }
         if (usable.length === 1) { assignments.set(usable[0], text); return; }
         const chars = Array.from(String(text)), weights = usable.map(run => Math.max(1, Array.from(run.text).length));
         const total = weights.reduce((a, b) => a + b, 0);
@@ -214,6 +215,7 @@
         segmentStart = marker.end;
       }
       assignSegment(plainRuns.slice(plainIndex), String(revised).slice(segmentStart));
+      if (!compatible) { skipped++; return; }
       for (const run of plainRuns) {
         const value = assignments.get(run) || '';
         const node = run.textNodes[0];

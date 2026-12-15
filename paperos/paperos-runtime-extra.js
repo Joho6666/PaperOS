@@ -141,7 +141,7 @@
         var res=globalThis.PaperOSCore.autoRevise(a.text, {english:!!a.english, protect:a.protect !== false});
         var job={id:p3Id("refine"),at:new Date().toISOString(),title:String(a.text||"").slice(0,24)+"…",project:a.project||"",original:String(a.text||""),revised:res.revised,decisions:[],result:res.revised,mode:a.mode||"paragraph"};
         d.refineJobs=d.refineJobs||[]; d.refineJobs.unshift(job); if(d.refineJobs.length>30) d.refineJobs.length=30;
-        var pts=(d.settings&&d.settings.global&&d.settings.global.pointsPerK)||10;
+        var pts=(d.settings&&d.settings.global&&d.settings.global.pointsPerK)??10;
         var usage=p3Estimate(a.text||"",pts);
         d.usageEvents=d.usageEvents||[]; d.usageEvents.unshift({id:p3Id("use"),at:new Date().toISOString(),kind:"refine-tool",project:a.project||"",chars:usage.chars,points:usage.estPoints,note:"Agent 工具规则精修"});
         p3WriteExt(d);
@@ -155,7 +155,7 @@
         var drafts=p3GenerateDrafts({titles:titles,requirements:a.requirements||"",style:a.style||"学术论文",length:a.length||1200,variants:a.variants||1,differentAngles:!!a.differentAngles});
         var job2={id:p3Id("creator"),at:new Date().toISOString(),project:a.project||"",spec:{titles:titles,style:a.style||"学术论文",length:a.length||1200,variants:a.variants||1,requirements:a.requirements||"",webSearch:false},drafts:drafts};
         d2.creatorJobs=d2.creatorJobs||[]; d2.creatorJobs.unshift(job2); if(d2.creatorJobs.length>20) d2.creatorJobs.length=20;
-        var pts2=(d2.settings&&d2.settings.global&&d2.settings.global.pointsPerK)||10;
+        var pts2=(d2.settings&&d2.settings.global&&d2.settings.global.pointsPerK)??10;
         var usage2=p3Estimate(titles.join("\n"),pts2);
         d2.usageEvents=d2.usageEvents||[]; d2.usageEvents.unshift({id:p3Id("use"),at:new Date().toISOString(),kind:"creator-tool",project:a.project||"",chars:usage2.chars,points:usage2.estPoints,note:"Agent 工具创作骨架"});
         p3WriteExt(d2);

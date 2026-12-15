@@ -83,9 +83,9 @@ window.paperCases = (() => {
     if (projectCategory === 'report') return pick('实训报告');
     if (/工科毕业设计|毕业设计说明书|控制系统|单片机|STM32|FPGA|电路设计|嵌入式|硬件设计|机械设计/i.test(type + ' ' + title) && (/毕业|毕设|设计/.test(type + ' ' + title) || projectCategory === 'thesis')) return pick('工科毕业设计');
     if (/毕业论文|学位论文|硕士论文|博士论文|本科论文/.test(type)) return pick('毕业论文');
-    if (projectCategory === 'journal') return { taskType: '期刊论文', category: 'journal', allowedCategories: ['journal'], matchDocTypes: ['期刊论文', '会议论文', '学术论文'], refs: '目标期刊近三年实发范文与投稿指南' };
-    if (projectCategory === 'competition') return { taskType: '竞赛汇报', category: 'competition', allowedCategories: ['competition'], matchDocTypes: ['竞赛汇报', '路演PPT', '竞赛答辩PPT'], refs: '同赛道获奖公示作品与官方评审细则' };
-    return pick('课程作业');
+    if (projectCategory === 'journal' || /^(期刊论文|会议论文|学术论文)$/.test(type)) return { taskType: '期刊论文', category: 'journal', allowedCategories: ['journal'], matchDocTypes: ['期刊论文', '会议论文', '学术论文'], refs: '目标期刊近三年实发范文与投稿指南' };
+    if (projectCategory === 'competition' || /^(竞赛汇报|路演PPT|竞赛答辩PPT)$/.test(type)) return { taskType: '竞赛汇报', category: 'competition', allowedCategories: ['competition'], matchDocTypes: ['竞赛汇报', '路演PPT', '竞赛答辩PPT'], refs: '同赛道获奖公示作品与官方评审细则' };
+    return pick(projectCategory === 'thesis' ? '毕业论文' : '课程作业');
   }
 
   function ensureCase(raw = {}) {
@@ -294,8 +294,13 @@ window.paperCases = (() => {
     state.editingId = existing ? existing.id : '';
     $('caseFormTitle').textContent = existing ? '编辑案例拆解' : '录入真实优秀案例';
     $('cfTitle').value = existing?.title || '';
-    $('cfCategory').value = existing?.category || (state.category !== 'all' ? state.category : 'thesis');
-    $('cfDocType').value = existing?.docType || '毕业论文';
+    const defaults = {thesis:'毕业论文',report:'课程作业',proposal:'本科开题报告',journal:'期刊论文',competition:'竞赛汇报'};
+    const type = existing?.docType || (state.docType==='all' ? defaults[state.category] || '毕业论文' : state.docType);
+    if (![...$('cfDocType').options].some(o=>o.value===type)) $('cfDocType').add(new Option(type,type));
+    $('cfDocType').value = type;
+    $('cfCategory').value = existing?.category || inferProfile({type}).category;
+    $('cfCategory').onchange = () => { $('cfDocType').value=defaults[$('cfCategory').value]; };
+    $('cfDocType').onchange = () => { $('cfCategory').value=inferProfile({type:$('cfDocType').value}).category; };
     $('cfGrade').value = existing?.grade || 'A';
     $('cfFullText').value = existing?.fullTextAvailable || '全文';
     $('cfSchool').value = existing?.school || '';
@@ -313,8 +318,8 @@ window.paperCases = (() => {
     $('cfWeaknesses').value = existing?.weaknesses || '';
     $('cfLimits').value = existing?.scopeLimits || '';
     $('cfVisibility').value = existing?.visibility || 'public';
-    $('cfReviewStatus').value = existing?.reviewStatus || (existing?.visibility === 'private' ? 'passed' : 'passed');
-    $('cfSanitized').checked = existing ? existing.sanitized === true : false;
+    $('cfReviewStatus').value = existing?.visibility==='private' ? existing.reviewStatus : 'draft';
+    $('cfSanitized').checked = existing?.visibility==='private' && existing.sanitized === true;
     $('cfOwnerProject').value = existing?.ownerProject || '';
     $('cfErr').textContent = '';
     syncFormVisibility();
@@ -328,6 +333,12 @@ window.paperCases = (() => {
     const isS = $('cfGrade')?.value === 'S';
     const awardInput = $('cfAward');
     if (awardInput) awardInput.placeholder = isS ? '必填：官方评优/获奖公示链接、奖项名称及届次' : '选填：若为院校示范或教师推荐可注明来源';
+  }
+
+  function clearFilters(){
+    for(const [field,id] of Object.entries({category:'casesCatFilter',docType:'casesDocFilter',grade:'casesGradeFilter',visibility:'casesVisFilter',query:'casesSearch'})){
+      $(id).value=state[field]=field==='query'?'':'all';
+    }
   }
 
   function render() {
@@ -355,8 +366,11 @@ window.paperCases = (() => {
     listBox.replaceChildren();
     if (!items.length) {
       const empty = mk(listBox, 'div', '', 'case-empty');
-      mk(empty, 'strong', all.length ? '当前筛选条件下暂无案例' : '案例库尚未录入案例');
-      mk(empty, 'p', all.length ? '可切换项目分类、文种或清空关键词查看全部案例。' : '制作论文、开题、答辩 PPT 或作业报告前，先通过 AI 检索或手动录入 3–5 份同专业真实优秀案例，系统将按 S/A/B/C 分级拆解并在写作前自动精准匹配。');
+      mk(empty,'div','', 'folio-art').setAttribute('aria-hidden','true');
+      mk(empty, 'strong', all.length ? '没有符合条件的案例' : '从第一份范文开始');
+      mk(empty, 'p', all.length ? '可切换项目分类、文种或清空关键词查看全部案例。' : '录入范文的来源、章节结构和可借鉴的写法。创建项目后，可按专业和文种查找相关案例。');
+      const action=mk(empty,'button',all.length?'清除筛选':'录入第一份案例','case-action');
+      action.onclick=()=>{if(all.length){clearFilters();render();}else openForm();};
       return;
     }
 
@@ -415,11 +429,14 @@ window.paperCases = (() => {
     const ribbon = $('casesWorkflowRibbon');
     if (ribbon) {
       ribbon.replaceChildren();
-      for (const s of WORKFLOW_STEPS) mk(ribbon, 'span', s, 'case-step-chip');
+      for (const step of WORKFLOW_STEPS){
+        const chip=mk(ribbon,'span','','case-step-chip');
+        mk(chip,'b',step.slice(0,2)); mk(chip,'span',step.slice(3));
+      }
     }
     const docFilter = $('casesDocFilter');
     if (docFilter) {
-      for (const row of TASK_MATRIX) docFilter.add(new Option(row.taskType, row.taskType));
+      for (const type of [...TASK_MATRIX.map(row=>row.taskType),'期刊论文','竞赛汇报']) docFilter.add(new Option(type,type));
     }
     const cfDocType = $('cfDocType');
     if (cfDocType) {
@@ -443,6 +460,7 @@ window.paperCases = (() => {
       e.preventDefault();
       try {
         const rec = validateCase(ensureCase({
+          ...readDB().cases.find(c=>c.id===state.editingId),
           id: state.editingId || crypto.randomUUID(),
           title: $('cfTitle').value,
           category: $('cfCategory').value,
@@ -472,7 +490,7 @@ window.paperCases = (() => {
         if (state.editingId) {
           const idx = d.cases.findIndex(x => x.id === state.editingId);
           if (idx >= 0) d.cases[idx] = { ...d.cases[idx], ...rec, updatedAt: new Date().toISOString() };
-          else d.cases.unshift(rec);
+          else throw Error('该案例已删除，请关闭后重新录入。');
         } else {
           d.cases.unshift(rec);
         }
@@ -493,6 +511,7 @@ window.paperCases = (() => {
   }
 
   function openWithFilter(category = 'all') {
+    clearFilters();
     state.category = category || 'all';
     if ($('casesCatFilter')) $('casesCatFilter').value = state.category;
     render();

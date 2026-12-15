@@ -117,8 +117,11 @@ async function callTool(tool, args = {}) {
   assert.strictEqual(pptPlan.jobs[0].matched_cases.length, 1);
   assert(pptPlan.text.includes('案例驱动七步工作流'));
 
-  // 6. Verify PaperOS3 (3.2.0) runtime tools remain intact
-  assert(globalThis.PaperOS3 && globalThis.PaperOS3.hasTool('refine_document'), 'PaperOS 3.2 runtime tools must stay loaded');
+  // 6. Verify PaperOS3 (3.3.2) runtime tools remain intact
+  assert(globalThis.PaperOS3 && globalThis.PaperOS3.hasTool('refine_document'), 'PaperOS 3.3 runtime tools must stay loaded');
 
   console.log('case-library.test.cjs OK');
 })();
+
+for(const [type,category] of [['期刊论文','journal'],['竞赛汇报','competition']]) assert.equal(api.inferTaskCaseProfile({type}).category,category);
+assert.equal(api.inferTaskCaseProfile({},'','thesis').category,'thesis');

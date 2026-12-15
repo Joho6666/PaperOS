@@ -86,7 +86,7 @@ for (const c of dataset.cases) {
   if (realResults.length) record('private_samples', '用户提供的真实样例评估', realResults.every(x => !x.error && x.integrityOk), JSON.stringify(realResults));
 
   const passed = results.filter(x => x.passed).length;
-  const report = { generatedAt: new Date().toISOString(), skillVersion: core.VERSION || '3.2.0', total: results.length, passed, failed: results.length - passed, privateSampleCount: privateFiles.length, realResults, results };
+  const report = { generatedAt: new Date().toISOString(), skillVersion: core.VERSION || '3.3.2', total: results.length, passed, failed: results.length - passed, privateSampleCount: privateFiles.length, realResults, results };
   fs.writeFileSync(path.join(base, 'latest-report.json'), JSON.stringify(report, null, 2));
   console.log(`PaperOS evals: ${passed}/${results.length} passed; report=${path.join(base, 'latest-report.json')}`);
   for (const r of results) console.log(`${r.passed ? 'PASS' : 'FAIL'} ${r.id}: ${r.detail}`);
