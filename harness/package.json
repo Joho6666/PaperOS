@@ -1,0 +1,29 @@
+{
+  "name": "paperos-agent",
+  "version": "3.3.3",
+  "description": "PaperOS 论文与报告工作台的跨 Agent 版本：MCP 服务器、命令行与 Skill 包，适用于 Claude Code、Codex、Gemini CLI、Cursor、OpenCode 等",
+  "type": "module",
+  "bin": {
+    "paperos": "bin/paperos.mjs",
+    "paperos-mcp": "bin/paperos-mcp.mjs"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "skill",
+    "plugin"
+  ],
+  "scripts": {
+    "sync-plugin": "node scripts/sync-plugin.mjs",
+    "prepack": "node scripts/sync-plugin.mjs",
+    "test": "node --test test/harness.test.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "SEE LICENSE IN ../README.md",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Joho6666/PaperOS"
+  }
+}
