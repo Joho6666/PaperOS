@@ -2,7 +2,7 @@
 
 PaperOS 是 [Cindy](https://github.com/makecindy/cindy) 的中文学术与报告写作插件，配合仓库内的 `joho-thesis-writing`、`humanizer` 与 `paperpass-humanizer` Skills 使用，实现**严守学校原表模板、真范文对标、数据与文献验真、深度去 AI 味与排版自动验收**。
 
-**[下载 PaperOS 3.3.0 安装包](https://github.com/Joho6666/PaperOS/raw/refs/heads/main/dist/paperos-3.3.0.cindy)** · [插件源码](paperos/) · [配套 Skills](skills/) · **[API 与环境配置指南](docs/CONFIGURATION.md)** · [3.3.0 实现说明](docs/paperos-3.3.md) · [测试](tests/)
+**[下载 PaperOS 3.3.1 安装包](https://github.com/Joho6666/PaperOS/raw/refs/heads/main/dist/paperos-3.3.1.cindy)** · [插件源码](paperos/) · [配套 Skills](skills/) · **[API 与环境配置指南](docs/CONFIGURATION.md)** · [3.3.0 实现说明](docs/paperos-3.3.md) · [测试](tests/)
 
 **[论文研究工作台 1.8.0](research/)** 是单独安装的配套插件。可按专业名称或代码查找研究方法、证据清单和底稿。[下载安装包](https://github.com/Joho6666/PaperOS/raw/refs/heads/main/dist/joho-research-1.8.0.cindy) · [下载 883 个本科专业对照表](https://github.com/Joho6666/PaperOS/raw/refs/heads/main/research/majors-2026.xlsx)
 
@@ -10,7 +10,7 @@ PaperOS 是 [Cindy](https://github.com/makecindy/cindy) 的中文学术与报告
 
 ## 仓库目录结构
 
-- `paperos/`：**PaperOS 3.3.0** 插件源码（融合独立「优秀案例库」与 `exemplar_library` 工具、九类任务精准匹配与 S/A/B/C 分级、答辩 PPT 阶段与三模式原稿保护、五大项目分类与双维隔离资料库，以及 3.2.0 的受保护内容精修校验、Word 多 run 改写、12 项质检门禁、原生批注与审计包、可编辑 PPTX/Word 输出及本地评估集）。
+- `paperos/`：**PaperOS 3.3.1** 插件源码（融合独立「优秀案例库」与 `exemplar_library` 工具、九类任务精准匹配与 S/A/B/C 分级、答辩 PPT 阶段与三模式原稿保护、五大项目分类与双维隔离资料库，以及 3.2.0 的受保护内容精修校验、Word 多 run 改写、12 项质检门禁、原生批注与审计包、可编辑 PPTX/Word 输出及本地评估集）。
 - `skills/`：同步提供的三套核心 Skills（可直接放入 `~/.agents/skills/` 使用）：
   - [skills/joho-thesis-writing](skills/joho-thesis-writing/)：中文毕业论文、开题报告与外文翻译全流程规则、多库文献验真脚本（`verify_refs.py`）、开题自动质检（`verify_proposal.py`）与 Word 交叉引用/脚注检查（`word_audit.py`、`link_refs.py`）。
   - [skills/paperpass-humanizer](skills/paperpass-humanizer/)：中文学术文本五步去 AI 味 / 降 AIGC 流水线与文体统计基线工具（`metrics.py`、`rewrite.mjs`、`punct-fix.mjs`）。
@@ -18,6 +18,12 @@ PaperOS 是 [Cindy](https://github.com/makecindy/cindy) 的中文学术与报告
 - `docs/CONFIGURATION.md`：**完整配置指南**，涵盖插件保险库密钥（`zotero_api_key`、`originality_api_key`）、本机 Zotero 7 免密直连、OpenAlex/Crossref/DeepSeek 环境变量、Cindy 配套插件及 LibreOffice/字体环境。
 - `research/`：论文研究工作台 1.8.0 与 883 个本科专业指南。
 - `dist/`：已打包好的 `.cindy` 插件安装包。
+
+## PaperOS 3.3.1 修复
+
+- 精修时保留嵌套引文、跨行公式、原文缩进和空行。全部接受时，受保护内容发生变化的段落仍保留原文。
+- AI 精修只读取对应任务的最终回复，并核对段落数量。Word 对照稿区分待审阅、已接受和保留原文。
+- 修正跨项目用量统计和窄窗口下的导航、面板显示问题。
 
 ## PaperOS 3.3.0 更新（案例驱动学术工作台）
 

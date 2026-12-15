@@ -10,8 +10,9 @@ b2="async function action(m){if(globalThis.PaperOS3&&globalThis.PaperOS3.isActio
 assert src.count(a)==1 and src.count(b)==1
 src=src.replace(a,a2).replace(b,b2)
 intel=json.load(open(os.path.join(base,"reverse-kb","lyu-reverse-intel.json"),encoding="utf-8"))
+core=open(os.path.join(base,"paperos-core.js"),encoding="utf-8").read()
 extra=open(os.path.join(base,"paperos-runtime-extra.js"),encoding="utf-8").read()
 prefix="globalThis.P3_REVERSE_INTEL = "+json.dumps(intel,ensure_ascii=False)+";\n"
-open(os.path.join(base,"main.js"),"w",encoding="utf-8").write(src.rstrip()+"\n"+prefix+extra.rstrip()+"\n")
+open(os.path.join(base,"main.js"),"w",encoding="utf-8").write(src.rstrip()+"\n"+prefix+core.rstrip()+"\n"+extra.rstrip()+"\n")
 print("rebuilt main.js")
 

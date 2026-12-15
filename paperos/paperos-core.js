@@ -103,9 +103,11 @@
     var tokens = [];
     var s = String(text || "");
     var patterns = [
+      /⟦P\d+⟧/g,
+      /\\\[[\s\S]*?\\\]/g,
       /\$\$[\s\S]*?\$\$/g,
       /\\\([\s\S]*?\\\)/g,
-      /\$[^$\n]{1,120}\$/g,
+      /\$[^$\n]+\$/g,
       /https?:\/\/[^\s)，。；;]+/g,
       /10\.\d{4,9}\/[^\s，。；;]+/g,
       /\[\d+(?:\s*[-–,，、]\s*\d+)*\]/g,
@@ -114,28 +116,30 @@
       /\b(?:19|20)\d{2}\b/g,
       /\b\d+(?:\.\d+)?%?\b/g
     ];
-    patterns.forEach(function(re){
-      s = s.replace(re, function(m){ var key = "⟦P" + tokens.length + "⟧"; tokens.push(m); return key; });
-    });
+    // Match the original once. A citation may itself contain a formula or a literal marker.
+    var matched = new RegExp(patterns.map(function(re){ return re.source; }).join("|"), "g");
+    s = s.replace(matched, function(value){ return "⟦P" + (tokens.push(value)-1) + "⟧"; });
     return {text: s, tokens: tokens};
   }
 
   function restoreTokens(text, tokens){
     var s = String(text || "");
-    for(var i=0;i<tokens.length;i++) s = s.split("⟦P"+i+"⟧").join(tokens[i]);
-    return s;
+    return s.replace(/⟦P(\d+)⟧/g, function(marker, index){
+      return index < tokens.length ? tokens[index] : marker;
+    });
   }
 
   function autoRevise(text, opts){
     opts = opts || {};
     var protect = opts.protect !== false;
-    var lines = String(text || "").replace(/\r\n/g, "\n").split("\n");
+    var source = String(text || "");
+    var guarded = protect ? protectTokens(source) : {text:source, tokens:[]};
+    var lines = guarded.text.replace(/\r\n/g, "\n").split("\n");
     var changes = [];
     var out = [];
     lines.forEach(function(line){
       if(!line.trim()){ out.push(""); return; }
-      var guarded = protect ? protectTokens(line) : {text:line, tokens:[]};
-      var s = guarded.text;
+      var s = line;
       s = s.replace(/[\u00a0\u3000]+/g, " ").replace(/[ \t]+/g, " ").replace(/ {2,}/g, " ").trim();
       var pairs = opts.english ? [
         [/In conclusion[,，]?\s*/gi, "Overall, "],
@@ -178,17 +182,31 @@
       });
       s = s.replace(/\s+([，。；：！？])/g, "$1").replace(/^[，。；：]+/, "").trim();
       var restored = restoreTokens(s, guarded.tokens);
-      var raw = protect ? restoreTokens(guarded.text, guarded.tokens) : guarded.text;
+      var raw = restoreTokens(line, guarded.tokens);
       if(restored !== raw) changes.push({from: raw, to: restored});
-      out.push(restored !== raw ? restored : line);
+      out.push(restored !== raw ? restored : raw);
     });
     var revised = out.join("\n");
     return {original: String(text || ""), revised: revised, changed: revised !== String(text || ""), changes: changes};
   }
 
-  function splitParagraphs(text){
-    return String(text || "").replace(/\r\n/g, "\n").split(/\n+/).map(function(x){ return x.trim(); }).filter(Boolean);
+  // Preserve line endings and indentation, including line breaks inside display math.
+  function paragraphLayout(text){
+    var parts=[], gaps=[], end=0, start=0, source=String(text||"");
+    function add(stop){
+      var raw=source.slice(start,stop), body=raw.trim();
+      if(!body) return;
+      var at=start+raw.indexOf(body);
+      gaps.push(source.slice(end,at)); parts.push(body); end=at+body.length;
+    }
+    var re=/\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\r?\n/g, match;
+    while((match=re.exec(source))){
+      if(match[0].endsWith("\n")){add(match.index); start=re.lastIndex;}
+    }
+    add(source.length);
+    return {parts:parts,gaps:gaps,tail:source.slice(end)};
   }
+  function splitParagraphs(text){return paragraphLayout(text).parts;}
 
   function charDiff(a, b){
     var A = Array.from(String(a || "")), B = Array.from(String(b || ""));
@@ -233,14 +251,14 @@
   }
 
   function composeFromDecisions(original, revised, decisions){
-    var a = splitParagraphs(original), b = splitParagraphs(revised), out = [];
+    var layout=paragraphLayout(original), a=layout.parts, b=splitParagraphs(revised), out=[];
     var n = Math.max(a.length, b.length);
     for(var i=0;i<n;i++){
       var d = decisions && decisions[i] ? decisions[i] : "pending";
-      var chosen = d === "accept" ? (b[i] || a[i] || "") : (a[i] || b[i] || "");
-      if(chosen) out.push(chosen);
+      var chosen = d === "accept" ? b[i] : a[i];
+      if(chosen) out.push((i<a.length ? layout.gaps[i] : (out.length ? "\n\n" : ""))+chosen);
     }
-    return out.join("\n\n");
+    return out.join("") + (out.length ? layout.tail : "");
   }
 
   function generateTaskbook(input){
@@ -557,9 +575,10 @@
     var s=String(text||"");
     var formulas=[], citations=[], numbers=[], greek=[], urls=[], vars=[], subsup=[], tables=[];
     function collect(re,arr){ var m; re.lastIndex=0; while((m=re.exec(s))!==null) arr.push(m[0]); }
+    collect(/\\\[[\s\S]*?\\\]/g, formulas);
     collect(/\$\$[\s\S]*?\$\$/g, formulas);
     collect(/\\\([\s\S]*?\\\)/g, formulas);
-    collect(/\$[^$\n]{1,160}\$/g, formulas);
+    collect(/\$[^$\n]+\$/g, formulas);
     collect(/[A-Za-zα-ωΑ-Ω][A-Za-z0-9_α-ωΑ-Ω]*(?:\s*[=<>+−\-×÷/]\s*[A-Za-z0-9_α-ωΑ-Ω.]+)+/g, formulas);
     collect(/\[\d+(?:\s*[-–,，、]\s*\d+)*\]/g, citations);
     collect(/https?:\/\/[^\s)，。；;]+/g, urls);

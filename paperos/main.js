@@ -10049,6 +10049,722 @@ async function action(m){if(globalThis.PaperOS3&&globalThis.PaperOS3.isAction(m.
 }
 channel.onmessage=({data:m})=>{if(!m?.op||!m.id)return; if(!pending.has(m.id)){const p=action(m).then(value=>({value}),e=>({error:e.message||String(e)}));pending.set(m.id,p);p.then(()=>setTimeout(()=>pending.delete(m.id),90000))}pending.get(m.id).then(r=>channel.postMessage({id:m.id,...r}))};
 globalThis.P3_REVERSE_INTEL = {"meta": {"source": "https://lyu.ai-or.com", "capturedAt": "2026-12-15", "version": "3.1-intel-1", "note": "脱敏逆向摘要；仅用于功能研究与 PaperOS 独立实现"}, "modules": [{"id": "workbench-home", "name": "工作台首页", "portal": "chat", "route": "https://lyu.ai-or.com/chat-workbench", "summary": "展示立项与初稿、核心精修、图表与定稿等分组入口、额度余额与最近处理。", "migrationStatus": "migrated", "buttons": ["中", "企业 API", "图表与定稿", "客服帮助", "收起档案栏", "最近处理", "查看 API 接入方案", "核心精修", "立项与初稿", "论文隐私与数据处理说明", "隐私说明"], "labels": [], "fields": [], "apiRefs": ["GET https://api.ai-or.com/c/site/open/info", "GET https://api.ai-or.com/c/config/open/academic-promotion-rewards"]}, {"id": "history", "name": "处理记录", "portal": "chat", "route": "https://lyu.ai-or.com/chat-workbench/history", "summary": "查看历史任务与处理入口。", "migrationStatus": "reference", "buttons": ["中", "图表与定稿", "客服帮助", "核心精修", "立项与初稿", "隐私说明"], "labels": [], "fields": [], "apiRefs": ["GET https://api.ai-or.com/c/config/open/academic-promotion-rewards", "GET https://api.ai-or.com/c/site/open/info"]}, {"id": "rewrite", "name": "降 AI 率 / 降重", "portal": "chat", "route": "https://lyu.ai-or.com/chat-workbench/tools?type=rewrite", "summary": "段落精修与整篇文档；20,000 字限制；Word 导入；审阅高亮、纯净全文与双栏对照。", "migrationStatus": "migrated", "buttons": ["中", "图表与定稿", "填入学术样例", "审阅高亮", "客服帮助", "导入整篇 Word", "开始处理", "整篇文档", "核心精修", "段落精修", "立项与初稿", "纯净全文", "论文隐私说明", "隐私说明"], "labels": [], "fields": [{"tag": "textarea", "type": "textarea", "placeholder": "在此粘贴需要降 AI 率或降重的论文段落（至少 50 字），例如：本研究以高校图书馆为例，考察安静程度、座位位置与学生学习行为的关系…", "maxLength": 20000}], "apiRefs": ["GET https://api.ai-or.com/c/site/open/info", "GET https://api.ai-or.com/c/config/open/academic-promotion-rewards", "GET https://api.ai-or.com/cm/workbench/creative-points/open/rules", "GET https://api.ai-or.com/c/auth/user-info"]}, {"id": "detect", "name": "AI 内容检测", "portal": "chat", "route": "https://lyu.ai-or.com/chat-workbench/tools?type=detect", "summary": "粘贴文本或导入文档，最大 50,000 字，支持样例与检测结果。", "migrationStatus": "migrated", "buttons": ["一键粘贴正文", "中", "图表与定稿", "填入检测样例", "填入测试样例", "客服帮助", "导入文档", "开始检测", "文本粘贴", "文档检测", "核心精修", "立项与初稿", "粘贴", "隐私说明"], "labels": [], "fields": [{"tag": "textarea", "type": "textarea", "placeholder": "", "maxLength": 50000}], "apiRefs": ["GET https://api.ai-or.com/c/site/open/info", "GET https://api.ai-or.com/c/config/open/academic-promotion-rewards", "GET https://api.ai-or.com/cm/workbench/creative-points/open/rules", "GET https://api.ai-or.com/c/auth/user-info"]}, {"id": "english", "name": "英文降低 AI 率", "portal": "chat", "route": "https://lyu.ai-or.com/chat-workbench/tools?type=english", "summary": "英文段落或整篇文档精修，最大 20,000 字符，与中文精修共用对照界面。", "migrationStatus": "migrated", "buttons": ["中", "图表与定稿", "填入英文样例", "审阅高亮", "客服帮助", "导入整篇 Word", "开始处理", "整篇文档", "核心精修", "段落精修", "立项与初稿", "纯净全文", "论文隐私说明", "隐私说明"], "labels": [], "fields": [{"tag": "textarea", "type": "textarea", "placeholder": "Paste an English academic paragraph or abstract (at least 20 words), e.g. \"This study examines seat selection in a university library…\"", "maxLength": 20000}], "apiRefs": ["GET https://api.ai-or.com/c/site/open/info", "GET https://api.ai-or.com/c/config/open/academic-promotion-rewards", "GET https://api.ai-or.com/cm/workbench/creative-points/open/rules", "GET https://api.ai-or.com/c/auth/user-info"]}, {"id": "turnitin", "name": "Turnitin 文档检测", "portal": "chat", "route": "https://lyu.ai-or.com/chat-workbench/turnitin", "summary": "上传文档并跳转到付费检测流程，页面显示 24.50 元。", "migrationStatus": "backlog", "buttons": ["中", "图表与定稿", "客服帮助", "核心精修", "立项与初稿", "选择文档并微信支付 24.50 元", "隐私说明"], "labels": [], "fields": [{"tag": "input", "type": "file", "placeholder": "", "maxLength": null}], "apiRefs": ["GET https://api.ai-or.com/c/site/open/info", "GET https://api.ai-or.com/c/config/open/academic-promotion-rewards"]}, {"id": "turnitin-forensics", "name": "Turnitin 报告核验", "portal": "chat", "route": "https://lyu.ai-or.com/chat-workbench/turnitin-forensics", "summary": "上传检测报告进行核验分析。", "migrationStatus": "backlog", "buttons": ["中", "图表与定稿", "客服帮助", "开始核验", "核心精修", "立项与初稿", "隐私说明"], "labels": [], "fields": [{"tag": "input", "type": "file", "placeholder": "", "maxLength": null}], "apiRefs": ["GET https://api.ai-or.com/c/site/open/info", "GET https://api.ai-or.com/c/config/open/academic-promotion-rewards"]}, {"id": "revision", "name": "一键质检修复", "portal": "chat", "route": "https://lyu.ai-or.com/chat-workbench/revision", "summary": "文档批注、补充建议、逐条对比、修改方案与质检下载；可选择不联动版式，只改文字。", "migrationStatus": "migrated", "buttons": ["AI 导师质检 49 点 提交前自查 不改正文，先帮初稿查错并打批注", "不联动 仅改文字 完全不碰原稿目录与版式，只改文字内容", "中", "仅 Word 批注 199 点 有批注版 只改文档右侧批注，不动其他段落", "仅粘贴建议 199 点 微信/邮件意见 文档没批注，贴入文字意见就能改", "修改方案 9", "图表与定稿", "客服帮助", "导出", "展开全部", "批注 + 建议混合 199 点 最常用 同时按文档批注与文字意见一次改完", "文档批注 3/4", "查看方案", "核心精修", "深度精排 +59 点 改完后按学校规范重排字体、行距与页眉页脚", "立项与初稿", "补充建议 8", "质检与下载", "轻量刷新 免费 · 推荐 保留你原来的排版，只自动更新目录和页码", "逐条对比 9", "重置", "隐私说明", "预览效果"], "labels": ["#0 王导师 “需要配套管理调整”略显口语，请改为更严谨的学术表达，注意不要弄乱这里的文献上标[1]和后面公式。", "#1 王导师 表格 表3-2“数据与安全”一行的“需重点验证的风险”列，补充“批量导出缺少留痕”，与前文正文呼应。", "#2 王导师 如能拿到企业内部2025年度内控穿行测试真实底稿数据，请补到第六章实证验证中。", "#3 王导师 已解决 第二章财务风险与共享运营风险边界区分得很清楚，保留即可。", "方案 A：删比值行后移至 1.1（变为表 1-1）（推荐） 保留精简三行财务数据佐证研究背景，第三章概况用一句话衔接。", "方案 B：取消表 3-1，浓缩为一句话嵌入 3.1 不再单独列表，直接将三项核心财报数据写入第三章首段。", "海尔智家财务共享中心风险路径与防控措施研究（样例）.docx 183 KB · 内置示例 更换 待处理批注 3 章节 13 表格 3 引文 20 中文层级", "采纳"], "fields": [{"tag": "input", "type": "checkbox", "placeholder": "", "maxLength": null}, {"tag": "input", "type": "radio", "placeholder": "", "maxLength": null}], "apiRefs": ["GET https://api.ai-or.com/c/site/open/info", "GET https://api.ai-or.com/c/config/open/academic-promotion-rewards", "GET https://api.ai-or.com/cm/workbench/creative-points/open/rules", "GET https://api.ai-or.com/c/auth/user-info"]}, {"id": "proposal", "name": "开题报告", "portal": "chat", "route": "https://lyu.ai-or.com/chat-workbench/proposal", "summary": "模板模式、题目、篇幅 2,000–8,000 字、年份范围、文献数量、必引文献、研究方法、核心问题与学校要求。", "migrationStatus": "migrated", "buttons": ["+ 学校要求", "+ 核心问题", "+ 研究方法", "15篇", "20篇", "24篇", "30篇", "40篇", "AI 拟题", "专科", "中", "全文模板", "图表与定稿", "填入示例", "客服帮助", "封面与目录", "成稿预览", "无模板", "本科", "核心精修", "格式模板", "现状与引文", "生成开题报告", "生成记录", "硕士"], "labels": ["包含实证数据分析 默认不选", "包含毕设产物 默认不选", "文献年份 近五年 近十年", "目标字数 2,000 字 3,000 字 4,000 字 5,000 字 6,000 字 8,000 字 10,000 字", "研究选题 *", "补充说明 选填"], "fields": [{"tag": "input", "type": "text", "placeholder": "例如：高校图书馆移动检索界面的无障碍设计研究", "maxLength": 300}, {"tag": "select", "type": "select-one", "placeholder": "", "maxLength": null, "options": ["2,000 字", "3,000 字", "4,000 字", "5,000 字", "6,000 字", "8,000 字", "10,000 字"]}, {"tag": "select", "type": "select-one", "placeholder": "", "maxLength": null, "options": ["近五年", "近十年"]}, {"tag": "input", "type": "text", "placeholder": "", "maxLength": null}, {"tag": "input", "type": "checkbox", "placeholder": "", "maxLength": null}, {"tag": "textarea", "type": "textarea", "placeholder": "研究对象、方法思路或学校要求…", "maxLength": 12000}, {"tag": "textarea", "type": "textarea", "placeholder": "每行一条 GB/T 7714 题录，直接粘贴即可，例如：\n[1] 陈志远, 周琳. 高校图书馆移动检索系统可用性障碍与任务链路优化研究[J]. 图书情报工作, 2023, 67(14): 82-91.", "maxLength": 30000}, {"tag": "input", "type": "file", "placeholder": "", "maxLength": null}], "apiRefs": ["GET https://api.ai-or.com/c/site/open/info", "GET https://api.ai-or.com/c/config/open/academic-promotion-rewards"]}, {"id": "assignment", "name": "任务书", "portal": "chat", "route": "https://lyu.ai-or.com/chat-workbench/assignment", "summary": "模板模式、题目、篇幅 800–3,000 字、检索方式、主要任务、调研实验、交付成果、进度与题录。", "migrationStatus": "migrated", "buttons": ["+ 主要任务", "+ 交付成果", "+ 调研实验", "AI 拟题", "专科", "中", "任务与要求", "全文模板", "图表与定稿", "填入示例", "客服帮助", "封面与结构", "成稿预览", "无模板", "本科", "核心精修", "格式模板", "生成任务书", "生成记录", "硕士", "立项与初稿", "系统检索", "自行提供", "进度与题录", "隐私说明"], "labels": ["包含实证数据分析 默认不选", "包含毕设产物 默认不选", "导师要求 选填", "文献年份 近五年 近十年", "目标字数 800 字 1,000 字 1,200 字 1,500 字 2,000 字 3,000 字 4,000 字 5,000 字", "研究选题 *"], "fields": [{"tag": "input", "type": "text", "placeholder": "例如：基于深度学习的城市交通流量短时预测系统设计与实现", "maxLength": 150}, {"tag": "select", "type": "select-one", "placeholder": "", "maxLength": null, "options": ["800 字", "1,000 字", "1,200 字", "1,500 字", "2,000 字", "3,000 字", "4,000 字", "5,000 字"]}, {"tag": "select", "type": "select-one", "placeholder": "", "maxLength": null, "options": ["近五年", "近十年"]}, {"tag": "input", "type": "text", "placeholder": "", "maxLength": null}, {"tag": "input", "type": "checkbox", "placeholder": "", "maxLength": null}, {"tag": "textarea", "type": "textarea", "placeholder": "指定任务、指标约束或学校格式规范…", "maxLength": 5000}, {"tag": "textarea", "type": "textarea", "placeholder": "每行一条 GB/T 7714 题录，直接粘贴即可，例如：\n[1] 刘建华, 陈浩. 基于多尺度时空图卷积的城市短时交通流预测方法[J]. 交通运输系统工程与信息, 2023, 23(4): 96-105.", "maxLength": 30000}, {"tag": "textarea", "type": "textarea", "placeholder": "有指定周次或起止日期时填写…", "maxLength": 2000}], "apiRefs": ["GET https://api.ai-or.com/c/config/open/academic-promotion-rewards", "GET https://api.ai-or.com/c/site/open/info", "GET https://api.ai-or.com/cm/workbench/creative-points/open/rules", "GET https://api.ai-or.com/c/auth/user-info"]}, {"id": "thesis", "name": "毕业论文", "portal": "chat", "route": "https://lyu.ai-or.com/chat-workbench/thesis", "summary": "分阶段生成、封面与摘要、三线表与黑白图、题录与随包归档。", "migrationStatus": "migrated", "buttons": ["+ 学校要求", "+ 核心问题", "+ 研究方法", "15篇", "20篇", "24篇", "30篇", "40篇", "AI 拟题", "三线表与黑白图", "专科", "中", "全文模板", "图表与定稿", "填入示例", "客服帮助", "封面与摘要", "成稿预览", "无模板", "本科", "核心精修", "格式模板", "生成毕业论文", "生成记录", "硕士"], "labels": ["一级学科 / 专业 * 请选择一级学科", "写作要求 选填", "包含实证数据分析 默认不选", "包含毕设产物 默认不选", "学科门类 * 请选择学科 01 哲学 02 经济学 03 法学 04 教育学 05 文学 06 历史学 07 理学 08 工学 09 农学 10 医学 11 军事学 12 管理学 13 艺术学", "文献年份 近五年 近十年", "生成内容仅供参考，请自行核实。", "目标字数 5,000 字 6,000 字 8,000 字 10,000 字 12,000 字 15,000 字 20,000 字 25,000 字 30,000 字", "研究选题 *"], "fields": [{"tag": "input", "type": "text", "placeholder": "例如：数字经济赋能制造业绿色低碳转型的机制研究", "maxLength": 300}, {"tag": "select", "type": "select-one", "placeholder": "", "maxLength": null, "options": ["请选择学科", "01 哲学", "02 经济学", "03 法学", "04 教育学", "05 文学", "06 历史学", "07 理学", "08 工学", "09 农学"]}, {"tag": "select", "type": "select-one", "placeholder": "", "maxLength": null, "options": ["请选择一级学科"]}, {"tag": "select", "type": "select-one", "placeholder": "", "maxLength": null, "options": ["5,000 字", "6,000 字", "8,000 字", "10,000 字", "12,000 字", "15,000 字", "20,000 字", "25,000 字", "30,000 字"]}, {"tag": "select", "type": "select-one", "placeholder": "", "maxLength": null, "options": ["近五年", "近十年"]}, {"tag": "input", "type": "text", "placeholder": "", "maxLength": null}, {"tag": "input", "type": "checkbox", "placeholder": "", "maxLength": null}, {"tag": "textarea", "type": "textarea", "placeholder": "研究视角、实证模型、核心论点或格式规范…", "maxLength": 12000}, {"tag": "textarea", "type": "textarea", "placeholder": "每行一条 GB/T 7714 题录，直接粘贴即可，例如：\n[1] 赵涛, 张智, 梁上坤. 数字经济、创业活跃度与高质量发展[J]. 管理世界, 2020, 36(10): 65-76.", "maxLength": 30000}, {"tag": "input", "type": "file", "placeholder": "", "maxLength": null}], "apiRefs": ["GET https://api.ai-or.com/c/site/open/info", "GET https://api.ai-or.com/c/config/open/academic-promotion-rewards", "GET https://api.ai-or.com/cm/workbench/creative-points/open/rules"]}, {"id": "diagrams", "name": "论文图表", "portal": "chat", "route": "https://lyu.ai-or.com/chat-workbench/diagrams", "summary": "科研图表生成与历史记录，结合能力接口选择图表类型。", "migrationStatus": "migrated", "buttons": ["中", "图表与定稿", "客服帮助", "核心精修", "立项与初稿", "隐私说明"], "labels": [], "fields": [], "apiRefs": ["GET https://api.ai-or.com/c/site/open/info", "GET https://api.ai-or.com/c/config/open/academic-promotion-rewards", "GET https://api.ai-or.com/cm/workbench/creative-points/open/rules"]}, {"id": "layout", "name": "论文排版", "portal": "chat", "route": "https://lyu.ai-or.com/chat-workbench/format", "summary": "调用 Word 排版任务接口并查看历史。", "migrationStatus": "migrated", "buttons": ["1 页眉页码", "2 多级标题", "3 正文缩进", "4 三线表", "5 文献达标", "中", "仿真演示", "内置国标模板", "原 凌乱原稿", "国标通用 · 本科人文社科 GB/T 7713.1 兼容一、（一）与数字层级 · 楷体摘要正文 · 小五号单倍脚注样式", "国标通用 · 本科理工类 GB/T 7713.1 推荐 1 / 1.1 多级编号 · 宋体+TNR 小四 · 五号三线表 · 罗马/阿拉伯分节页码", "国标通用 · 硕博学位论文 2025 新国标 对齐 GB/T 7713.1-2025 · 固定 20 磅行距 · 中英摘要独立分页与奇偶页眉", "图表与定稿", "学术期刊投稿小论文 GB/T 7713.2 无独立封面目录 · 题名与中英摘要通栏 · 支持正文单栏或双栏排版", "学校 Word 模板", "客服帮助", "展开预览", "开始论文排版", "排版记录", "核心精修", "立项与初稿", "规范 PDF / 文字", "隐私说明"], "labels": ["01 上传你的论文原稿 原稿 直接上传写好的正文，一字不删改、不丢图、不乱公式 选择或拖放 支持 DOC / DOCX · 单个文件不超过 24 MB"], "fields": [{"tag": "input", "type": "file", "placeholder": "", "maxLength": null}, {"tag": "input", "type": "text", "placeholder": "可选，如：××大学本科毕业论文（留空则不显示页眉文字）", "maxLength": 60}], "apiRefs": ["GET https://api.ai-or.com/c/site/open/info", "GET https://api.ai-or.com/c/config/open/academic-promotion-rewards", "GET https://api.ai-or.com/cm/workbench/creative-points/open/rules"]}, {"id": "ppt", "name": "答辩 PPT", "portal": "chat", "route": "https://lyu.ai-or.com/chat-workbench/ppt", "summary": "生成答辩 PPT、讲稿和问答，支持任务历史。", "migrationStatus": "migrated", "buttons": ["+ 原稿排期转甘特进度表", "+ 强化创新点与可行性", "+ 提炼国内外文献矩阵", "+ 重绘 16:9 技术路线图", "01 封面", "02 目录", "03 交大思源 · 饮水思源 · 科创海蓝 ↗", "03 文献 / 痛点", "04 技术路线 / 模型", "05 排期 / 实证", "06 文献 / 致谢", "10分钟", "10页", "12页", "15分钟", "15页", "18页", "20页", "5分钟", "8分钟", "8页", "English", "专科", "中", "中文"], "labels": ["导师要求与补充说明 选填", "开题专版 01 清华紫荆", "开题专版 02 燕园未名", "开题专版 03 交大思源", "开题专版 04 求是青蓝", "开题专版 05 青云金墨", "开题专版 06 珞珈云青", "开题专版 07 极简瑞式", "开题专版 08 南雍深岩", "生成答辩稿 +39 点 约 1100 字控时口播 · 写入 PPT 备注 + 讲稿 Word", "生成答辩预测 +29 点 靶向原稿薄弱点 · 考察意图避坑 + 三段式应答 Word"], "fields": [{"tag": "textarea", "type": "textarea", "placeholder": "例如：突出四阶技术路线图与并发防超借方案，把报告里的进度表整理成甘特排期…", "maxLength": 12000}, {"tag": "input", "type": "radio", "placeholder": "", "maxLength": null}, {"tag": "input", "type": "checkbox", "placeholder": "", "maxLength": null}], "apiRefs": ["GET https://api.ai-or.com/c/config/open/academic-promotion-rewards", "GET https://api.ai-or.com/c/site/open/info", "GET https://api.ai-or.com/cm/workbench/creative-points/open/rules"]}, {"id": "pricing", "name": "创作点价格", "portal": "chat", "route": "https://lyu.ai-or.com/chat-workbench/pricing", "summary": "创作点、字符套餐、会员方案与使用建议。", "migrationStatus": "migrated", "buttons": ["中", "充值订单", "全系工具计费对照", "单篇过检 ¥ 28.80 ¥32 降 1.6 万字 AI 160 点 · 赠 16 ¥1.80/千字", "图表与定稿", "多轮稳过 省 ¥9.2 ¥ 56.80 ¥66 降 3.3 万字 AI 330 点 · 赠 46 ¥1.72/千字", "客服帮助", "寝室拼单 省 ¥162 ¥ 328 ¥490 降 24.5 万字 AI 2,450 点 · 赠 810 ¥1.34/千字", "微信支付", "支付宝", "核心精修", "正在读取账户…", "毕业全套 主推 ¥ 98.80 ¥124 降 6.2 万字 AI 620 点 · 赠 126 ¥1.59/千字", "点数明细", "硕士精修 省 ¥68 ¥ 188 ¥256 降 12.8 万字 AI 1,280 点 · 赠 340 ¥1.47/千字", "立项与初稿", "轻试水包 ¥ 14.65 降 7,500 字 AI 75 点 ¥1.95/千字", "隐私说明"], "labels": [], "fields": [], "apiRefs": ["GET https://api.ai-or.com/c/site/open/info", "GET https://api.ai-or.com/c/config/open/academic-promotion-rewards", "GET https://api.ai-or.com/cm/workbench/creative-points/open/rules", "GET https://api.ai-or.com/cm/workbench/academic-coins/open/offers"]}, {"id": "cards", "name": "卡密 / 口令", "portal": "chat", "route": "https://lyu.ai-or.com/chat-workbench/cards", "summary": "卡密兑换入口。", "migrationStatus": "backlog", "buttons": ["中", "图表与定稿", "客服帮助", "推广卡密", "推广口令", "普通卡密", "核心精修", "登录后兑换", "立即登录", "立项与初稿", "隐私说明"], "labels": [], "fields": [{"tag": "input", "type": "text", "placeholder": "输入或粘贴工作台卡密", "maxLength": 64}], "apiRefs": ["GET https://api.ai-or.com/c/site/open/info", "GET https://api.ai-or.com/c/config/open/academic-promotion-rewards"]}, {"id": "legacy-rewrite", "name": "舟吾净文 1.0", "portal": "chat", "route": "https://lyu.ai-or.com/ai-reduce", "summary": "旧版降重页面，包含任务运行与改写入口。", "migrationStatus": "reference", "buttons": ["一键全文", "复制", "学术AI检测", "客服", "对比模式", "开始改写", "朱雀工作台", "段落降重", "清空", "结果模式", "英文专供", "论文图表", "问答"], "labels": [], "fields": [{"tag": "textarea", "type": "textarea", "placeholder": "请在此粘贴或输入原文（最多20000字），然后点击开始改写选择模式进行降重降AI", "maxLength": null}], "apiRefs": ["GET https://api.ai-or.com/m/site/open/info", "GET https://api.ai-or.com/c/work-mode/open/website-rewrite-tree", "GET https://api.ai-or.com/m/rewrite/task/running", "GET https://api.ai-or.com/m/notice/read-ids", "GET https://api.ai-or.com/m/notice/open/list"]}, {"id": "legacy-pricing", "name": "旧版价格页", "portal": "chat", "route": "https://lyu.ai-or.com/pricing", "summary": "旧版字符套餐与会员方案。", "migrationStatus": "reference", "buttons": ["会员套餐", "会员套餐有哪些权益？", "卡密激活", "口令领取", "同时购买字符套餐和会员套餐、优先使用哪个套餐？", "如何查看我的剩余字符数量？", "字符套餐", "字符套餐有使用期限吗？", "客服", "当前已有套餐、再购买会累加吗？", "立即购买", "问答", "限时卡"], "labels": [], "fields": [], "apiRefs": ["GET https://api.ai-or.com/m/site/open/info", "GET https://api.ai-or.com/c/config/open/faq", "GET https://api.ai-or.com/m/rewrite/task/running", "GET https://api.ai-or.com/m/notice/open/list", "GET https://api.ai-or.com/m/notice/read-ids", "GET https://api.ai-or.com/c/subscription-shop/open/info?<query>", "GET https://api.ai-or.com/m/product/open/list", "GET https://api.ai-or.com/c/auth/user-info"]}, {"id": "media-home", "name": "阿灵创作首页", "portal": "media", "route": "https://lyu.ai-or.com/media-workbench", "summary": "自媒体创作工具导航、额度与会员入口。", "migrationStatus": "reference", "buttons": ["AI 率检测", "一键成稿", "今日热榜", "从参考文章写初稿", "从热点写初稿", "企业与 API", "会员套餐", "全部工具", "公众号运营", "写文章", "客服", "导入文档", "我的草稿", "拟标题", "排版与发布", "搜索工具 ⌘K", "文章优化", "日程", "智能排版", "最近草稿", "灵感与创作", "爆款复刻", "真人改写", "邀请有礼"], "labels": [], "fields": [{"tag": "textarea", "type": "textarea", "placeholder": "粘贴正文，或将文档拖到这里…", "maxLength": null}], "apiRefs": ["GET https://api.ai-or.com/c/site/open/info", "GET https://api.ai-or.com/cm/workbench/promotion/open/media-rewards", "GET https://api.ai-or.com/cm/media/membership/open/overview", "GET https://api.ai-or.com/c/auth/user-info"]}, {"id": "article-creator", "name": "文章创作", "portal": "media", "route": "https://lyu.ai-or.com/media-workbench/article-creator", "summary": "多标题批量创作、通用要求、风格、500–2500 字、每标题多篇、并发生成、差异角度与联网检索。", "migrationStatus": "migrated", "buttons": ["1200 字", "1800 字", "2500 字", "500 字", "800 字", "亲切故事共鸣", "公众号深度长文", "客服", "工作台", "开始创作", "我的草稿", "排版与发布", "搜索工具 ⌘K", "文章优化", "文章预览", "灵感与创作", "结构化干货清单", "观点犀利克制", "配置个人模型"], "labels": ["01 文章标题 每行一个，支持批量创作", "02 通用写作要求 选填", "03 篇幅与批量规格", "为每篇规划差异角度 （选 ≥2 篇可用）", "写作风格 选填 · 关联风格工坊", "同时生成 1 篇 2 篇 3 篇", "每个标题 1 篇 2 篇 3 篇 4 篇 5 篇 6 篇 7 篇 8 篇 9 篇 10 篇", "联网检索实时资料"], "fields": [{"tag": "textarea", "type": "textarea", "placeholder": "输入文章标题，每行一个…", "maxLength": null}, {"tag": "textarea", "type": "textarea", "placeholder": "例如：面向职场新人，少用套话，多结合真实生活场景展开…", "maxLength": 18000}, {"tag": "select", "type": "select-one", "placeholder": "", "maxLength": null, "options": ["默认自然编辑风格"]}, {"tag": "select", "type": "select-one", "placeholder": "", "maxLength": null, "options": ["1 篇", "2 篇", "3 篇", "4 篇", "5 篇", "6 篇", "7 篇", "8 篇", "9 篇", "10 篇"]}, {"tag": "select", "type": "select-one", "placeholder": "", "maxLength": null, "options": ["1 篇", "2 篇", "3 篇"]}, {"tag": "input", "type": "checkbox", "placeholder": "", "maxLength": null}], "apiRefs": ["GET https://api.ai-or.com/c/site/open/info", "GET https://api.ai-or.com/cm/workbench/promotion/open/media-rewards", "GET https://api.ai-or.com/cm/media/membership/open/overview", "GET https://api.ai-or.com/c/auth/user-info"]}, {"id": "compose", "name": "一键成稿", "portal": "media", "route": "https://lyu.ai-or.com/media-workbench/compose", "summary": "组合素材生成文章。", "migrationStatus": "reference", "buttons": ["一键优化成稿", "从选题写初稿", "分段编辑", "客服", "导入文档", "我的草稿", "排版与发布", "插入图片", "搜索工具 ⌘K", "文章优化", "段落", "源码", "灵感与创作", "稿件", "粘贴全文 ⌘ V", "试用示例稿"], "labels": ["公众号 今日头条 小红书 知乎 小说 百家号 新闻资讯 通用", "智能推荐 原文 纸感清新", "最多 1 张 最多 2 张 最多 3 张 最多 4 张 最多 5 张 最多 6 张"], "fields": [{"tag": "select", "type": "select-one", "placeholder": "", "maxLength": null, "options": ["公众号", "今日头条", "小红书", "知乎", "小说", "百家号", "新闻资讯", "通用"]}, {"tag": "input", "type": "checkbox", "placeholder": "", "maxLength": null}, {"tag": "select", "type": "select-one", "placeholder": "", "maxLength": null, "options": ["最多 1 张", "最多 2 张", "最多 3 张", "最多 4 张", "最多 5 张", "最多 6 张"]}, {"tag": "select", "type": "select-one", "placeholder": "", "maxLength": null, "options": ["智能推荐", "原文", "纸感清新"]}, {"tag": "textarea", "type": "textarea", "placeholder": "输入文章标题", "maxLength": 500}, {"tag": "input", "type": "file", "placeholder": "", "maxLength": null}, {"tag": "textarea", "type": "textarea", "placeholder": "粘贴整篇文章，自动识别标题和正文", "maxLength": null}], "apiRefs": ["GET https://api.ai-or.com/c/site/open/info", "GET https://api.ai-or.com/cm/workbench/promotion/open/media-rewards", "GET https://api.ai-or.com/cm/media/membership/open/overview", "GET https://api.ai-or.com/c/auth/user-info"]}, {"id": "content-review", "name": "内容质量检测", "portal": "media", "route": "https://lyu.ai-or.com/media-workbench/content-review", "summary": "文章质量分析与优化建议。", "migrationStatus": "migrated", "buttons": ["客服", "导入文稿", "工作台", "开始检测", "我的草稿", "排版与发布", "搜索工具 ⌘K", "文章优化", "添加到列表", "灵感与创作", "配置个人模型", "预检"], "labels": [], "fields": [{"tag": "textarea", "type": "textarea", "placeholder": "粘贴需要检查的文章", "maxLength": null}], "apiRefs": ["GET https://api.ai-or.com/c/site/open/info", "GET https://api.ai-or.com/cm/workbench/promotion/open/media-rewards", "GET https://api.ai-or.com/cm/media/membership/open/overview"]}, {"id": "content-rewrite", "name": "内容改写", "portal": "media", "route": "https://lyu.ai-or.com/media-workbench/content-rewrite", "summary": "自媒体文本改写与优化。", "migrationStatus": "reference", "buttons": ["不同角度 提炼主题重组叙事视角", "同角度 保留论证脉络与核心结构", "客服", "导入文件", "工作台", "开始改写", "我的草稿", "拆分多篇", "排版与发布", "搜索工具 ⌘K", "文章优化", "灵感与创作", "管理风格", "读取", "选用风格 / 提示词", "配置个人模型"], "labels": ["参考链接 选填", "改写原文", "改写方向", "每篇生成 1 篇 2 篇 3 篇", "目标字数 跟随原文 约 500 字 约 800 字 约 1200 字 约 1800 字 约 2500 字", "补充要求 选填"], "fields": [{"tag": "input", "type": "text", "placeholder": "粘贴公开文章链接", "maxLength": 2048}, {"tag": "textarea", "type": "textarea", "placeholder": "粘贴需要改写的内容", "maxLength": null}, {"tag": "textarea", "type": "textarea", "placeholder": "例如：适合公众号阅读", "maxLength": 18000}, {"tag": "select", "type": "select-one", "placeholder": "", "maxLength": null, "options": ["跟随原文", "约 500 字", "约 800 字", "约 1200 字", "约 1800 字", "约 2500 字"]}, {"tag": "select", "type": "select-one", "placeholder": "", "maxLength": null, "options": ["1 篇", "2 篇", "3 篇"]}], "apiRefs": ["GET https://api.ai-or.com/c/site/open/info", "GET https://api.ai-or.com/cm/workbench/promotion/open/media-rewards", "GET https://api.ai-or.com/cm/media/membership/open/overview", "GET https://api.ai-or.com/c/auth/user-info"]}, {"id": "media-format", "name": "精美排版", "portal": "media", "route": "https://lyu.ai-or.com/media-workbench/format", "summary": "公众号排版样式、预览、导出与导入。", "migrationStatus": "reference", "buttons": ["AI 率检测", "保存草稿", "公众号", "分段编辑", "复制排版", "客服", "导入文章", "导出 .docx", "导出 .md", "工作台", "我的草稿", "排版与发布", "排版风格", "插入图片", "插入图片链接", "搜索工具 ⌘K", "文章优化", "文章内容", "文章草稿", "段落", "源码", "灵感与创作", "独立网页 .html", "继续写一段，或拖入图片", "配当前"], "labels": ["上传图片", "导入文档图片（链接可访问）", "文章标题 选填", "最多 1 张 2 张 3 张 4 张 5 张 6 张"], "fields": [{"tag": "input", "type": "checkbox", "placeholder": "", "maxLength": null}, {"tag": "input", "type": "text", "placeholder": "为文章添加标题", "maxLength": 500}, {"tag": "input", "type": "file", "placeholder": "", "maxLength": null}, {"tag": "textarea", "type": "textarea", "placeholder": "输入正文，也可将图片拖到段落之间", "maxLength": null}, {"tag": "select", "type": "select-one", "placeholder": "", "maxLength": null, "options": ["1 张", "2 张", "3 张", "4 张", "5 张", "6 张"]}, {"tag": "select", "type": "select-one", "placeholder": "", "maxLength": null, "options": ["HTML", "Markdown", "Word（基础格式）"]}], "apiRefs": ["GET https://api.ai-or.com/c/site/open/info", "GET https://api.ai-or.com/cm/workbench/promotion/open/media-rewards", "GET https://api.ai-or.com/cm/media/format/open/styles/previews", "GET https://api.ai-or.com/cm/media/format/open/styles", "GET https://api.ai-or.com/c/auth/user-info", "GET https://api.ai-or.com/cm/media/membership/open/overview"]}, {"id": "hot-list", "name": "今日热榜", "portal": "media", "route": "https://lyu.ai-or.com/media-workbench/hot-list", "summary": "微博等平台热榜数据，用于选题。", "migrationStatus": "backlog", "buttons": ["今日头条 资讯热点与大众关注", "刷新榜单", "客服", "工作台", "微博 实时民生与社会热议", "我的草稿", "抖音 短视频爆款话题风向", "排版与发布", "搜索工具 ⌘K", "文章优化", "灵感与创作", "百度 全网高频检索趋势", "知乎 深度讨论与高赞问答", "配置个人模型"], "labels": [], "fields": [], "apiRefs": ["GET https://api.ai-or.com/c/site/open/info", "GET https://api.ai-or.com/cm/workbench/promotion/open/media-rewards", "GET https://api.ai-or.com/c/media/open/list?<query>", "GET https://api.ai-or.com/cm/media/membership/open/overview", "GET https://api.ai-or.com/c/auth/user-info"]}, {"id": "human-rewrite", "name": "真人改写", "portal": "media", "route": "https://lyu.ai-or.com/media-workbench/human-rewrite", "summary": "人物化、去 AI 味改写，支持自动能力查询。", "migrationStatus": "reference", "buttons": [".docx", ".md", "AI 率检测", "一键填入左侧体验 →", "内容检测", "升级额度 →", "去排版", "填入示例文案", "复制", "复制全文", "存草稿", "审阅高亮", "客服", "导入文件 TXT / MD / DOCX", "导入本地文稿", "开始改写", "我的草稿", "排版与发布", "搜索工具 ⌘K", "文章优化", "清空", "灵感与创作", "真人直改", "纯净全文", "经典五档"], "labels": [], "fields": [{"tag": "textarea", "type": "textarea", "placeholder": "粘贴需要去 AI 味的公众号文章、小红书笔记或初稿，支持拖拽 TXT / MD / DOCX 文件导入…", "maxLength": 100000}], "apiRefs": ["GET https://api.ai-or.com/c/site/open/info", "GET https://api.ai-or.com/cm/workbench/promotion/open/media-rewards", "GET https://api.ai-or.com/c/auth/user-info", "GET https://api.ai-or.com/cm/media/membership/open/overview", "GET https://api.ai-or.com/cm/media/human-rewrite/automatic/capability"]}, {"id": "media-detection", "name": "AI 率检测", "portal": "media", "route": "https://lyu.ai-or.com/media-workbench/media-detection", "summary": "自媒体正文检测，最大 50,000 字，支持导入、样例与下载报告。", "migrationStatus": "migrated", "buttons": ["下载报告", "填入示例", "填入示例文稿", "客服", "导入文件", "导入文档检测", "工作台", "开始检测", "我的草稿", "排版与发布", "搜索工具 ⌘K", "文本粘贴", "文档导入", "文章优化", "最近记录", "灵感与创作", "配置个人模型"], "labels": ["检测正文"], "fields": [{"tag": "textarea", "type": "textarea", "placeholder": "在此粘贴公众号、小红书、知乎、头条等自媒体正文，快速检测全文及逐段 AI 含量比例…", "maxLength": 50000}], "apiRefs": ["GET https://api.ai-or.com/c/site/open/info", "GET https://api.ai-or.com/cm/workbench/promotion/open/media-rewards", "GET https://api.ai-or.com/c/auth/user-info", "GET https://api.ai-or.com/cm/media/membership/open/overview"]}, {"id": "membership", "name": "会员套餐", "portal": "media", "route": "https://lyu.ai-or.com/media-workbench/membership", "summary": "创作者会员方案与额度。", "migrationStatus": "reference", "buttons": ["客服", "工作台", "我的草稿", "排版与发布", "搜索工具 ⌘K", "文章优化", "灵感与创作", "配置个人模型"], "labels": [], "fields": [], "apiRefs": ["GET https://api.ai-or.com/c/site/open/info", "GET https://api.ai-or.com/cm/workbench/promotion/open/media-rewards", "GET https://api.ai-or.com/cm/media/membership/open/overview", "GET https://api.ai-or.com/c/auth/user-info"]}, {"id": "models", "name": "模型配置", "portal": "media", "route": "https://lyu.ai-or.com/media-workbench/models", "summary": "配置个人模型与 API 密钥，支持多种模型供应商。", "migrationStatus": "reference", "buttons": ["客服", "工作台", "我的草稿", "排版与发布", "搜索工具 ⌘K", "文章优化", "查看降 AI 会员额度", "查询余额", "灵感与创作", "登录并绑定密钥", "登录配置密钥", "立即登录 / 注册", "配置个人模型", "配置指引"], "labels": ["DeepSeek API Key", "模型供应商", "腾讯云 Makers API Key"], "fields": [{"tag": "select", "type": "select-one", "placeholder": "", "maxLength": null, "options": ["DeepSeek", "OpenAI GPT", "Google Gemini", "OpenAI 兼容接口 / 中转站", "Claude / Anthropic 兼容（API Key）", "Claude / Anthropic 兼容（Bearer Token）"]}, {"tag": "input", "type": "password", "placeholder": "登录后绑定个人密钥", "maxLength": 256}, {"tag": "input", "type": "password", "placeholder": "登录后绑定 Makers 密钥", "maxLength": 256}], "apiRefs": ["GET https://api.ai-or.com/c/site/open/info", "GET https://api.ai-or.com/cm/workbench/promotion/open/media-rewards", "GET https://api.ai-or.com/cm/media/membership/open/overview"]}, {"id": "prompts", "name": "提示词库", "portal": "media", "route": "https://lyu.ai-or.com/media-workbench/prompts", "summary": "管理个人提示词与风格。", "migrationStatus": "reference", "buttons": ["全部 0", "客服", "工作台", "我的草稿", "排版与发布", "搜索工具 ⌘K", "文章优化", "新建提示词", "灵感与创作", "配置个人模型"], "labels": [], "fields": [{"tag": "input", "type": "text", "placeholder": "搜索人设、行业领域或关键词…", "maxLength": null}], "apiRefs": ["GET https://api.ai-or.com/c/site/open/info", "GET https://api.ai-or.com/cm/workbench/promotion/open/media-rewards", "GET https://api.ai-or.com/c/auth/user-info", "GET https://api.ai-or.com/cm/media/membership/open/overview"]}, {"id": "reference-creator", "name": "参考创作", "portal": "media", "route": "https://lyu.ai-or.com/media-workbench/reference-creator", "summary": "按参考素材与风格（客观综述、科普、观点评论、叙事）生成文章。", "migrationStatus": "reference", "buttons": ["1200 字", "1800 字", "2500 字", "500 字", "800 字", "公众号叙事感", "创作结果", "客服", "客观深度综述", "工作台", "开始参考创作", "我的草稿", "排版与发布", "搜索工具 ⌘K", "文章优化", "添加素材", "灵感与创作", "独到观点评论", "管理风格", "选用风格 / 提示词", "通俗科普解读", "配置个人模型"], "labels": ["01 主题或核心大纲", "02 写作基调与要求 选填", "03 参考素材 选填 · 最多 5 份", "04 目标篇幅"], "fields": [{"tag": "textarea", "type": "textarea", "placeholder": "输入想创作的核心议题、论点或章节大纲…", "maxLength": 500}, {"tag": "input", "type": "text", "placeholder": "例如：融合多方资料核心论据，面向新手，表达清晰克制", "maxLength": 2000}], "apiRefs": ["GET https://api.ai-or.com/c/site/open/info", "GET https://api.ai-or.com/cm/workbench/promotion/open/media-rewards", "GET https://api.ai-or.com/cm/media/membership/open/overview"]}, {"id": "style-workshop", "name": "风格工坊", "portal": "media", "route": "https://lyu.ai-or.com/media-workbench/style-workshop", "summary": "粘贴两段样例，拆解写作风格并按主题创作。", "migrationStatus": "reference", "buttons": ["客服", "导入文件", "工作台", "开始创作", "我的草稿", "我的风格", "拆解风格", "排版与发布", "搜索工具 ⌘K", "文章优化", "添加", "灵感与创作", "配置个人模型", "风格编辑"], "labels": ["文章主题", "生成篇数 1 篇 2 篇 3 篇", "目标字数 约 500 字 约 800 字 约 1200 字 约 1800 字 约 2500 字"], "fields": [{"tag": "textarea", "type": "textarea", "placeholder": "粘贴样本 1（建议 200 字以上真实段落）", "maxLength": 4000}, {"tag": "textarea", "type": "textarea", "placeholder": "粘贴样本 2（建议 200 字以上真实段落）", "maxLength": 4000}, {"tag": "input", "type": "text", "placeholder": "输入文章主题", "maxLength": 500}, {"tag": "select", "type": "select-one", "placeholder": "", "maxLength": null, "options": ["约 500 字", "约 800 字", "约 1200 字", "约 1800 字", "约 2500 字"]}, {"tag": "select", "type": "select-one", "placeholder": "", "maxLength": null, "options": ["1 篇", "2 篇", "3 篇"]}], "apiRefs": ["GET https://api.ai-or.com/c/site/open/info", "GET https://api.ai-or.com/cm/workbench/promotion/open/media-rewards", "GET https://api.ai-or.com/cm/media/membership/open/overview"]}, {"id": "title-creator", "name": "标题创作", "portal": "media", "route": "https://lyu.ai-or.com/media-workbench/title-creator", "summary": "按平台、字数、悬念/数字/延续/两段/三段写法批量生成标题。", "migrationStatus": "reference", "buttons": ["10", "20", "22字以内", "5", "三段式 场景 · 冲突 · 结果", "两段式 痛点切入 · 核心观点", "创作结果", "反常识悬念", "客服", "工作台", "延续写法 自然连贯 · 一气呵成", "我的收藏", "我的草稿", "排版与发布", "搜索工具 ⌘K", "数字干货感", "文章优化", "灵感与创作", "生成标题", "管理风格", "适合公众号", "选用风格 / 提示词", "配置个人模型"], "labels": ["01 主题或参考标题", "02 补充要求 选填", "03 标题段式风格", "生成数量"], "fields": [{"tag": "textarea", "type": "textarea", "placeholder": "输入主题、关键词、核心观点或参考爆款标题…", "maxLength": 3000}, {"tag": "input", "type": "text", "placeholder": "例如：适合公众号，不超过 20 字，语气克制有共鸣", "maxLength": 500}, {"tag": "input", "type": "number", "placeholder": "", "maxLength": null}], "apiRefs": ["GET https://api.ai-or.com/c/site/open/info", "GET https://api.ai-or.com/cm/workbench/promotion/open/media-rewards", "GET https://api.ai-or.com/cm/media/membership/open/overview", "GET https://api.ai-or.com/c/auth/user-info"]}, {"id": "viral-creator", "name": "爆款复刻", "portal": "media", "route": "https://lyu.ai-or.com/media-workbench/viral-creator", "summary": "从公开文章提取风格骨架并迁移到新主题。", "migrationStatus": "backlog", "buttons": ["1200 字", "1800 字", "2500 字", "500 字", "800 字", "公众号长文", "客服", "小红书笔记感", "工作台", "开始复刻创作", "我的草稿", "拆解风格与骨架", "排版与发布", "搜索工具 ⌘K", "文章优化", "灵感与创作", "真实故事共鸣", "管理风格", "职场深度干货", "读取链接正文", "选用风格 / 提示词", "配置个人模型"], "labels": ["01 导入爆款样本 读取链接或直接粘贴正文", "02 设定新创作主题", "03 目标篇幅与篇数", "参考正文", "生成篇数 1 篇 2 篇 3 篇", "补充要求 选填", "风格拆解 可微调"], "fields": [{"tag": "input", "type": "text", "placeholder": "粘贴公众号或公开文章链接…", "maxLength": null}, {"tag": "textarea", "type": "textarea", "placeholder": "也可直接粘贴爆款文章正文…", "maxLength": 12000}, {"tag": "textarea", "type": "textarea", "placeholder": "点击左侧「拆解风格与骨架」，提取叙事节奏与句式特点…", "maxLength": 4000}, {"tag": "input", "type": "text", "placeholder": "输入你想迁移复刻的新主题或核心观点…", "maxLength": 500}, {"tag": "input", "type": "text", "placeholder": "例如：面向年轻读者，替换全部案例，保持自然口语", "maxLength": 2000}, {"tag": "select", "type": "select-one", "placeholder": "", "maxLength": null, "options": ["1 篇", "2 篇", "3 篇"]}], "apiRefs": ["GET https://api.ai-or.com/c/site/open/info", "GET https://api.ai-or.com/cm/workbench/promotion/open/media-rewards", "GET https://api.ai-or.com/cm/media/membership/open/overview"]}, {"id": "wechat", "name": "公众号运营", "portal": "media", "route": "https://lyu.ai-or.com/media-workbench/wechat", "summary": "公众号草稿、图片素材、封面与预览。", "migrationStatus": "backlog", "buttons": ["从素材库选择", "公众号账号", "分段编辑", "图文封面 待选择", "图片素材", "客服", "导入草稿", "工作台", "我的草稿", "排版与发布", "插入图片", "搜索工具 ⌘K", "效果预览", "文章优化", "文章标题 待填写", "正在读取公众号", "正文与图片 待填写", "段落", "源码", "灵感与创作", "目标公众号 读取中…", "继续写一段，或拖入图片", "草稿", "配置个人模型"], "labels": ["0 / 64", "连接公众号后上传封面 JPG、PNG · 最大 2 MB · 建议比例 2.35∶1"], "fields": [{"tag": "textarea", "type": "textarea", "placeholder": "填写文章标题", "maxLength": 64}, {"tag": "input", "type": "file", "placeholder": "", "maxLength": null}, {"tag": "textarea", "type": "textarea", "placeholder": "输入正文，也可将图片拖到段落之间", "maxLength": null}, {"tag": "input", "type": "text", "placeholder": "选填，显示在标题下方", "maxLength": 20}, {"tag": "textarea", "type": "textarea", "placeholder": "留空则由正文自动截取", "maxLength": 120}, {"tag": "input", "type": "text", "placeholder": "https://", "maxLength": 512}], "apiRefs": ["GET https://api.ai-or.com/c/site/open/info", "GET https://api.ai-or.com/cm/workbench/promotion/open/media-rewards", "GET https://api.ai-or.com/c/auth/user-info", "GET https://api.ai-or.com/cm/media/membership/open/overview"]}], "apiCatalog": [{"method": "GET", "url": "https://api.ai-or.com/c/site/open/info", "dataClass": "public-config", "confidence": "confirmed", "evidence": ["browser-network-capture", "javascript-bundle"], "requestKeys": [], "responseKeys": ["code", "data", "msg", "success"], "moduleIds": ["article-creator", "assignment", "cards", "compose", "content-review", "content-rewrite", "detect", "diagrams", "english", "history", "hot-list", "human-rewrite", "layout", "media-detection", "media-format", "media-home", "membership", "models", "ppt", "pricing", "prompts", "proposal", "reference-creator", "revision", "rewrite", "style-workshop", "thesis", "title-creator", "turnitin", "turnitin-forensics", "viral-creator", "wechat", "workbench-home"]}, {"method": "GET", "url": "https://api.ai-or.com/c/config/open/academic-promotion-rewards", "dataClass": "account-or-payment", "confidence": "confirmed", "evidence": ["browser-network-capture", "javascript-bundle"], "requestKeys": [], "responseKeys": ["code", "data", "msg", "success"], "moduleIds": ["assignment", "cards", "detect", "diagrams", "english", "history", "layout", "ppt", "pricing", "proposal", "revision", "rewrite", "thesis", "turnitin", "turnitin-forensics", "workbench-home"]}, {"method": "GET?", "url": "https://api.ai-or.com/open/info", "dataClass": "public-config", "confidence": "inferred", "evidence": ["browser-performance-resource"], "requestKeys": [], "responseKeys": [], "moduleIds": ["workbench-home"]}, {"method": "GET?", "url": "https://api.ai-or.com/open/academic-promotion-rewards", "dataClass": "account-or-payment", "confidence": "inferred", "evidence": ["browser-performance-resource"], "requestKeys": [], "responseKeys": [], "moduleIds": ["workbench-home"]}, {"method": "GET", "url": "https://api.ai-or.com/cm/workbench/creative-points/open/rules", "dataClass": "public-config", "confidence": "confirmed", "evidence": ["browser-network-capture"], "requestKeys": [], "responseKeys": ["code", "data", "msg", "success"], "moduleIds": ["assignment", "detect", "diagrams", "english", "layout", "ppt", "pricing", "revision", "rewrite", "thesis"]}, {"method": "GET", "url": "https://api.ai-or.com/c/auth/user-info", "dataClass": "account-or-payment", "confidence": "confirmed", "evidence": ["browser-network-capture", "javascript-bundle"], "requestKeys": [], "responseKeys": ["code", "data", "msg", "success"], "moduleIds": ["article-creator", "assignment", "compose", "content-rewrite", "detect", "english", "hot-list", "human-rewrite", "legacy-pricing", "media-detection", "media-format", "media-home", "membership", "prompts", "revision", "rewrite", "title-creator", "wechat"]}, {"method": "GET?", "url": "https://api.ai-or.com/user-info", "dataClass": "user-specific", "confidence": "inferred", "evidence": ["browser-performance-resource"], "requestKeys": [], "responseKeys": [], "moduleIds": ["rewrite"]}, {"method": "GET?", "url": "https://api.ai-or.com/creative-points/open/rules", "dataClass": "public-config", "confidence": "inferred", "evidence": ["browser-performance-resource"], "requestKeys": [], "responseKeys": [], "moduleIds": ["rewrite"]}, {"method": "GET?", "url": "https://api.ai-or.com/open/logo/1080221830486163456", "dataClass": "other", "confidence": "inferred", "evidence": ["browser-performance-resource"], "requestKeys": [], "responseKeys": [], "moduleIds": ["rewrite"]}, {"method": "GET", "url": "https://api.ai-or.com/cm/workbench/academic-coins/open/offers", "dataClass": "other", "confidence": "confirmed", "evidence": ["browser-network-capture"], "requestKeys": [], "responseKeys": ["code", "data", "msg", "success"], "moduleIds": ["pricing"]}, {"method": "GET?", "url": "https://api.ai-or.com/academic-coins/open/offers", "dataClass": "other", "confidence": "inferred", "evidence": ["browser-performance-resource"], "requestKeys": [], "responseKeys": [], "moduleIds": ["pricing"]}, {"method": "GET", "url": "https://api.ai-or.com/m/site/open/info", "dataClass": "public-config", "confidence": "confirmed", "evidence": ["browser-network-capture", "javascript-bundle"], "requestKeys": [], "responseKeys": ["code", "data", "msg", "success"], "moduleIds": ["legacy-pricing", "legacy-rewrite"]}, {"method": "GET", "url": "https://api.ai-or.com/c/work-mode/open/website-rewrite-tree", "dataClass": "public-config", "confidence": "confirmed", "evidence": ["browser-network-capture", "javascript-bundle"], "requestKeys": [], "responseKeys": ["code", "data", "msg", "success"], "moduleIds": ["legacy-rewrite"]}, {"method": "GET", "url": "https://api.ai-or.com/m/rewrite/task/running", "dataClass": "task-api", "confidence": "confirmed", "evidence": ["browser-network-capture", "javascript-bundle"], "requestKeys": [], "responseKeys": ["code", "msg", "success"], "moduleIds": ["legacy-pricing", "legacy-rewrite"]}, {"method": "GET", "url": "https://api.ai-or.com/m/notice/read-ids", "dataClass": "other", "confidence": "confirmed", "evidence": ["browser-network-capture", "javascript-bundle"], "requestKeys": [], "responseKeys": ["code", "data", "msg", "success"], "moduleIds": ["legacy-pricing", "legacy-rewrite"]}, {"method": "GET", "url": "https://api.ai-or.com/m/notice/open/list", "dataClass": "public-config", "confidence": "confirmed", "evidence": ["browser-network-capture", "javascript-bundle"], "requestKeys": [], "responseKeys": ["code", "data", "msg", "success"], "moduleIds": ["legacy-pricing", "legacy-rewrite"]}, {"method": "GET?", "url": "https://api.ai-or.com/open/website-rewrite-tree", "dataClass": "public-config", "confidence": "inferred", "evidence": ["browser-performance-resource"], "requestKeys": [], "responseKeys": [], "moduleIds": ["legacy-rewrite"]}, {"method": "GET?", "url": "https://api.ai-or.com/task/running", "dataClass": "other", "confidence": "inferred", "evidence": ["browser-performance-resource"], "requestKeys": [], "responseKeys": [], "moduleIds": ["legacy-rewrite"]}, {"method": "GET?", "url": "https://api.ai-or.com/open/preview/1080221830486163456", "dataClass": "other", "confidence": "inferred", "evidence": ["browser-performance-resource"], "requestKeys": [], "responseKeys": [], "moduleIds": ["legacy-rewrite"]}, {"method": "GET?", "url": "https://api.ai-or.com/open/download/1107630839757275136", "dataClass": "other", "confidence": "inferred", "evidence": ["browser-performance-resource"], "requestKeys": [], "responseKeys": [], "moduleIds": ["legacy-rewrite"]}, {"method": "GET?", "url": "https://api.ai-or.com/read-ids", "dataClass": "other", "confidence": "inferred", "evidence": ["browser-performance-resource"], "requestKeys": [], "responseKeys": [], "moduleIds": ["legacy-rewrite"]}, {"method": "GET?", "url": "https://api.ai-or.com/open/list", "dataClass": "public-config", "confidence": "inferred", "evidence": ["browser-performance-resource"], "requestKeys": [], "responseKeys": [], "moduleIds": ["legacy-rewrite"]}, {"method": "GET", "url": "https://api.ai-or.com/c/config/open/faq", "dataClass": "other", "confidence": "confirmed", "evidence": ["browser-network-capture", "javascript-bundle"], "requestKeys": [], "responseKeys": ["code", "data", "msg", "success"], "moduleIds": ["legacy-pricing"]}, {"method": "GET", "url": "https://api.ai-or.com/c/subscription-shop/open/info?<query>", "dataClass": "public-config", "confidence": "confirmed", "evidence": ["browser-network-capture", "javascript-bundle"], "requestKeys": [], "responseKeys": ["code", "msg", "success"], "moduleIds": ["legacy-pricing"]}, {"method": "GET", "url": "https://api.ai-or.com/m/product/open/list", "dataClass": "public-config", "confidence": "confirmed", "evidence": ["browser-network-capture", "javascript-bundle"], "requestKeys": [], "responseKeys": ["code", "data", "msg", "success"], "moduleIds": ["legacy-pricing"]}, {"method": "GET?", "url": "https://api.ai-or.com/open/faq", "dataClass": "other", "confidence": "inferred", "evidence": ["browser-performance-resource"], "requestKeys": [], "responseKeys": [], "moduleIds": ["legacy-pricing"]}, {"method": "GET", "url": "https://api.ai-or.com/cm/workbench/promotion/open/media-rewards", "dataClass": "account-or-payment", "confidence": "confirmed", "evidence": ["browser-network-capture"], "requestKeys": [], "responseKeys": ["code", "data", "msg", "success"], "moduleIds": ["article-creator", "compose", "content-review", "content-rewrite", "hot-list", "human-rewrite", "media-detection", "media-format", "media-home", "membership", "models", "prompts", "reference-creator", "style-workshop", "title-creator", "viral-creator", "wechat"]}, {"method": "GET", "url": "https://api.ai-or.com/cm/media/membership/open/overview", "dataClass": "public-config", "confidence": "confirmed", "evidence": ["browser-network-capture"], "requestKeys": [], "responseKeys": [], "moduleIds": ["article-creator", "compose", "content-review", "content-rewrite", "hot-list", "human-rewrite", "media-detection", "media-format", "media-home", "membership", "models", "prompts", "reference-creator", "style-workshop", "title-creator", "viral-creator", "wechat"]}, {"method": "GET?", "url": "https://api.ai-or.com/promotion/open/media-rewards", "dataClass": "account-or-payment", "confidence": "inferred", "evidence": ["browser-performance-resource"], "requestKeys": [], "responseKeys": [], "moduleIds": ["media-home"]}, {"method": "GET?", "url": "https://api.ai-or.com/membership/open/overview", "dataClass": "public-config", "confidence": "inferred", "evidence": ["browser-performance-resource"], "requestKeys": [], "responseKeys": [], "moduleIds": ["media-home"]}, {"method": "GET", "url": "https://api.ai-or.com/cm/media/format/open/styles/previews", "dataClass": "public-config", "confidence": "confirmed", "evidence": ["browser-network-capture"], "requestKeys": [], "responseKeys": ["code", "data", "msg", "success"], "moduleIds": ["media-format"]}, {"method": "GET", "url": "https://api.ai-or.com/cm/media/format/open/styles", "dataClass": "public-config", "confidence": "confirmed", "evidence": ["browser-network-capture"], "requestKeys": [], "responseKeys": ["code", "data", "msg", "success"], "moduleIds": ["media-format"]}, {"method": "GET?", "url": "https://api.ai-or.com/format/open/styles", "dataClass": "public-config", "confidence": "inferred", "evidence": ["browser-performance-resource"], "requestKeys": [], "responseKeys": [], "moduleIds": ["media-format"]}, {"method": "GET?", "url": "https://api.ai-or.com/format/open/styles/previews", "dataClass": "public-config", "confidence": "inferred", "evidence": ["browser-performance-resource"], "requestKeys": [], "responseKeys": [], "moduleIds": ["media-format"]}, {"method": "GET", "url": "https://api.ai-or.com/c/media/open/list?<query>", "dataClass": "public-config", "confidence": "confirmed", "evidence": ["browser-network-capture", "javascript-bundle"], "requestKeys": [], "responseKeys": ["code", "data", "msg", "success"], "moduleIds": ["hot-list"]}, {"method": "GET", "url": "https://api.ai-or.com/cm/media/human-rewrite/automatic/capability", "dataClass": "public-config", "confidence": "confirmed", "evidence": ["browser-network-capture"], "requestKeys": [], "responseKeys": ["code", "data", "msg", "success"], "moduleIds": ["human-rewrite"]}, {"method": "GET?", "url": "https://api.ai-or.com/human-rewrite/automatic/capability", "dataClass": "public-config", "confidence": "inferred", "evidence": ["browser-performance-resource"], "requestKeys": [], "responseKeys": [], "moduleIds": ["human-rewrite"]}, {"method": "UNKNOWN", "url": "/c/UvNmNuqqPfIZAAAAAAAAYFerqy6KmjezH/v1ktpoVZBr/PgCeMN7yl8AAAAAAACApmJLHW5jUVQWNDSP", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/c/auth/bind-referrer", "dataClass": "account-or-payment", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/c/auth/logout", "dataClass": "account-or-payment", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/c/auth/mail-bind", "dataClass": "account-or-payment", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/c/auth/transfer-ticket", "dataClass": "account-or-payment", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/c/auth/transfer-token", "dataClass": "account-or-payment", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/c/auth/username-change", "dataClass": "account-or-payment", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/c/config/open/commission-rules", "dataClass": "account-or-payment", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/c/config/open/privacy-policy", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/c/config/open/promotion-rewards", "dataClass": "account-or-payment", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/c/config/open/system", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/c/config/open/user-agreement", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/c/config/open/withdraw-fee-rate", "dataClass": "account-or-payment", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/c/config/open/workbench-commission-rules", "dataClass": "account-or-payment", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/c/config/open/workbench-withdraw-fee-rate", "dataClass": "account-or-payment", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/c/email/mail-bind", "dataClass": "account-or-payment", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/c/email/username-change", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/c/file", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/c/file/open/download/", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/c/file/open/logo/", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/c/file/upload", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/c/media/open/cover", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/c/product/order/status/", "dataClass": "account-or-payment", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/c/product/payment-methods", "dataClass": "account-or-payment", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/c/product/pre-pay/", "dataClass": "account-or-payment", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/c/subscription-shop/open/go", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/c/wechat/login", "dataClass": "account-or-payment", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/c/wechat/pre-login", "dataClass": "account-or-payment", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/c/wechat/site", "dataClass": "account-or-payment", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/academic-assignment/", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/academic-assignment/reference-queries", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/academic-assignment/references/format", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/academic-assignment/references/raw", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/academic-assignment/references/ror", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/academic-assignment/tasks", "dataClass": "task-api", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/aigc-detect/", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/aigc-detect/5090", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/aigc-detect/page", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/chat-workbench/message", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/conversation-chart/excel", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/history/workflow/", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/history/workflow/page", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/history/workflow/zhuque-direct/", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/history/workflow/zhuque-direct/page", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/articles/compose-drafts", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/articles/drafts", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/articles/drafts/", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/articles/plan", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/articles/stream", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/compose/events", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/content/analyze", "dataClass": "task-api", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/content/check", "dataClass": "task-api", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/content/split", "dataClass": "task-api", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/content/write", "dataClass": "task-api", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/conversation", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/detection", "dataClass": "task-api", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/detection/", "dataClass": "task-api", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/detection/history", "dataClass": "task-api", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/detection/report/", "dataClass": "task-api", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/format/export", "dataClass": "task-api", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/format/illustrate", "dataClass": "task-api", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/format/import", "dataClass": "task-api", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/format/open/render", "dataClass": "task-api", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/format/open/styles", "dataClass": "public-config", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/format/open/styles/previews", "dataClass": "public-config", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/format/preference", "dataClass": "task-api", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/human-rewrite", "dataClass": "task-api", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/human-rewrite/automatic/capability", "dataClass": "public-config", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/human-rewrite/automatic/outcomes", "dataClass": "task-api", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/human-rewrite/automatic/readiness", "dataClass": "task-api", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/human-rewrite/detect", "dataClass": "task-api", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/human-rewrite/tasks", "dataClass": "task-api", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/human-rewrite/tasks/", "dataClass": "task-api", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/membership/open/overview", "dataClass": "public-config", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/membership/orders", "dataClass": "account-or-payment", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/membership/overview", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/models", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/models/balance", "dataClass": "user-specific", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/models/key", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/models/mode", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/models/test", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/prompts", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/prompts/", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/reference/write", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/review/check", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/review/fix", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/review/lessons", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/review/lessons/", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/review/precheck", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/review/retry", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/review/verify", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/styles", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/styles/", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/styles/adjust", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/styles/extract", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/titles/saved", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/titles/saved/", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/titles/stream", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/viral/analyze", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/viral/compare", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/viral/fetch", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/viral/titles", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/viral/write", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/wechat/accounts", "dataClass": "account-or-payment", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/wechat/accounts/", "dataClass": "account-or-payment", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/wechat/authorization", "dataClass": "account-or-payment", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/zhuque", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/zhuque/detect", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/media/zhuque/key", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/myself/avatar", "dataClass": "user-specific", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/myself/char/page", "dataClass": "user-specific", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/myself/profile", "dataClass": "user-specific", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/notice/read/", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/order/", "dataClass": "account-or-payment", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/order/page", "dataClass": "account-or-payment", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/paper-diagram/capabilities", "dataClass": "task-api", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/paper-diagram/generate", "dataClass": "task-api", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/paper-diagram/history", "dataClass": "task-api", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/paper-diagram/history/", "dataClass": "task-api", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/paper-diagram/optimize", "dataClass": "task-api", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/product/card/batch/", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/product/card/my-batch/page", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}, {"method": "UNKNOWN", "url": "/m/product/card/my/page", "dataClass": "other", "confidence": "inferred", "evidence": ["javascript-bundle"], "requestKeys": [], "responseKeys": [], "moduleIds": []}], "pricing": {"source": "https://api.ai-or.com/cm/workbench/creative-points/open/rules", "observedAt": "2026-12-15", "note": "价格为当时登录会话观察到的公开规则快照，可能调整；PaperOS 仅用作本地用量估算参考。", "enabled": true, "rates": [{"tool": "REWRITE", "points": 10, "perCharacters": 1000}, {"tool": "DETECT", "points": 6, "perCharacters": 1000}, {"tool": "ENGLISH", "points": 20, "perCharacters": 1000}, {"tool": "DIAGRAM", "points": 29, "perCharacters": 0}, {"tool": "LARGE_DIAGRAM", "points": 49, "perCharacters": 0}, {"tool": "PROPOSAL", "points": 159, "perCharacters": 0}, {"tool": "ARTICLE", "points": 159, "perCharacters": 0}, {"tool": "THESIS", "points": 399, "perCharacters": 0}, {"tool": "PPT", "points": 159, "perCharacters": 0}, {"tool": "PPT_SPEECH", "points": 39, "perCharacters": 0}, {"tool": "PPT_QA", "points": 29, "perCharacters": 0}, {"tool": "FORMAT", "points": 99, "perCharacters": 0}, {"tool": "PAPER_AUDIT", "points": 49, "perCharacters": 0}, {"tool": "PAPER_REVISION", "points": 199, "perCharacters": 0}, {"tool": "PAPER_REVISION_FORMAT", "points": 59, "perCharacters": 0}], "limits": {"pptIncludedPages": 15, "pptExtraPage": 10, "pptSpeechPoints": 39, "pptQaPoints": 29, "formatMaxCharacters": 30000, "rewriteMaxCharacters": 20000, "rewriteMinCharacters": 50, "detectMaxCharacters": 50000, "englishMaxCharacters": 20000}, "rechargePlansObserved": [{"name": "轻试水包", "amountFen": 1465, "coins": 75}, {"name": "单篇过检", "amountFen": 2880, "coins": 160}, {"name": "多轮稳过", "amountFen": 5680, "coins": 330}, {"name": "毕业全套", "amountFen": 9880, "coins": 620}, {"name": "硕士精修", "amountFen": 18800, "coins": 1280}], "mediaMembershipObserved": [{"planCode": "FREE", "planName": "免费版", "dailyQuotaChars": 1500, "singleLimit": 500}, {"planCode": "CREATOR_LITE", "planName": "轻量创作者", "monthlyFen": 1880, "dailyQuotaChars": 3000, "singleLimit": 3000}, {"planCode": "CREATOR_PRO", "planName": "专业矩阵", "monthlyFen": 5890, "dailyQuotaChars": 20000, "singleLimit": 12000}]}, "rules": {"rewrite": {"modes": ["段落精修", "整篇文档"], "minChars": 50, "maxChars": 20000, "fileFormats": [".docx", ".doc", ".txt", ".md"], "maxFileMB": 20, "outputModes": ["审阅高亮", "纯净全文"], "actions": ["双栏对照", "局部还原", "批注 Word 导出"]}, "detect": {"modes": ["文本粘贴", "文档检测"], "maxChars": 50000}, "english": {"modes": ["段落精修", "整篇文档"], "maxChars": 20000}, "revision": {"modes": ["不联动，仅改文字，完全不碰原稿目录与版式"], "actions": ["文档批注", "补充建议", "预览效果", "逐条对比", "质检与下载", "导出"]}, "assignment": {"lengths": [800, 1000, 1200, 1500, 2000, 3000], "yearWindows": ["近五年", "近十年"], "templateModes": ["无模板", "格式模板", "全文模板"], "extraFields": ["主要任务", "调研实验", "交付成果", "学校格式规范", "进度周次或起止日期", "GB/T 7714 题录"]}, "proposal": {"lengths": [2000, 3000, 4000, 5000, 6000, 8000], "yearWindows": ["近五年", "近十年"], "literatureCounts": [15, 20, 24, 30, 40], "templateModes": ["无模板", "格式模板", "全文模板"], "extraFields": ["必引文献 1~3 篇", "研究方法", "核心问题", "学校要求"]}, "articleCreator": {"stylesObserved": ["公众号深度长文", "亲切故事共鸣", "结构化干货清单", "观点犀利克制"], "lengths": [500, 800, 1200, 1800, 2500], "variantsPerTitle": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "parallelCount": [1, 2, 3], "options": ["为每篇规划差异角度", "联网检索实时资料"]}, "referenceCreator": {"stylesObserved": ["客观深度综述", "通俗科普解读", "独到观点评论", "公众号叙事感"], "lengths": [500, 800, 1200, 1800, 2500]}, "titleCreator": {"options": ["适合公众号", "22字以内", "反常识悬念", "数字干货感", "延续写法", "两段式", "三段式"], "counts": [5, 10, 20]}, "styleWorkshop": {"sampleInputs": 2, "sampleMaxChars": 4000, "lengths": [500, 800, 1200, 1800, 2500], "variants": [1, 2, 3]}, "viralCreator": {"stylePresets": ["公众号长文", "小红书笔记感", "职场深度干货", "真实故事共鸣"], "sourceMaxChars": 12000, "lengths": [500, 800, 1200, 1800, 2500], "variants": [1, 2, 3]}, "diagrams": {"api": ["/m/paper-diagram/capabilities", "/m/paper-diagram/history"]}, "ppt": {"includedPages": 15, "extraPagePoints": 10, "speechPoints": 39, "qaPoints": 29}}, "backlog": [{"id": "turnitin", "name": "Turnitin 文档检测", "route": "https://lyu.ai-or.com/chat-workbench/turnitin", "reason": "本次 3.1 暂不迁移或涉及费用/外部账号/未授权素材，保留接口与界面备查"}, {"id": "turnitin-forensics", "name": "Turnitin 报告核验", "route": "https://lyu.ai-or.com/chat-workbench/turnitin-forensics", "reason": "本次 3.1 暂不迁移或涉及费用/外部账号/未授权素材，保留接口与界面备查"}, {"id": "cards", "name": "卡密 / 口令", "route": "https://lyu.ai-or.com/chat-workbench/cards", "reason": "本次 3.1 暂不迁移或涉及费用/外部账号/未授权素材，保留接口与界面备查"}, {"id": "hot-list", "name": "今日热榜", "route": "https://lyu.ai-or.com/media-workbench/hot-list", "reason": "本次 3.1 暂不迁移或涉及费用/外部账号/未授权素材，保留接口与界面备查"}, {"id": "viral-creator", "name": "爆款复刻", "route": "https://lyu.ai-or.com/media-workbench/viral-creator", "reason": "本次 3.1 暂不迁移或涉及费用/外部账号/未授权素材，保留接口与界面备查"}, {"id": "wechat", "name": "公众号运营", "route": "https://lyu.ai-or.com/media-workbench/wechat", "reason": "本次 3.1 暂不迁移或涉及费用/外部账号/未授权素材，保留接口与界面备查"}, {"id": "payment-and-credit", "name": "创作点充值/订单/邀请返现", "reason": "PaperOS 仅做本地用量估算，不接入支付与返现接口"}, {"id": "private-model-keys", "name": "个人模型密钥配置", "reason": "保留模型选择参考，密钥由 Cindy 安全托管，不迁移目标站点的密钥存储"}, {"id": "task-post-endpoints", "name": "任务提交与流式结果接口", "reason": "接口路径已静态记录，未调用付费任务；需要时按功能逐项重构"}], "featureMatrix": [{"module": "工作台首页", "id": "workbench-home", "route": "https://lyu.ai-or.com/chat-workbench", "status": "migrated", "reason": "展示立项与初稿、核心精修、图表与定稿等分组入口、额度余额与最近处理。", "apiCount": 2}, {"module": "处理记录", "id": "history", "route": "https://lyu.ai-or.com/chat-workbench/history", "status": "reference", "reason": "查看历史任务与处理入口。", "apiCount": 2}, {"module": "降 AI 率 / 降重", "id": "rewrite", "route": "https://lyu.ai-or.com/chat-workbench/tools?type=rewrite", "status": "migrated", "reason": "段落精修与整篇文档；20,000 字限制；Word 导入；审阅高亮、纯净全文与双栏对照。", "apiCount": 4}, {"module": "AI 内容检测", "id": "detect", "route": "https://lyu.ai-or.com/chat-workbench/tools?type=detect", "status": "migrated", "reason": "粘贴文本或导入文档，最大 50,000 字，支持样例与检测结果。", "apiCount": 4}, {"module": "英文降低 AI 率", "id": "english", "route": "https://lyu.ai-or.com/chat-workbench/tools?type=english", "status": "migrated", "reason": "英文段落或整篇文档精修，最大 20,000 字符，与中文精修共用对照界面。", "apiCount": 4}, {"module": "Turnitin 文档检测", "id": "turnitin", "route": "https://lyu.ai-or.com/chat-workbench/turnitin", "status": "backlog", "reason": "上传文档并跳转到付费检测流程，页面显示 24.50 元。", "apiCount": 2}, {"module": "Turnitin 报告核验", "id": "turnitin-forensics", "route": "https://lyu.ai-or.com/chat-workbench/turnitin-forensics", "status": "backlog", "reason": "上传检测报告进行核验分析。", "apiCount": 2}, {"module": "一键质检修复", "id": "revision", "route": "https://lyu.ai-or.com/chat-workbench/revision", "status": "migrated", "reason": "文档批注、补充建议、逐条对比、修改方案与质检下载；可选择不联动版式，只改文字。", "apiCount": 4}, {"module": "开题报告", "id": "proposal", "route": "https://lyu.ai-or.com/chat-workbench/proposal", "status": "migrated", "reason": "模板模式、题目、篇幅 2,000–8,000 字、年份范围、文献数量、必引文献、研究方法、核心问题与学校要求。", "apiCount": 2}, {"module": "任务书", "id": "assignment", "route": "https://lyu.ai-or.com/chat-workbench/assignment", "status": "migrated", "reason": "模板模式、题目、篇幅 800–3,000 字、检索方式、主要任务、调研实验、交付成果、进度与题录。", "apiCount": 4}, {"module": "毕业论文", "id": "thesis", "route": "https://lyu.ai-or.com/chat-workbench/thesis", "status": "migrated", "reason": "分阶段生成、封面与摘要、三线表与黑白图、题录与随包归档。", "apiCount": 3}, {"module": "论文图表", "id": "diagrams", "route": "https://lyu.ai-or.com/chat-workbench/diagrams", "status": "migrated", "reason": "科研图表生成与历史记录，结合能力接口选择图表类型。", "apiCount": 3}, {"module": "论文排版", "id": "layout", "route": "https://lyu.ai-or.com/chat-workbench/format", "status": "migrated", "reason": "调用 Word 排版任务接口并查看历史。", "apiCount": 3}, {"module": "答辩 PPT", "id": "ppt", "route": "https://lyu.ai-or.com/chat-workbench/ppt", "status": "migrated", "reason": "生成答辩 PPT、讲稿和问答，支持任务历史。", "apiCount": 3}, {"module": "创作点价格", "id": "pricing", "route": "https://lyu.ai-or.com/chat-workbench/pricing", "status": "migrated", "reason": "创作点、字符套餐、会员方案与使用建议。", "apiCount": 4}, {"module": "卡密 / 口令", "id": "cards", "route": "https://lyu.ai-or.com/chat-workbench/cards", "status": "backlog", "reason": "卡密兑换入口。", "apiCount": 2}, {"module": "舟吾净文 1.0", "id": "legacy-rewrite", "route": "https://lyu.ai-or.com/ai-reduce", "status": "reference", "reason": "旧版降重页面，包含任务运行与改写入口。", "apiCount": 5}, {"module": "旧版价格页", "id": "legacy-pricing", "route": "https://lyu.ai-or.com/pricing", "status": "reference", "reason": "旧版字符套餐与会员方案。", "apiCount": 8}, {"module": "阿灵创作首页", "id": "media-home", "route": "https://lyu.ai-or.com/media-workbench", "status": "reference", "reason": "自媒体创作工具导航、额度与会员入口。", "apiCount": 4}, {"module": "文章创作", "id": "article-creator", "route": "https://lyu.ai-or.com/media-workbench/article-creator", "status": "migrated", "reason": "多标题批量创作、通用要求、风格、500–2500 字、每标题多篇、并发生成、差异角度与联网检索。", "apiCount": 4}, {"module": "一键成稿", "id": "compose", "route": "https://lyu.ai-or.com/media-workbench/compose", "status": "reference", "reason": "组合素材生成文章。", "apiCount": 4}, {"module": "内容质量检测", "id": "content-review", "route": "https://lyu.ai-or.com/media-workbench/content-review", "status": "migrated", "reason": "文章质量分析与优化建议。", "apiCount": 3}, {"module": "内容改写", "id": "content-rewrite", "route": "https://lyu.ai-or.com/media-workbench/content-rewrite", "status": "reference", "reason": "自媒体文本改写与优化。", "apiCount": 4}, {"module": "精美排版", "id": "media-format", "route": "https://lyu.ai-or.com/media-workbench/format", "status": "reference", "reason": "公众号排版样式、预览、导出与导入。", "apiCount": 6}, {"module": "今日热榜", "id": "hot-list", "route": "https://lyu.ai-or.com/media-workbench/hot-list", "status": "backlog", "reason": "微博等平台热榜数据，用于选题。", "apiCount": 5}, {"module": "真人改写", "id": "human-rewrite", "route": "https://lyu.ai-or.com/media-workbench/human-rewrite", "status": "reference", "reason": "人物化、去 AI 味改写，支持自动能力查询。", "apiCount": 5}, {"module": "AI 率检测", "id": "media-detection", "route": "https://lyu.ai-or.com/media-workbench/media-detection", "status": "migrated", "reason": "自媒体正文检测，最大 50,000 字，支持导入、样例与下载报告。", "apiCount": 4}, {"module": "会员套餐", "id": "membership", "route": "https://lyu.ai-or.com/media-workbench/membership", "status": "reference", "reason": "创作者会员方案与额度。", "apiCount": 4}, {"module": "模型配置", "id": "models", "route": "https://lyu.ai-or.com/media-workbench/models", "status": "reference", "reason": "配置个人模型与 API 密钥，支持多种模型供应商。", "apiCount": 3}, {"module": "提示词库", "id": "prompts", "route": "https://lyu.ai-or.com/media-workbench/prompts", "status": "reference", "reason": "管理个人提示词与风格。", "apiCount": 4}, {"module": "参考创作", "id": "reference-creator", "route": "https://lyu.ai-or.com/media-workbench/reference-creator", "status": "reference", "reason": "按参考素材与风格（客观综述、科普、观点评论、叙事）生成文章。", "apiCount": 3}, {"module": "风格工坊", "id": "style-workshop", "route": "https://lyu.ai-or.com/media-workbench/style-workshop", "status": "reference", "reason": "粘贴两段样例，拆解写作风格并按主题创作。", "apiCount": 3}, {"module": "标题创作", "id": "title-creator", "route": "https://lyu.ai-or.com/media-workbench/title-creator", "status": "reference", "reason": "按平台、字数、悬念/数字/延续/两段/三段写法批量生成标题。", "apiCount": 4}, {"module": "爆款复刻", "id": "viral-creator", "route": "https://lyu.ai-or.com/media-workbench/viral-creator", "status": "backlog", "reason": "从公开文章提取风格骨架并迁移到新主题。", "apiCount": 3}, {"module": "公众号运营", "id": "wechat", "route": "https://lyu.ai-or.com/media-workbench/wechat", "status": "backlog", "reason": "公众号草稿、图片素材、封面与预览。", "apiCount": 4}], "algorithms": {"note": "前端可见逻辑与行为推断汇总；服务端隐藏提示词和模型参数无法从公开前端确认，相关条目标注为 inferred。", "rewrite": {"confidence": "observed-frontend", "modes": ["段落精修", "整篇文档"], "modeTree": ["中文/英文", "降AI（学术）", "降重（学术）", "强力降重（可降至0）", "温和降重（保留原意）"], "paragraphMinChars": 50, "paragraphMaxChars": 20000, "documentUploadSplitStrategy": 1, "requestFields": ["requestId", "expectedPoints", "text", "mode", "rewrite.inputText", "rewrite.workModeId"], "workflow": ["输入检查与字数统计", "提交任务并携带 requestId/expectedPoints", "轮询或等待任务状态", "读取结果并进入高亮/纯净全文对照", "导出或带入下游工具"], "protections": ["文献角标 [1][2]", "变量符号", "实验统计数值", "原版式 Word 结构（Word 导出路径）"], "serverPrompt": "未公开，无法确认具体提示词", "verifiedModes": {"zh-reduce-ai-cnki": {"workModeId": "1009", "expectedPoints": "1.41 for 141 non-space chars", "cost": "10/1000 chars", "observed": "preserved [1][2] and 35.5%, but altered formula signs in one run"}, "zh-dup-all": {"workModeId": "1101", "label": "温和降重（保留原意）", "cost": "10/1000 chars", "observed": "preserved formula in tested sample"}, "zh-dup-all_02": {"workModeId": "1091491956741111808", "label": "强力降重（可降至 0）", "cost": "10/1000 chars", "observed": "large rewrite, risk of semantic/formula drift"}}, "verifiedEndpoints": {"submit": "POST /cm/workbench/creative-points/rewrite/text", "poll": "GET /cm/workbench/creative-points/rewrite/requests/{requestId}", "documentParse": "POST /cm/rewrite/document/parse", "documentSubmit": "POST /cm/workbench/creative-points/rewrite/document", "documentPoll": "GET /cm/rewrite/task/{taskId}", "download": "GET /c/file/download/{fileId}?redirect=false"}, "verifiedResponseFields": ["taskId", "taskType", "status", "statusDesc", "progress", "outputText", "inputCharCount", "outputCharCount", "consumeCharCount", "creativePoints", "executeTime", "workflowLogId"]}, "taskbookProposal": {"confidence": "observed-frontend", "templateModes": ["无模板", "格式模板", "全文模板"], "educationDefaults": {"专科": {"words": 1000, "domesticRefs": 10, "foreignRefs": 2}, "本科": {"words": 1200, "domesticRefs": 15, "foreignRefs": 5}, "硕士": {"words": 2000, "domesticRefs": 20, "foreignRefs": 10}}, "extraFields": ["核心研究任务与技术指标", "调研实验与数据要求", "交付成果（论文/源码/报告）", "学校格式规范", "进度周次或起止日期", "GB/T 7714 题录"], "pipeline": ["解析 docx/pdf/txt/md 输入", "创建任务记录", "保存输入", "生成提纲", "逐章节生成 sections", "质量检查（issues 严重级）", "导出成稿"], "qualityGate": "sections 数量与 outline 对齐，且 quality.issues 不含 error 才视为可交付", "serverPrompt": "未公开，前端只发送结构化字段", "verifiedPipeline": ["reference-plan job", "reference raw search CNKI/OpenPeriodicalChi/Eng", "references/format GB/T 7714", "references/ror affiliation", "assignment job create/poll", "download job file"]}, "ppt": {"confidence": "observed-frontend", "kinds": {"proposal": "开题汇报 PPT：研究背景、国内外文献矩阵、研究目标、16:9 技术路线、甘特进度、参考文献", "defense": "论文答辩 PPT：研究问题与样本、模型/架构重绘、核心三线表与对比图、结论与局限"}, "levelDefaults": {"proposal": {"专科": {"pages": "8–10", "defaultPages": 8, "durationMin": 5}, "本科": {"pages": "10–12", "defaultPages": 10, "durationMin": 5}, "硕士": {"pages": "12–15", "defaultPages": 12, "durationMin": 8}}, "defense": {"专科": {"pages": "8–10", "defaultPages": 8, "durationMin": 5}, "本科": {"pages": "10–12", "defaultPages": 12, "durationMin": 8}, "硕士": {"pages": "15–20", "defaultPages": 15, "durationMin": 10}}}, "blueprintFocus": ["名校/高校主题封面", "文献矩阵或指标看板", "模型/系统架构矢量重绘", "三线表提纯与图表联动", "结论/局限/致谢收尾"], "delivery": ["可编辑 .pptx", "宋体 + Times New Roman", "可选逐页讲稿 Word", "可选评委问答预测 Word", "全套答辩包 zip"], "serverPrompt": "前端含结构化制作提示；服务端最终提示词未公开"}, "layout": {"confidence": "observed-frontend", "linkageModes": {"light": "保留原排版，只自动更新目录和页码", "deep": "改完后按学校规范重排字体、行距、页眉页脚", "none": "完全不碰目录与版式，只改文字"}, "mediaFormatPreviewParams": ["title", "text", "style", "fontSize", "lineHeight", "headingSize", "boldLead", "followStyle", "decorations"], "previewDebounceMs": 350, "formatMaxCharacters": 30000, "styleSelection": "样式包含编号、颜色和装饰标记；前端按颜色饱和度/色相分类为简约、暖色、冷色等筛选项", "academicFormat": "调用 word-format 任务，按学校模板和格式规则输出并保留历史"}, "revisionAndQuality": {"confidence": "observed-frontend", "modes": {"comments": "仅 Word 批注：只处理右侧批注，不改正文", "instructions": "仅粘贴建议：根据文字意见定位并修改", "audit_only": "AI 导师质检：不改正文，先输出审稿批注版 Word"}, "linkage": ["light", "deep", "none"], "reportSchema": {"checks": [{"id": "规则 ID", "group": "规则分组", "title": "检查项", "status": "状态", "reason": "原因", "quote": "原文片段", "suggestion": "修改建议"}], "failedRuleIds": [], "needsReview": true}, "handoff": "多条报告会拼接成上下文传给后续任务，并设置约 29,880 字符的拼接上限", "deliverables": ["质检批注版 docx", "纯净修改稿 docx", "修订留痕版 docx", "对照/回复清单", "成稿包 zip"], "verified": {"auditRequest": {"endpoint": "POST /cm/workbench/paper-revision/jobs", "payload": ["mode=audit_only", "stage=execute", "formatLinkage=none", "title", "sourceDocx{name,data}", "instructionsText", "resolvedChoices", "options{preserveOriginalComments,trackChangesAuthor,skipResolvedComments}"], "expectedPoints": 49}, "reportFields": ["skillVersion", "mode", "formatLinkage", "summary", "structureChanges", "items", "gates"], "gates": ["directive_closure", "ooxml_wellformed", "no_inline_mentor_note_residue", "protected_objects_conserved", "protected_zones_untouched", "reference_citation_conserved", "table_numbers_preserved", "numbering_and_crossref_consistent", "no_placeholder_or_slop", "word_count_budget", "style_coherence_and_anti_ai", "toc_pages_synced"], "artifacts": ["01_AI质检批注版.docx", "03_导师批注修改说明表.docx", "revision_report.json"], "runtime": {"completedSeconds": 54, "summary": "12 directives, 12 injected comments, 0 text edits; audit_only uses comments.xml/commentsExtended.xml"}}}, "humanizer": {"confidence": "observed-frontend + inferred", "clientEstimate": {"chars": "清洗后的字符数", "meaningful": "去空白和标点等后的有效字符数（前端函数定义）", "detectSegments": "ceil(chars / 10)", "riskSampleChars": "meaningful < 50 ? 0 : min(chars, 2000, max(50, ceil(0.3 * meaningful)))", "total": "chars + detectSegments + riskSampleChars"}, "taskLevels": {"auto": "level=5", "v3": "自定义 level", "media": "level=0, model=media"}, "polling": "任务轮询约每 3 秒；状态包括 QUEUED/RUNNING/DONE/UNKNOWN/FAILED/CANCELLED/NOT_FOUND", "failureBilling": "失败或取消提示不扣额度（页面文案）", "retryOnUnknown": "结果未知时提示先查历史记录，禁止无脑重复提交，避免重复扣费", "algorithmInference": "推测为：清洗文本 → 识别与保护引用/数字 → 分段或句子级 LLM 改写 → 检测/风险采样 → 再次定向改写或人工审阅；具体服务端提示词和模型参数不可见", "verified": {"directMode": {"request": {"level": 0, "model": "media"}, "result": "115 chars, 122 membership chars consumed, 19 revisions, -7 chars"}, "classicMode": {"ui": "5档", "request": {"level": 4}, "note": "1-5档映射为 level 0-4", "result": "133 chars, 122 membership chars consumed, 24 revisions, +11 chars"}, "statesObserved": ["QUEUED", "NOT_FOUND (transient)", "RUNNING", "DONE"], "responseFields": ["before", "outputText", "inputCharCount", "outputCharCount", "consumeChars", "trialDeductChars", "paidConsumeChars", "dailyTrialLimit", "membershipConsumeChars", "dailyTrialRemain", "trialUsed", "executeTime", "externalElapsedMs", "segments", "workflowLogId"]}}, "articleCreation": {"confidence": "observed-frontend", "streamEndpoint": "/m/media/articles/stream", "streamEvents": ["delta", "sources", "done", "error"], "payloadFields": ["title", "instructions", "targetLength", "variant", "research", "styleId", "systemPrompt"], "styles": ["公众号深度长文", "亲切故事共鸣", "结构化干货清单", "观点犀利克制"], "lengths": [500, 800, 1200, 1800, 2500], "variantsPerTitle": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "parallelCounts": [1, 2, 3], "options": ["为每篇规划差异角度", "联网检索实时资料"], "retryOnOverlap": "内容改写最多尝试 2 次；每次生成后调用 content/check，若 highSimilarity 或 longOverlap 则再试一次", "drafts": "流式完成后自动保存到草稿，并记录 sources 引用来源", "verified": {"endpoint": "POST /cm/media/articles/stream", "requestFields": ["title", "instructions", "targetLength", "variant", "research", "styleId?", "systemPrompt?"], "blockedWithoutPersonalKey": "NDJSON error: 请先在阿灵模型配置中绑定并启用个人 API 密钥", "planEndpoint": "POST /m/media/articles/plan", "planRequest": ["title", "instructions", "count"], "planValidation": "array length must equal count; each title<=100, angle<=120, unique title", "personalProviders": ["DEEPSEEK", "OPENAI", "GEMINI", "OPENAI_COMPAT", "ANTHROPIC", "ANTHROPIC_TOKEN"]}}, "frontendPatterns": {"confidence": "observed-frontend", "navigation": "左侧分组导航 + 页面内表单与预览；结果区支持对比模式/结果模式", "async": "提交后显示进度/骨架屏；轮询或 NDJSON 流式更新；超时后提示到历史记录确认，避免重复提交", "stateRecovery": "任务状态、requestId 与本地草稿/历史记录可恢复；未知状态不自动重发", "editor": "可编辑预览、逐段/逐句对比、复制全文、导出 Word/Markdown/图片", "settings": "模块化设置、模型配置、提示词库、风格模板与额度用量集中管理"}, "detection": {"confidence": "observed-live", "profiles": ["5090-cnki", "5090-vip", "5090-zhuque", "5090-turnitin"], "endpoint": "POST /cm/workbench/creative-points/detect", "requestFields": ["text", "mode", "requestId", "expectedPoints"], "cost": "6 points / 1000 non-space chars", "displayedPipeline": ["切分学术句段与段落结构", "提取语义统计特征与指纹", "比对大语言模型生成概率", "汇总分句风险与联动报告"], "responseFields": ["aiScore", "humanScore", "riskLevel", "summary", "reasons", "suspiciousSentences", "metrics", "sentenceCount", "paragraphCount", "sentenceScore", "rawScore", "finalScore", "snappedScore", "realAigcRate", "sentenceRisks", "paragraphScores", "model"], "modelsObserved": {"5090-cnki": "zh-cnki-roberta-330m-v3.5", "5090-zhuque": "zh-zhuque-ensemble-v7.1"}, "note": "模型名为接口响应元数据，实际服务端实现未公开；finalScore/snappedScore 与 sentenceScore 分离，不能把展示分数直接等同于单一模型原始输出。", "frontendThresholds": {"scoreValidity": "0-100 only", "riskLevelByScore": {"low": "<20", "medium": "20-50", "high": ">50"}, "fallbackByScore": {"low": "<50", "medium": "50-64.99", "high": ">=65"}, "sentenceSource": "sentenceRisks first, fallback suspiciousSentences as 疑似片段"}, "observedProfiles": {"5090-cnki": "zh-cnki-roberta-330m-v3.5 (low risk, finalScore 0)", "5090-zhuque": "zh-zhuque-ensemble-v7.1 (low risk, finalScore 0)", "5090-vip": "zh-vip-roberta-330m-v3 (high risk, aiScore 100, 3 sentence risks 81.87/77.73/87.83)"}}, "pricingObserved": {"REWRITE": 10, "DETECT": 6, "ENGLISH": 20, "DIAGRAM": 29, "LARGE_DIAGRAM": 49, "PROPOSAL": 159, "ARTICLE": 159, "THESIS": 399, "PPT": 159, "PPT_SPEECH": 39, "PPT_QA": 29, "FORMAT": 99, "PAPER_AUDIT": 49, "PAPER_REVISION": 199, "PAPER_REVISION_FORMAT": 59, "perCharactersBasis": 1000}, "mediaFormat": {"styleCount": 107, "styleFields": ["id", "name", "color", "decorations"], "renderEndpoint": "POST /m/media/format/open/render", "renderRequest": ["title", "text", "style", "fontSize", "lineHeight", "boldLead", "followStyle", "decorations"], "renderResponse": ["html", "plainText"], "preferenceEndpoint": "GET /cm/media/format/preference", "stylesEndpoint": "GET /cm/media/format/open/styles", "previewsEndpoint": "GET /cm/media/format/open/styles/previews", "observedValues": {"fontSize": 16, "lineHeight": 200, "boldLead": false, "followStyle": true, "defaultStyle": "layout-001"}}, "zhuqueWorkflow": {"confidence": "static-js-discovery", "endpoints": ["POST /m/zhuque/analyze", "POST /m/zhuque/rewrite", "POST /m/zhuque/direct-rewrite", "POST /m/zhuque/rewrite-charge", "POST /m/zhuque/rewrite-segment", "GET /m/zhuque/tasks/current", "POST /m/zhuque/tasks/new", "POST /m/zhuque/tasks/start", "POST /m/zhuque/tasks/{id}/revise", "POST /m/zhuque/tasks/{id}/complete", "GET /m/zhuque/page"], "inferredPipeline": "analyze → create/start task → segment rewrite/charge → revise → complete; 未实测"}}};
+(function(root, factory){
+  if(typeof module === "object" && module.exports) module.exports = factory();
+  else root.PaperOSCore = factory();
+})(typeof globalThis !== "undefined" ? globalThis : this, function(){
+  "use strict";
+
+  const MODULE_DEFS = [
+    {id:"taskbook", name:"任务书", desc:"按学校原表提取字段，生成任务书内容与进度安排", outputs:["Word"]},
+    {id:"proposal", name:"开题报告", desc:"选题背景、文献综述、研究设计、技术路线与进度", outputs:["Word","PPT"]},
+    {id:"thesis", name:"毕业论文", desc:"分章写作、数据证据绑定、正文修订与定稿", outputs:["Word","PDF"]},
+    {id:"charts", name:"论文图表", desc:"由数据生成科研图表与三线表并导出矢量图", outputs:["SVG","PNG","PDF"]},
+    {id:"layout", name:"论文排版", desc:"按学校模板检查字体、标题、题注、页码与版式", outputs:["Word","PDF"]},
+    {id:"ppt", name:"答辩 PPT", desc:"生成幻灯片提纲、逐页讲稿和答辩问答", outputs:["PPTX","PDF"]},
+    {id:"quality", name:"质检修复", desc:"批注解析、问题分级、修改建议与前后对照", outputs:["Word","Markdown"]},
+    {id:"detection", name:"检测与报告核验", desc:"登记真实报告、核对版本与复检任务", outputs:["记录","清单"]},
+    {id:"refine", name:"精修与对照修改", desc:"段落或整篇精修，双栏对照与逐段接受拒绝", outputs:["Word","Markdown"]},
+    {id:"creator", name:"文章创作", desc:"多标题、多版本、差异化角度与可选联网检索", outputs:["Word","Markdown"]},
+    {id:"english", name:"英文润色", desc:"学术英语表达清理与对照审阅", outputs:["Word","Markdown"]}
+  ];
+
+  const DEFAULT_TEMPLATES = [
+    {id:"tpl-taskbook", type:"taskbook", name:"通用任务书结构", content:"一、论文题目\n二、研究对象与范围\n三、研究目标\n四、主要研究内容\n五、研究方法与技术路线\n六、进度安排\n七、预期成果\n八、指导教师意见（留空）"},
+    {id:"tpl-proposal", type:"proposal", name:"通用开题报告结构", content:"一、选题背景与研究意义\n二、国内外研究现状与文献评述\n三、研究内容与拟解决的关键问题\n四、研究方法与技术路线\n五、创新点与预期成果\n六、研究进度安排\n七、参考文献"},
+    {id:"tpl-thesis", type:"thesis", name:"学位论文结构", content:"摘要\n关键词\n第一章 绪论\n第二章 文献综述与理论基础\n第三章 研究设计\n第四章 结果与分析\n第五章 结论与建议\n参考文献\n附录\n致谢"},
+    {id:"tpl-charts", type:"charts", name:"科研图表规范", content:"图题置于图下，表题置于表上；编号连续；注明数据来源与单位；优先使用三线表；矢量图使用统一配色。"},
+    {id:"tpl-layout", type:"layout", name:"通用论文排版规则", content:"中文正文宋体小四；西文 Times New Roman；行距 1.5 倍；一级标题黑体三号；页边距上下 2.54cm、左右 3.17cm；图下表上；参考文献 GB/T 7714。"},
+    {id:"tpl-ppt", type:"ppt", name:"答辩 PPT 结构", content:"封面\n研究背景与问题\n文献与方法\n结果与分析\n结论与建议\n研究不足与展望\n致谢与问答"},
+    {id:"tpl-refine", type:"refine", name:"学术精修规则", content:"只调整表达，不添加事实；保留文献角标、数字、变量、公式与专有术语；避免机械排比、空泛套话和口语化表达。"},
+    {id:"tpl-creator", type:"creator", name:"学术文章创作规则", content:"先列研究问题与结构，再展开论证；区分事实、推断和待补证据；不编造数据、文献或研究经历。"},
+    {id:"tpl-quality", type:"quality", name:"论文质量检查清单", content:"检查标题层级、引用编号、图表题注、数据与单位一致性、空泛套话、重复表达和待补占位。"}
+  ];
+
+  const DEFAULT_SETTINGS = {
+    version: 1,
+    global: {
+      model: "跟随当前任务",
+      pointsPerK: 10,
+      style: "学术、客观、简洁",
+      reviewMode: "both",
+      citationProtection: true,
+      numberProtection: true,
+      webSearch: false,
+      freeTextLimit: 20000,
+      maxWordMB: 20,
+      modules: Object.fromEntries(MODULE_DEFS.map(function(m){ return [m.id, true]; })),
+      moduleDefaults: Object.fromEntries(MODULE_DEFS.map(function(m){
+        var tpl = DEFAULT_TEMPLATES.find(function(t){ return t.type === m.id; });
+        return [m.id, {templateId: tpl ? tpl.id : "", outputFormat: m.outputs[0], notes: ""}];
+      }))
+    },
+    overrides: {}
+  };
+
+  function deepClone(v){ return JSON.parse(JSON.stringify(v)); }
+
+  function mergeDefaults(stored){
+    var base = deepClone(DEFAULT_SETTINGS);
+    var g = {};
+    var overrides = {};
+    if(stored && typeof stored === "object"){
+      if(stored.settings && typeof stored.settings === "object"){
+        g = stored.settings.global || {};
+        overrides = stored.settings.overrides || {};
+      } else {
+        g = stored.global || {};
+        overrides = stored.overrides || {};
+      }
+    }
+    var global = Object.assign({}, base.global, g);
+    global.modules = Object.assign({}, base.global.modules, g.modules || {});
+    global.moduleDefaults = Object.assign({}, base.global.moduleDefaults);
+    MODULE_DEFS.forEach(function(m){
+      global.moduleDefaults[m.id] = Object.assign({}, global.moduleDefaults[m.id], (g.moduleDefaults || {})[m.id] || {});
+    });
+    return {
+      version: 1,
+      settings: {global: global, overrides: overrides && typeof overrides === "object" ? overrides : {}},
+      templates: stored && Array.isArray(stored.templates) ? stored.templates : deepClone(DEFAULT_TEMPLATES),
+      presets: stored && Array.isArray(stored.presets) ? stored.presets : [
+        {id:"preset-academic", name:"学术客观", text:"使用客观、简洁的中文学术语体，先陈述研究问题，再说明方法、证据与结论。"},
+        {id:"preset-review", name:"去掉模板腔", text:"删除空泛套话和机械排比，避免抒情散文腔，不使用分号堆叠长句。"},
+        {id:"preset-verify", name:"事实核验", text:"严格区分真实数据、推断和待补材料，不编造文献、实验数字或研究经历。"}
+      ],
+      refineJobs: stored && Array.isArray(stored.refineJobs) ? stored.refineJobs : [],
+      creatorJobs: stored && Array.isArray(stored.creatorJobs) ? stored.creatorJobs : [],
+      usageEvents: stored && Array.isArray(stored.usageEvents) ? stored.usageEvents : [],
+      detectionNotes: stored && Array.isArray(stored.detectionNotes) ? stored.detectionNotes : []
+    };
+  }
+
+  function estimateUsage(text, pointsPerK){
+    var raw = String(text || "");
+    var chars = raw.length;
+    var charsNoSpace = raw.replace(/\s/g, "").length;
+    var paragraphs = raw.split(/\n+/).map(function(x){ return x.trim(); }).filter(Boolean).length;
+    var tokens = Math.ceil(chars / 4);
+    var base = Number.isFinite(Number(pointsPerK)) ? Number(pointsPerK) : 10;
+    var estPoints = Number((charsNoSpace / 1000 * base).toFixed(2));
+    return {chars: chars, charsNoSpace: charsNoSpace, paragraphs: paragraphs, estTokens: tokens, estPoints: estPoints};
+  }
+
+  function protectTokens(text){
+    var tokens = [];
+    var s = String(text || "");
+    var patterns = [
+      /⟦P\d+⟧/g,
+      /\\\[[\s\S]*?\\\]/g,
+      /\$\$[\s\S]*?\$\$/g,
+      /\\\([\s\S]*?\\\)/g,
+      /\$[^$\n]+\$/g,
+      /https?:\/\/[^\s)，。；;]+/g,
+      /10\.\d{4,9}\/[^\s，。；;]+/g,
+      /\[\d+(?:\s*[-–,，、]\s*\d+)*\]/g,
+      /[（(][^（）()\n]{1,30}(?:19|20)\d{2}[a-z]?[）)]/g,
+      /[A-Za-zα-ωΑ-Ω][A-Za-z0-9_α-ωΑ-Ω]*(?:\s*[=<>+−\-×÷/]\s*[A-Za-z0-9_α-ωΑ-Ω.]+)+/g,
+      /\b(?:19|20)\d{2}\b/g,
+      /\b\d+(?:\.\d+)?%?\b/g
+    ];
+    // Match the original once. A citation may itself contain a formula or a literal marker.
+    var matched = new RegExp(patterns.map(function(re){ return re.source; }).join("|"), "g");
+    s = s.replace(matched, function(value){ return "⟦P" + (tokens.push(value)-1) + "⟧"; });
+    return {text: s, tokens: tokens};
+  }
+
+  function restoreTokens(text, tokens){
+    var s = String(text || "");
+    return s.replace(/⟦P(\d+)⟧/g, function(marker, index){
+      return index < tokens.length ? tokens[index] : marker;
+    });
+  }
+
+  function autoRevise(text, opts){
+    opts = opts || {};
+    var protect = opts.protect !== false;
+    var source = String(text || "");
+    var guarded = protect ? protectTokens(source) : {text:source, tokens:[]};
+    var lines = guarded.text.replace(/\r\n/g, "\n").split("\n");
+    var changes = [];
+    var out = [];
+    lines.forEach(function(line){
+      if(!line.trim()){ out.push(""); return; }
+      var s = line;
+      s = s.replace(/[\u00a0\u3000]+/g, " ").replace(/[ \t]+/g, " ").replace(/ {2,}/g, " ").trim();
+      var pairs = opts.english ? [
+        [/In conclusion[,，]?\s*/gi, "Overall, "],
+        [/It is worth noting that\s*/gi, "Notably, "],
+        [/First of all[,，]?\s*/gi, "First, "],
+        [/Secondly[,，]?\s*/gi, "Second, "],
+        [/In addition[,，]?\s*/gi, "Additionally, "],
+        [/Due to the fact that\s*/gi, "Because "],
+        [/has a significant impact on/gi, "affects"],
+        [/plays an important role in/gi, "contributes to"]
+      ] : [
+        [/综上所述[，,]?\s*/g, "因此，"],
+        [/由此可见[，,]?\s*/g, "可见，"],
+        [/值得注意的是[，,]?\s*/g, "需要注意的是，"],
+        [/需要指出的是[，,]?\s*/g, "需要说明的是，"],
+        [/众所周知[，,]?\s*/g, ""],
+        [/显而易见[，,]?\s*/g, ""],
+        [/不可否认的是[，,]?\s*/g, ""],
+        [/毋庸置疑[，,]?\s*/g, ""],
+        [/除此之外[，,]?\s*/g, "此外，"],
+        [/与此同时[，,]?\s*/g, "同时，"],
+        [/在此基础上[，,]?\s*/g, "据此，"],
+        [/总而言之[，,]?\s*/g, "总体而言，"],
+        [/首先[，,]\s*/g, ""],
+        [/其次[，,]\s*/g, "第二，"],
+        [/最后[，,]\s*/g, "最后，"],
+        [/对其进行了研究/g, "研究了其"],
+        [/具有一定的/g, "具有"],
+        [/非常重要/g, "重要"],
+        [/非常显著/g, "显著"],
+        [/；/g, "。"],
+        [/——/g, "，"],
+        [/，，+/g, "，"],
+        [/。。+/g, "。"],
+        [/\s+([，。；：！？])/g, "$1"]
+      ];
+      pairs.forEach(function(pair){
+        var next = s.replace(pair[0], pair[1]);
+        if(next !== s) s = next;
+      });
+      s = s.replace(/\s+([，。；：！？])/g, "$1").replace(/^[，。；：]+/, "").trim();
+      var restored = restoreTokens(s, guarded.tokens);
+      var raw = restoreTokens(line, guarded.tokens);
+      if(restored !== raw) changes.push({from: raw, to: restored});
+      out.push(restored !== raw ? restored : raw);
+    });
+    var revised = out.join("\n");
+    return {original: String(text || ""), revised: revised, changed: revised !== String(text || ""), changes: changes};
+  }
+
+  // Preserve line endings and indentation, including line breaks inside display math.
+  function paragraphLayout(text){
+    var parts=[], gaps=[], end=0, start=0, source=String(text||"");
+    function add(stop){
+      var raw=source.slice(start,stop), body=raw.trim();
+      if(!body) return;
+      var at=start+raw.indexOf(body);
+      gaps.push(source.slice(end,at)); parts.push(body); end=at+body.length;
+    }
+    var re=/\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\r?\n/g, match;
+    while((match=re.exec(source))){
+      if(match[0].endsWith("\n")){add(match.index); start=re.lastIndex;}
+    }
+    add(source.length);
+    return {parts:parts,gaps:gaps,tail:source.slice(end)};
+  }
+  function splitParagraphs(text){return paragraphLayout(text).parts;}
+
+  function charDiff(a, b){
+    var A = Array.from(String(a || "")), B = Array.from(String(b || ""));
+    var out = [];
+    if(A.length + B.length > 2400){
+      var p = 0; while(p < A.length && p < B.length && A[p] === B[p]) p++;
+      var sa = A.length, sb = B.length;
+      while(sa > p && sb > p && A[sa-1] === B[sb-1]){ sa--; sb--; }
+      if(p) out.push({t:"same", text:A.slice(0,p).join("")});
+      if(sa > p) out.push({t:"del", text:A.slice(p,sa).join("")});
+      if(sb > p) out.push({t:"ins", text:B.slice(p,sb).join("")});
+      if(sa < A.length) out.push({t:"same", text:A.slice(sa).join("")});
+      return out;
+    }
+    var n = A.length, m = B.length;
+    var dp = [];
+    for(var i=0;i<=n;i++) dp.push(new Uint16Array(m+1));
+    for(var i2=n-1;i2>=0;i2--) for(var j=m-1;j>=0;j--) dp[i2][j] = A[i2] === B[j] ? dp[i2+1][j+1] + 1 : Math.max(dp[i2+1][j], dp[i2][j+1]);
+    var ii = 0, jj = 0;
+    function push(t, ch){
+      var last = out[out.length-1];
+      if(last && last.t === t) last.text += ch; else out.push({t:t, text:ch});
+    }
+    while(ii < n && jj < m){
+      if(A[ii] === B[jj]){ push("same", A[ii]); ii++; jj++; }
+      else if(dp[ii+1][jj] >= dp[ii][jj+1]){ push("del", A[ii]); ii++; }
+      else { push("ins", B[jj]); jj++; }
+    }
+    while(ii < n) push("del", A[ii++]);
+    while(jj < m) push("ins", B[jj++]);
+    return out;
+  }
+
+  function diffParagraphs(original, revised){
+    var a = splitParagraphs(original), b = splitParagraphs(revised);
+    var n = Math.max(a.length, b.length), items = [];
+    for(var i=0;i<n;i++){
+      var before = a[i] || "", after = b[i] || "";
+      items.push({index:i, before:before, after:after, changed:before !== after, parts:charDiff(before, after), decision:"pending"});
+    }
+    return items;
+  }
+
+  function composeFromDecisions(original, revised, decisions){
+    var layout=paragraphLayout(original), a=layout.parts, b=splitParagraphs(revised), out=[];
+    var n = Math.max(a.length, b.length);
+    for(var i=0;i<n;i++){
+      var d = decisions && decisions[i] ? decisions[i] : "pending";
+      var chosen = d === "accept" ? b[i] : a[i];
+      if(chosen) out.push((i<a.length ? layout.gaps[i] : (out.length ? "\n\n" : ""))+chosen);
+    }
+    return out.join("") + (out.length ? layout.tail : "");
+  }
+
+  function generateTaskbook(input){
+    input = input || {};
+    var title = input.title || "【论文题目】";
+    var discipline = input.discipline || "【专业】";
+    var methods = input.methods || "【研究方法待确认】";
+    var schedule = input.schedule || "1. 选题与文献调研：待填写\n2. 研究设计与资料收集：待填写\n3. 数据分析与论文撰写：待填写\n4. 修改与定稿：待填写";
+    var outcomes = input.outcomes || "形成毕业论文一篇及必要的数据、图表和答辩材料。";
+    var template = input.template || "一、论文题目\n二、研究对象与范围\n三、研究目标\n四、主要研究内容\n五、研究方法与技术路线\n六、进度安排\n七、预期成果\n八、指导教师意见（留空）";
+    var content = [
+      "论文题目：" + title,
+      "专业：" + discipline,
+      "",
+      "一、研究对象与范围",
+      "本研究拟围绕" + title + "展开，具体研究范围、对象与边界需结合任务书原件核实。",
+      "",
+      "二、研究目标",
+      "明确研究问题，梳理相关理论与研究现状，结合真实资料提出分析框架并形成可核验的结论。",
+      "",
+      "三、主要研究内容",
+      "1. 界定核心概念与研究问题；",
+      "2. 梳理国内外相关文献；",
+      "3. 确定数据来源与分析方法；",
+      "4. 开展实证或案例分析；",
+      "5. 提出结论、限制与建议。",
+      "",
+      "四、研究方法与技术路线",
+      methods,
+      "",
+      "五、进度安排",
+      schedule,
+      "",
+      "六、预期成果",
+      outcomes,
+      "",
+      "七、模板参照",
+      template
+    ].join("\n");
+    return {title:title, content:content};
+  }
+
+  function generateProposal(input){
+    input = input || {};
+    var title = input.title || "【论文题目】";
+    var background = input.background || "【选题背景与研究意义待补充】";
+    var questions = input.questions || "【核心研究问题待补充】";
+    var lit = input.literature || "【文献综述要点待核验补充】";
+    var methods = input.methods || "【研究方法待确认】";
+    var route = input.route || "【技术路线待补充】";
+    var innovations = input.innovations || "【创新点与预期成果待补充】";
+    var schedule = input.schedule || "【进度安排待填写】";
+    var template = input.template || "";
+    var content = [
+      "题目：" + title,
+      "",
+      "一、选题背景与研究意义", background,
+      "",
+      "二、国内外研究现状与文献评述", lit,
+      "",
+      "三、研究内容与拟解决的关键问题", questions,
+      "",
+      "四、研究方法与技术路线", methods + "\n" + route,
+      "",
+      "五、创新点与预期成果", innovations,
+      "",
+      "六、研究进度安排", schedule,
+      "",
+      "七、参考文献", "【请仅列出已经逐条核对来源、DOI、作者与年份的真实文献】",
+      template ? "\n八、学校模板结构\n" + template : ""
+    ].join("\n");
+    return {title:title, content:content};
+  }
+
+  function generateSlides(input){
+    input = input || {};
+    var title = input.title || "【论文题目】";
+    var points = Array.isArray(input.points) ? input.points : splitParagraphs(input.points || "");
+    var chapters = Array.isArray(input.chapters) ? input.chapters : splitParagraphs(input.chapters || "");
+    var level = input.level || "本科", duration = Number(input.duration) || getPptDefaults("defense", level).durationMin || 8;
+    var target = Number(input.targetSlides) || getPptDefaults("defense", level).defaultPages || 10;
+    target = Math.max(6, Math.min(30, Math.round(target)));
+    var resultGroups = [];
+    if(points.length){ for(var r=0;r<points.length;r+=4) resultGroups.push(points.slice(r,r+4)); }
+    if(!resultGroups.length) resultGroups.push(["【只展示真实结果与可核验证据】"]);
+    var extras = [];
+    if(chapters.length) extras.push({title:"研究框架与内容",bullets:chapters.slice(0,6),notes:"说明章节之间的逻辑关系。"});
+    chapters.forEach(function(ch,idx){ extras.push({title:"章节展开 · " + ch,bullets:["核心问题：【待补充】","材料、数据或案例：【待补充】","本章与总问题的关系：【待补充】"],notes:"第 "+(idx+1)+" 个章节的答辩展开页，只填入真实完成的材料。"}); });
+    resultGroups.slice(1).forEach(function(group,idx){ extras.push({title:"结果与分析（"+(idx+2)+"）",bullets:group,notes:"结果与证据成对呈现，明确单位、样本和来源。"}); });
+    var optional = [
+      {title:"研究设计与技术路线",bullets:["研究对象与范围：【待补充】","技术路线：【按真实研究设计填写】","关键步骤：【待补充】"],notes:"用简洁流程说明为什么采用这一研究设计。"},
+      {title:"数据来源与样本说明",bullets:["数据来源：【待补充】","样本与筛选标准：【待补充】","伦理或授权说明：【如适用】"],notes:"说明真实数据边界，不补造样本与结果。"},
+      {title:"变量与指标设计",bullets:["核心变量或维度：【待补充】","测量方式与单位：【待补充】","分析口径：【待补充】"],notes:"口径以真实研究设计为准。"},
+      {title:"研究创新与贡献",bullets:["方法或材料上的增量：【待补充】","相对于既有研究的差异：【待补充】","适用边界：【待补充】"],notes:"区分已验证贡献与研究预期。"},
+      {title:"研究局限与后续工作",bullets:["样本或方法局限：【待补充】","结论适用边界：【待补充】","后续研究方向：【待补充】"],notes:"主动说明局限，避免过度概括。"},
+      {title:"图表与证据安排",bullets:["核心图表清单：【待补充】","图表与结论对应关系：【待补充】","数据来源与单位：【待补充】"],notes:"正式答辩时仅使用已经核验的图表。"}
+    ];
+    var extraSlots = target - 6, chosen = extras.concat(optional).slice(0, extraSlots);
+    var fillNo = 1;
+    while(chosen.length < extraSlots){ chosen.push({title:"补充说明 " + (fillNo++),bullets:["本页用于补充真实案例、数据、图表或研究过程。","未获得真实材料前请保留为提纲，不填入推测内容。"],notes:"按学校答辩时间安排增删，不编造材料。"}); }
+    var slides = [
+      {title:title,bullets:["汇报人：【姓名】","专业：【专业】","日期：【日期】"],notes:"开场说明题目、研究背景与汇报结构。"},
+      {title:"研究背景与问题",bullets:["研究背景：【待补充】","研究问题：" + (points[0] || "【待补充】"),"研究意义：【待补充】"],notes:"用一页交代问题来源和研究价值，避免堆砌背景。"}
+    ].concat(chosen, [
+      {title:"数据与方法",bullets:["数据来源：【待补充】","研究方法：【待补充】","样本与变量：【待补充】"],notes:"说明方法为何适用，并说明数据边界。"},
+      {title:"结果与分析",bullets:resultGroups[0],notes:"结论和图表成对出现，明确单位与来源。"},
+      {title:"结论与建议",bullets:["主要结论：【待补充】","实践建议：【待补充】","研究不足：【待补充】"],notes:"回到研究问题，说明贡献与限制。"},
+      {title:"致谢与问答",bullets:["感谢聆听","请各位老师批评指正"],notes:"准备 3–5 个高频问答：选题依据、方法局限、数据来源、创新点和后续工作。"}
+    ]);
+    var seconds = Math.max(15, Math.round(duration * 60 / slides.length));
+    slides.forEach(function(s,i){ s.page = i + 1; s.durationSec = seconds; s.notes = s.notes + "（建议用时约 " + seconds + " 秒）"; });
+    return {title:title, slides:slides, closingQa:"常见问答：1. 为什么选择这一研究问题？2. 数据来源是否可靠？3. 方法有哪些局限？4. 结论如何推广？", blueprint:{level:level,targetSlides:slides.length,durationMin:duration,secondsPerSlide:seconds,sections:[{name:"封面与问题",pages:2},{name:"主体与证据",pages:Math.max(0,slides.length-5)},{name:"方法、结果与结论",pages:3},{name:"致谢",pages:1}]}};
+  }
+
+  const ACADEMIC_DEFAULTS = {
+    "专科": {words: 1000, domesticRefs: 10, foreignRefs: 2},
+    "本科": {words: 1200, domesticRefs: 15, foreignRefs: 5},
+    "硕士": {words: 2000, domesticRefs: 20, foreignRefs: 10}
+  };
+  const PPT_DEFAULTS = {
+    proposal: {"专科":{pages:"8–10",defaultPages:8,durationMin:5},"本科":{pages:"10–12",defaultPages:10,durationMin:5},"硕士":{pages:"12–15",defaultPages:12,durationMin:8}},
+    defense: {"专科":{pages:"8–10",defaultPages:8,durationMin:5},"本科":{pages:"10–12",defaultPages:12,durationMin:8},"硕士":{pages:"15–20",defaultPages:15,durationMin:10}}
+  };
+  function getAcademicDefaults(level){ return ACADEMIC_DEFAULTS[level] || ACADEMIC_DEFAULTS["本科"]; }
+  function getPptDefaults(kind, level){ var g=PPT_DEFAULTS[kind]||PPT_DEFAULTS.defense; return g[level]||g["本科"]; }
+  function estimateHumanizerRisk(text){
+    var raw=String(text||"").replace(/\s+/g,"");
+    var chars=raw.length;
+    var meaningful=raw.replace(/[^\u4e00-\u9fffA-Za-z0-9]/g,"").length;
+    var detectSegments=Math.ceil(chars/10);
+    var riskSampleChars=meaningful<50?0:Math.min(chars,2000,Math.max(50,Math.ceil(0.3*meaningful)));
+    return {chars:chars,meaningful:meaningful,detectSegments:detectSegments,riskSampleChars:riskSampleChars,total:chars+detectSegments+riskSampleChars};
+  }
+  function detectDiagramType(text){
+    var m=String(text||"").match(/流程图|结构图|模块图|时序图|序列图|用例图|类图|三线表|关系图|技术路线图|ER\s*图|甘特图|状态图|用户旅程图|旅程图|时间线|时间轴|思维导图|饼图|柱状图|散点图|折线图|箱线图|弦图|需求图|网络图|显示图/);
+    return m?m[0]:null;
+  }
+  function checkQuality(text){
+    var s = String(text || "");
+    var issues = [];
+    function add(severity, type, excerpt, advice){ issues.push({id:"check-"+issues.length, group:/引用|题录/.test(type)?"引用":"表达与结构", title:type, status:severity==="高"?"FAIL":"WARN", reason:String(excerpt).slice(0,90), quote:String(excerpt).slice(0,90), suggestion:advice, severity:severity, type:type, excerpt:String(excerpt).slice(0,90), advice:advice}); }
+    if(!s.trim()) return {summary:"没有可检查的文本", issues:[]};
+    var semis = (s.match(/；/g) || []).length;
+    if(semis > 2) add("中", "长句与分号", "出现 " + semis + " 个分号", "拆分长句，使用句号明确句间关系");
+    var dashes = (s.match(/——/g) || []).length;
+    if(dashes) add("低", "破折号", "出现 " + dashes + " 处破折号", "改为逗号、括号或完整句子");
+    var cliches = ["综上所述","由此可见","值得注意的是","众所周知","显而易见","不可否认的是","毋庸置疑","首先，","其次，","最后，","在当今社会","随着时代的不断发展"];
+    cliches.forEach(function(c){ if(s.includes(c)) add("中", "模板化表达", c, "改成直接陈述研究事实与判断"); });
+    if(/[\u4e00-\u9fff]\s+[\u4e00-\u9fff]/.test(s)) add("低", "多余空格", "中文之间出现空格", "清理中文段落中的多余空格");
+    var placeholders = s.match(/【[^】]*】|待补充|待填写|TODO/gi) || [];
+    if(placeholders.length) add("高", "待补内容", placeholders.slice(0,5).join("、"), "提交前补齐真实材料与数据");
+    var cites = s.match(/\[\d+\]/g) || [];
+    if(cites.length && cites.indexOf("[1]") < 0) add("低", "引用编号", cites[0], "核对参考文献编号是否从 1 顺序编码");
+    if(/[，。；：]{2,}/.test(s)) add("低", "标点重复", "连续标点", "清理重复标点");
+    var diagram=detectDiagramType(s); if(diagram) add("低", "图表/绘图类型", diagram, "建议转入论文图表模块生成对应的图表或结构图");
+    var counts = {高:0, 中:0, 低:0}; issues.forEach(function(i){ counts[i.severity]++; });
+    return {summary:"发现 " + issues.length + " 项：高 " + counts.高 + "、中 " + counts.中 + "、低 " + counts.低, issues:issues};
+  }
+
+  function safeFixText(text){
+    return autoRevise(text, {protect:true}).revised;
+  }
+
+  function generateCreatorDrafts(spec){
+    spec = spec || {};
+    var titles = Array.isArray(spec.titles) ? spec.titles : String(spec.titles || "").split(/\r?\n/).map(function(x){ return x.trim(); }).filter(Boolean);
+    var variants = Math.max(1, Math.min(10, Number(spec.variants) || 1));
+    var length = Number(spec.length) || 1200;
+    var style = spec.style || "学术论文";
+    var angles = ["理论机制与概念界定", "实证设计与数据来源", "案例比较与实践启示", "文献述评与研究缺口", "政策分析与优化路径"];
+    var drafts = [];
+    titles.forEach(function(title, ti){
+      for(var vi=0; vi<variants; vi++){
+        var angle = (variants > 1 || spec.differentAngles) ? angles[(ti * variants + vi) % angles.length] : "综合论证";
+        var sections = [
+          {heading:"一、研究问题与背景", body:"围绕“" + title + "”明确研究对象、范围与核心问题。此处仅给出写作骨架，具体背景与数据须依据真实材料补充。"},
+          {heading:"二、文献与理论依据", body:"从" + angle + "角度梳理已有研究，区分作者观点与本研究判断，并列出经核验的来源。"},
+          {heading:"三、研究设计与方法", body:"说明资料获取、样本或案例选择、变量与分析方法。所有拟采用的数据和实验方案需与已完成内容分开标注。"},
+          {heading:"四、分析与讨论", body:"结合真实数据或案例展开论证，保留可复核的证据链；不得补造统计结果或文献。"},
+          {heading:"五、结论与局限", body:"回答研究问题，说明适用边界、局限与后续研究方向。"}
+        ];
+        var lines = ["# " + title, "", "写作风格：" + style + "｜目标字数：约 " + length + " 字｜角度：" + angle, ""];
+        sections.forEach(function(sec){ lines.push("## " + sec.heading); lines.push(sec.body); lines.push(""); });
+        drafts.push({id:"draft-" + Date.now() + "-" + ti + "-" + vi, title:title, variant:vi+1, angle:angle, length:length, style:style, outline:sections.map(function(x){ return x.heading; }), content:lines.join("\n")});
+      }
+    });
+    return {titles:titles, variants:variants, length:length, style:style, drafts:drafts};
+  }
+
+  function parseChartData(text, type){
+    var lines = String(text || "").replace(/\r/g, "").split(/\n+/).map(function(x){ return x.trim(); }).filter(Boolean);
+    var rows = lines.map(function(line){ return line.split(/[\t,，]/).map(function(x){ return x.trim(); }); }).filter(function(cols){ return cols.length; });
+    function numeric(s){ return s !== "" && !Number.isNaN(Number(s)); }
+    if(type === "threeLine"){
+      var header = rows.shift() || [];
+      return {type:type, header:header, rows:rows};
+    }
+    if(type === "scatter"){
+      return {type:type, points:rows.filter(function(r){ return numeric(r[0]) && numeric(r[1]); }).map(function(r){ return {x:Number(r[0]), y:Number(r[1]), label:r[2] || ""}; })};
+    }
+    if(type === "box"){
+      return {type:type, groups:rows.map(function(r){ return {label:r[0], values:(r.slice(1).join(",").split(/[\s,;|]+/).filter(Boolean)).map(Number).filter(function(n){ return !Number.isNaN(n); })}; }).filter(function(g){ return g.values.length; })};
+    }
+    var data = [];
+    rows.forEach(function(r, idx){ if(r.length > 1 && numeric(r[1])) data.push({label:r[0], value:Number(r[1])}); else if(r.length === 1 && numeric(r[0])) data.push({label:String(idx+1), value:Number(r[0])}); });
+    return {type:type, data:data};
+  }
+
+  function renderChartSVG(spec){
+    spec = spec || {};
+    var type = spec.type || "bar";
+    var width = 680, height = 380, pad = {l:64, r:28, t:56, b:64};
+    function esc(x){ return String(x).replace(/[&<>"']/g, function(c){ return ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[c]; }); }
+    var title = spec.title || "";
+    if(type === "threeLine"){
+      var header = spec.header || [], rows = spec.rows || [];
+      var cols = Math.max(1, header.length || (rows[0] ? rows[0].length : 1));
+      var cellW = Math.floor((width - 80) / cols);
+      var rowH = 34, top = 70, totalH = top + (rows.length + 1) * rowH + 44;
+      var y = top;
+      var parts = ['<svg xmlns="http://www.w3.org/2000/svg" width="' + width + '" height="' + totalH + '" viewBox="0 0 ' + width + ' ' + totalH + '"><rect width="100%" height="100%" fill="#fff"/><text x="' + (width/2) + '" y="34" text-anchor="middle" font-size="16" font-family="sans-serif" fill="#111">' + esc(title) + '</text>'];
+      function line(yy, sw){ return '<line x1="40" y1="' + yy + '" x2="' + (40 + cols*cellW) + '" y2="' + yy + '" stroke="#111" stroke-width="' + sw + '"/>'; }
+      if(header.length){
+        parts.push(line(y, 2));
+        header.forEach(function(h, i){ parts.push('<text x="' + (40+i*cellW+cellW/2) + '" y="' + (y+23) + '" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#111">' + esc(h) + '</text>'); });
+        y += rowH; parts.push(line(y, 1));
+      }
+      rows.forEach(function(r){ r.forEach(function(c, i){ parts.push('<text x="' + (40+i*cellW+cellW/2) + '" y="' + (y+23) + '" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#222">' + esc(c) + '</text>'); }); y += rowH; });
+      parts.push(line(y, 2), '</svg>');
+      return parts.join("");
+    }
+    var series = (type === "scatter" || type === "box") ? (spec.points || spec.groups || []) : (spec.data || []).map(function(d){ return {label:d.label, value:Number(d.value)}; });
+    if(!series.length) return '<svg xmlns="http://www.w3.org/2000/svg" width="' + width + '" height="' + height + '"><rect width="100%" height="100%" fill="#fff"/><text x="' + (width/2) + '" y="' + (height/2) + '" text-anchor="middle" fill="#888" font-size="15">请输入有效数据</text></svg>';
+    var plotW = width - pad.l - pad.r, plotH = height - pad.t - pad.b;
+    var minV = 0, maxV = 1, minX = 0, maxX = 1;
+    if(type === "scatter"){
+      var ys = series.map(function(p){ return p.y; }), xs = series.map(function(p){ return p.x; });
+      minV = Math.min.apply(null, ys.concat([0])); maxV = Math.max.apply(null, ys.concat([1]));
+      minX = Math.min.apply(null, xs.concat([0])); maxX = Math.max.apply(null, xs.concat([1]));
+    } else if(type === "box"){
+      var all = [];
+      series.forEach(function(g){ all = all.concat(g.values); });
+      minV = Math.min.apply(null, all.concat([0])); maxV = Math.max.apply(null, all.concat([1]));
+    } else {
+      var vs = series.map(function(d){ return d.value; });
+      minV = Math.min.apply(null, vs.concat([0])); maxV = Math.max.apply(null, vs.concat([1]));
+    }
+    if(maxV === minV) maxV = minV + 1;
+    var niceMax = Number((maxV * 1.12).toPrecision(4));
+    function yOf(v){ return pad.t + plotH - (v - minV) / (niceMax - minV) * plotH; }
+    var parts2 = ['<svg xmlns="http://www.w3.org/2000/svg" width="' + width + '" height="' + height + '" viewBox="0 0 ' + width + ' ' + height + '"><rect width="100%" height="100%" fill="#fff"/><style>text{font-family:-apple-system,"PingFang SC",sans-serif}</style>'];
+    if(title) parts2.push('<text x="' + (width/2) + '" y="28" text-anchor="middle" font-size="16" fill="#111">' + esc(title) + '</text>');
+    parts2.push('<line x1="' + pad.l + '" y1="' + (pad.t+plotH) + '" x2="' + (pad.l+plotW) + '" y2="' + (pad.t+plotH) + '" stroke="#222"/><line x1="' + pad.l + '" y1="' + pad.t + '" x2="' + pad.l + '" y2="' + (pad.t+plotH) + '" stroke="#222"/>');
+    for(var k=0;k<=4;k++){
+      var v = minV + (niceMax - minV) * k / 4, yy = yOf(v);
+      parts2.push('<line x1="' + (pad.l-5) + '" y1="' + yy + '" x2="' + (pad.l+plotW) + '" y2="' + yy + '" stroke="#e4e9e7" stroke-width="1"/><text x="' + (pad.l-10) + '" y="' + (yy+4) + '" text-anchor="end" font-size="11" fill="#555">' + v.toFixed(v === Math.round(v) ? 0 : 1) + '</text>');
+    }
+    var palette = ["#2f6f64","#d78b3c","#577ca8","#a95b6b","#7b6b9d"];
+    if(type === "bar"){
+      var step = plotW / Math.max(1, series.length), bw = Math.min(56, step * 0.62);
+      series.forEach(function(d, i){
+        var x = pad.l + step * i + (step - bw) / 2, y0 = yOf(Math.max(0, d.value)), y1 = yOf(Math.min(0, d.value));
+        parts2.push('<rect x="' + x + '" y="' + y0 + '" width="' + bw + '" height="' + Math.max(1, Math.abs(y1-y0)) + '" fill="' + palette[i%palette.length] + '" rx="2"/>');
+        parts2.push('<text x="' + (x+bw/2) + '" y="' + (pad.t+plotH+20) + '" text-anchor="middle" font-size="11" fill="#333">' + esc(d.label) + '</text>');
+      });
+    } else if(type === "line"){
+      var stepL = plotW / Math.max(1, series.length-1 || 1);
+      var pts = series.map(function(d, i){ return {x:pad.l + (series.length===1 ? plotW/2 : stepL*i), y:yOf(d.value)}; });
+      parts2.push('<polyline points="' + pts.map(function(p){ return p.x + "," + p.y; }).join(" ") + '" fill="none" stroke="' + palette[0] + '" stroke-width="2.5"/>');
+      pts.forEach(function(p, i){ parts2.push('<circle cx="' + p.x + '" cy="' + p.y + '" r="4" fill="#fff" stroke="' + palette[0] + '" stroke-width="2"/><text x="' + p.x + '" y="' + (pad.t+plotH+20) + '" text-anchor="middle" font-size="11" fill="#333">' + esc(series[i].label) + '</text>'); });
+    } else if(type === "scatter"){
+      function xOf(x){ return pad.l + (x-minX)/(maxX-minX||1)*plotW; }
+      series.forEach(function(p, i){ parts2.push('<circle cx="' + xOf(p.x) + '" cy="' + yOf(p.y) + '" r="4.5" fill="' + palette[i%palette.length] + '" opacity=".82"/>' + (p.label ? '<text x="' + (xOf(p.x)+7) + '" y="' + (yOf(p.y)-6) + '" font-size="10" fill="#444">' + esc(p.label) + '</text>' : "")); });
+    } else if(type === "box"){
+      var stepB = plotW / Math.max(1, series.length);
+      series.forEach(function(g, i){
+        var vals = g.values.slice().sort(function(a,b){ return a-b; });
+        function q(p){ return vals[Math.min(vals.length-1, Math.max(0, Math.floor((vals.length-1)*p)))]; }
+        var lo=q(0), q1=q(0.25), med=q(0.5), q3=q(0.75), hi=q(1);
+        var cx=pad.l+stepB*i+stepB/2, bw=Math.min(46, stepB*0.5);
+        parts2.push('<line x1="' + cx + '" y1="' + yOf(lo) + '" x2="' + cx + '" y2="' + yOf(hi) + '" stroke="#333"/><rect x="' + (cx-bw/2) + '" y="' + yOf(q3) + '" width="' + bw + '" height="' + Math.max(1, yOf(q1)-yOf(q3)) + '" fill="' + palette[i%palette.length] + '" opacity=".75"/><line x1="' + (cx-bw/2) + '" y1="' + yOf(med) + '" x2="' + (cx+bw/2) + '" y2="' + yOf(med) + '" stroke="#111" stroke-width="2"/><text x="' + cx + '" y="' + (pad.t+plotH+20) + '" text-anchor="middle" font-size="11" fill="#333">' + esc(g.label) + '</text>');
+      });
+    }
+    parts2.push('</svg>');
+    return parts2.join("");
+  }
+
+  const GATE_DEFS = [
+    {id:"directive_closure", name:"修改意见逐条闭环", detail:"全部改动接受/拒绝或标为待补录"},
+    {id:"ooxml_wellformed", name:"Word 文档结构", detail:"OXML 结构正常，Word/WPS 可打开"},
+    {id:"no_inline_mentor_note_residue", name:"导师批注残留", detail:"正文不残留原始导师批注文本"},
+    {id:"protected_objects_conserved", name:"公式与受保护对象", detail:"公式、图片、域和受保护内容保持不变"},
+    {id:"protected_zones_untouched", name:"封面与声明禁区", detail:"封面、声明、固定模板区域不被误改"},
+    {id:"reference_citation_conserved", name:"参考文献引用保留", detail:"正文角标与参考文献对应关系保持"},
+    {id:"table_numbers_preserved", name:"表格数值保真", detail:"表格数值和单位逐项一致"},
+    {id:"numbering_and_crossref_consistent", name:"编号与交叉引用", detail:"章节、图表编号与交叉引用一致"},
+    {id:"no_placeholder_or_slop", name:"占位与套话", detail:"无待补占位和明显套话"},
+    {id:"word_count_budget", name:"篇幅预算", detail:"修改后篇幅保持在合理范围"},
+    {id:"style_coherence_and_anti_ai", name:"文风与上下文衔接", detail:"无明显模板腔且衔接自然"},
+    {id:"toc_pages_synced", name:"目录页码同步", detail:"启用排版联动时同步目录与页码"}
+  ];
+  const PPT_THEMES = [
+    {id:"zijing", name:"紫荆丹霞", accent:"#5C2D91", secondary:"#8E6BB8", highlight:"#B4882D", background:"#FFFFFF", ink:"#1E162B"},
+    {id:"weiming", name:"未名绯红", accent:"#8C1D24", secondary:"#B8864B", highlight:"#B8864B", background:"#FCF9F5", ink:"#2B1819"},
+    {id:"siyuan", name:"思源深蓝", accent:"#163E73", secondary:"#2B6CB0", highlight:"#0E7490", background:"#FFFFFF", ink:"#152438"},
+    {id:"qiushi", name:"求是青碧", accent:"#1E5B53", secondary:"#4C8C80", highlight:"#B7792B", background:"#FBFDFC", ink:"#172E2A"},
+    {id:"summit", name:"极简顶会", accent:"#18181B", secondary:"#2563EB", highlight:"#2563EB", background:"#FFFFFF", ink:"#111827"}
+  ];
+  function getPptTheme(nameOrId){
+    var key=String(nameOrId||"").toLowerCase();
+    return PPT_THEMES.find(function(t){return t.id===key||t.name===nameOrId;}) || PPT_THEMES[0];
+  }
+  function extractProtectedItems(text){
+    var s=String(text||"");
+    var formulas=[], citations=[], numbers=[], greek=[], urls=[], vars=[], subsup=[], tables=[];
+    function collect(re,arr){ var m; re.lastIndex=0; while((m=re.exec(s))!==null) arr.push(m[0]); }
+    collect(/\\\[[\s\S]*?\\\]/g, formulas);
+    collect(/\$\$[\s\S]*?\$\$/g, formulas);
+    collect(/\\\([\s\S]*?\\\)/g, formulas);
+    collect(/\$[^$\n]+\$/g, formulas);
+    collect(/[A-Za-zα-ωΑ-Ω][A-Za-z0-9_α-ωΑ-Ω]*(?:\s*[=<>+−\-×÷/]\s*[A-Za-z0-9_α-ωΑ-Ω.]+)+/g, formulas);
+    collect(/\[\d+(?:\s*[-–,，、]\s*\d+)*\]/g, citations);
+    collect(/https?:\/\/[^\s)，。；;]+/g, urls);
+    collect(/10\.\d{4,9}\/[^\s，。；;]+/g, urls);
+    collect(/\b(?:19|20)\d{2}\b/g, numbers);
+    collect(/\b\d+(?:\.\d+)?%?/g, numbers);
+    collect(/[α-ωΑ-Ω]/g, greek);
+    collect(/[A-Za-z0-9]+[₀-₉₁₂₃₄₅₆₇₈₉⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]+/g, subsup);
+    vars = vars.concat(subsup);
+    s.split(/\r?\n/).forEach(function(line){
+      var x=line.trim();
+      if((x.match(/\t/g)||[]).length>=2 || (x.match(/\|/g)||[]).length>=3) tables.push(x);
+    });
+    return {formulas:formulas, citations:citations, numbers:numbers, greek:greek, urls:urls, vars:vars, subsup:subsup, tables:tables};
+  }
+  function multisetEqual(a,b){
+    if(a.length!==b.length) return false;
+    var x=a.slice().sort(), y=b.slice().sort();
+    for(var i=0;i<x.length;i++) if(x[i]!==y[i]) return false;
+    return true;
+  }
+  function verifyProtectedIntegrity(before, after){
+    var a=extractProtectedItems(before), b=extractProtectedItems(after), issues=[];
+    ["formulas","citations","numbers","urls","greek","vars","subsup","tables"].forEach(function(k){
+      if(!multisetEqual(a[k],b[k])) issues.push({type:k, expected:a[k].length, actual:b[k].length, missing:a[k].filter(function(x){return b[k].indexOf(x)<0;}).slice(0,8), extra:b[k].filter(function(x){return a[k].indexOf(x)<0;}).slice(0,8)});
+    });
+    return {ok:issues.length===0, issues:issues, before:a, after:b};
+  }
+  function normalizedText(s){ return String(s||"").replace(/\s+/g,"").replace(/[，。；：！？,.;:!?"'“”‘’]/g,""); }
+  function shingles(s,n){ var arr=[], x=normalizedText(s); for(var i=0;i+n<=x.length;i++) arr.push(x.slice(i,i+n)); return arr; }
+  function similarityScore(a,b){
+    var sa=shingles(a,3), sb=shingles(b,3);
+    if(!sa.length && !sb.length) return 1;
+    if(!sa.length || !sb.length) return 0;
+    var count=function(arr){ var m={}; arr.forEach(function(x){m[x]=(m[x]||0)+1;}); return m; };
+    var ma=count(sa), mb=count(sb), inter=0, union=0;
+    Object.keys(ma).forEach(function(k){ inter+=Math.min(ma[k]||0, mb[k]||0); union+=Math.max(ma[k]||0, mb[k]||0); });
+    Object.keys(mb).forEach(function(k){ if(!(k in ma)) union+=mb[k]; });
+    return union ? inter/union : 0;
+  }
+  function longestCommonSubstring(a,b){
+    var A=Array.from(String(a||"")), B=Array.from(String(b||""));
+    if(!A.length || !B.length) return 0;
+    if(A.length*B.length>4000000){
+      var normA=normalizedText(a), normB=normalizedText(b), best=0, win=120;
+      for(var start=0;start<Math.min(normA.length,1600);start+=win){
+        var piece=normA.slice(start,start+win);
+        if(piece && normB.indexOf(piece)>=0) best=Math.max(best,piece.length);
+      }
+      return best;
+    }
+    var prev=new Uint16Array(B.length+1), cur=new Uint16Array(B.length+1), best=0;
+    for(var i=1;i<=A.length;i++){
+      for(var j=1;j<=B.length;j++) cur[j]=A[i-1]===B[j-1]?prev[j-1]+1:0;
+      for(var k=1;k<=B.length;k++) if(cur[k]>best) best=cur[k];
+      var tmp=prev; prev=cur; cur=tmp;
+    }
+    return best;
+  }
+  function evaluateRewrite(before, after, options){
+    options=options||{};
+    var sim=Number(similarityScore(before,after).toFixed(4));
+    var common=longestCommonSubstring(before,after);
+    var threshold=Number.isFinite(options.similarityThreshold)?options.similarityThreshold:0.88;
+    var maxCommon=Number.isFinite(options.maxCommonSubstring)?options.maxCommonSubstring:80;
+    var integrity=verifyProtectedIntegrity(before,after);
+    var retryReasons=[];
+    if(sim>=threshold) retryReasons.push("similarity");
+    if(common>=maxCommon) retryReasons.push("commonSubstring");
+    if(!integrity.ok) retryReasons.push("protectedIntegrity");
+    var needsRetry=retryReasons.length>0;
+    return {similarity:sim, commonSubstringLength:common, similarityThreshold:threshold, maxCommonSubstring:maxCommon, needsRetry:needsRetry, retryReasons:retryReasons, protectedIntegrity:integrity, issues:integrity.issues};
+  }
+  function evaluateGates(ctx){
+    ctx=ctx||{};
+    var original=String(ctx.original||""), revised=String(ctx.revised||""), decisions=ctx.decisions||[];
+    var enabled=ctx.enabled||{};
+    var sourceType=ctx.sourceType||"text";
+    var integrity=ctx.integrity||verifyProtectedIntegrity(original,revised);
+    var beforeItems=extractProtectedItems(original), afterItems=extractProtectedItems(revised);
+    var origN=normalizedText(original).length, revN=normalizedText(revised).length;
+    var ratio=origN?revN/origN:1;
+    var qa=checkQuality(revised), origQa=checkQuality(original);
+    var pending=decisions.filter(function(d){return d==="pending"||!d;}).length;
+    var placeholders=(revised.match(/【[^】]*】|待补充|待填写|TODO/gi)||[]).length;
+    var mentorNotes=(revised.match(/(?:导师批注|王导师|AI批注)\s*[:：]/g)||[]).length;
+    function zoneSignature(value){
+      return String(value||"").split(/\r?\n/).map(function(x){return x.trim();}).filter(function(x){return /封面|原创性声明|学位论文使用授权|授权使用说明|诚信承诺|独创性声明/.test(x);});
+    }
+    var zonesEqual=multisetEqual(zoneSignature(original),zoneSignature(revised));
+    var tableNumbersOk=multisetEqual(beforeItems.numbers,afterItems.numbers) && multisetEqual(beforeItems.tables||[],afterItems.tables||[]);
+    var checks=GATE_DEFS.map(function(g){
+      if(enabled[g.id]===false) return {id:g.id,name:g.name,passed:true,skipped:true,detail:"未启用"};
+      var passed=true, detail="", skipped=false;
+      if(g.id==="directive_closure"){ passed=pending===0; detail=pending?("仍有 "+pending+" 项待审阅"):"全部改动已明确处置"; }
+      else if(g.id==="ooxml_wellformed"){ passed=ctx.docxInfo&&ctx.docxInfo.wellformed===false?false:true; detail=sourceType==="docx"?"已检查 OOXML 结构":"文本模式"; }
+      else if(g.id==="no_inline_mentor_note_residue"){ passed=mentorNotes===0; detail=mentorNotes?("检测到 "+mentorNotes+" 处批注残留"):"无批注残留"; }
+      else if(g.id==="protected_objects_conserved"){ passed=integrity.ok; detail=integrity.ok?"公式/引文/数字/符号一致":("受保护内容变化："+integrity.issues.map(function(x){return x.type;}).join("、")); }
+      else if(g.id==="protected_zones_untouched"){ passed=ctx.zonesProtected!==false && zonesEqual; detail=ctx.zonesProtected===false?"检测到固定区域可能被改动":(zonesEqual?"封面/声明/固定区域保持":"封面/声明/固定区域发生变化"); }
+      else if(g.id==="reference_citation_conserved"){ passed=multisetEqual(beforeItems.citations,afterItems.citations); detail="引用角标 "+(beforeItems.citations.length)+" → "+(afterItems.citations.length); }
+      else if(g.id==="table_numbers_preserved"){ passed=tableNumbersOk; detail=tableNumbersOk?"数字与表格行保持":"数字或表格内容发生变化"; }
+      else if(g.id==="numbering_and_crossref_consistent"){ var re=/第[一二三四五六七八九十0-9]+章|(?:图|表)\s*\d+|\[\d+\]/g; passed=multisetEqual(original.match(re)||[],revised.match(re)||[]); detail="编号一致性"; }
+      else if(g.id==="no_placeholder_or_slop"){ passed=placeholders===0; detail=placeholders?("发现 "+placeholders+" 处占位/待补"):"无占位符"; }
+      else if(g.id==="word_count_budget"){ var min=ctx.minLengthRatio||0.5, max=ctx.maxLengthRatio||1.6; passed=ratio>=min&&ratio<=max; detail="篇幅比例 "+ratio.toFixed(2); }
+      else if(g.id==="style_coherence_and_anti_ai"){ var bad=qa.issues.filter(function(i){return i.type==="模板化表达"||i.type==="长句与分号";}).length; var oldBad=origQa.issues.filter(function(i){return i.type==="模板化表达"||i.type==="长句与分号";}).length; passed=bad<=oldBad; detail="文风问题 "+oldBad+" → "+bad; }
+      else if(g.id==="toc_pages_synced"){ if(ctx.layoutLinkage==="none"||!ctx.layoutLinkage){ skipped=true; detail="未启用排版联动"; } else { passed=ctx.tocSynced!==false; detail=ctx.tocSynced?"目录与页码已同步":"目录/页码待同步"; } }
+      return {id:g.id,name:g.name,passed:passed,skipped:skipped,detail:detail};
+    });
+    return {passed:checks.every(function(c){return c.passed;}), checks:checks, failedIds:checks.filter(function(c){return !c.passed;}).map(function(c){return c.id;})};
+  }
+  function pageCheck(text, options){
+    options=options||{};
+    var s=String(text||""), noSpace=s.replace(/\s/g,"").length;
+    var charsPerPage=Number(options.charsPerPage)||900;
+    var explicitBreaks=(s.match(/\f/g)||[]).length;
+    var estimatedPages=Math.max(1,explicitBreaks+1,Math.ceil(noSpace/charsPerPage));
+    var issues=[];
+    if(/\f/.test(s)) issues.push({severity:"低",type:"手动分页",excerpt:"检测到 "+explicitBreaks+" 个手动分页符",advice:"核对分页处是否存在孤行或空白页"});
+    s.split(/\n+/).forEach(function(p,i){ if(p.replace(/\s/g,"").length>800) issues.push({severity:"中",type:"过长段落",excerpt:"第 "+(i+1)+" 段约 "+p.replace(/\s/g,"").length+" 字",advice:"拆分长段落并检查跨页后的承接"}); });
+    if(!/(第[一二三四五六七八九十0-9]+章|^[一二三四五六七八九十]+、)/m.test(s)) issues.push({severity:"低",type:"标题层级",excerpt:"未识别到章节标题",advice:"按学校模板设置标题样式与层级"});
+    return {estimatedPages:estimatedPages,charsNoSpace:noSpace,issues:issues};
+  }
+
+
+  return {
+    VERSION: "3.2.0",
+    MODULE_DEFS: MODULE_DEFS, DEFAULT_TEMPLATES: DEFAULT_TEMPLATES, DEFAULT_SETTINGS: DEFAULT_SETTINGS,
+    mergeDefaults: mergeDefaults, deepClone: deepClone,
+    estimateUsage: estimateUsage, protectTokens: protectTokens, restoreTokens: restoreTokens, autoRevise: autoRevise,
+    splitParagraphs: splitParagraphs, charDiff: charDiff, diffParagraphs: diffParagraphs, composeFromDecisions: composeFromDecisions,
+    generateTaskbook: generateTaskbook, generateProposal: generateProposal, generateSlides: generateSlides,
+    checkQuality: checkQuality, safeFixText: safeFixText, generateCreatorDrafts: generateCreatorDrafts,
+    parseChartData: parseChartData, renderChartSVG: renderChartSVG, GATE_DEFS: GATE_DEFS, PPT_THEMES: PPT_THEMES, getPptTheme: getPptTheme, extractProtectedItems: extractProtectedItems, verifyProtectedIntegrity: verifyProtectedIntegrity, similarityScore: similarityScore, longestCommonSubstring: longestCommonSubstring, evaluateRewrite: evaluateRewrite, evaluateGates: evaluateGates, pageCheck: pageCheck, ACADEMIC_DEFAULTS: ACADEMIC_DEFAULTS, PPT_DEFAULTS: PPT_DEFAULTS, getAcademicDefaults: getAcademicDefaults, getPptDefaults: getPptDefaults, estimateHumanizerRisk: estimateHumanizerRisk, detectDiagramType: detectDiagramType
+  };
+});
 (function(){
   "use strict";
   var P3_EXT_KEY = "paperos.extra.v1";
@@ -10075,31 +10791,6 @@ globalThis.P3_REVERSE_INTEL = {"meta": {"source": "https://lyu.ai-or.com", "capt
     var s=String(text||""); var chars=s.length, charsNoSpace=s.replace(/\s/g,"").length;
     var base=Number.isFinite(Number(pts))?Number(pts):10;
     return {chars:chars, charsNoSpace:charsNoSpace, estTokens:Math.ceil(chars/4), estPoints:Number((charsNoSpace/1000*base).toFixed(2))};
-  }
-  function p3Protect(text){
-    var tokens=[], s=String(text||"");
-    var patterns=[/\$\$[\s\S]*?\$\$/g,/\\\([\s\S]*?\\\)/g,/\$[^$\n]{1,120}\$/g,/https?:\/\/[^\s)，。；;]+/g,/10\.\d{4,9}\/[^\s，。；;]+/g,/\[\d+(?:\s*[-–,，、]\s*\d+)*\]/g,/[（(][^（）()\n]{1,30}(?:19|20)\d{2}[a-z]?[）)]/g,/[A-Za-zα-ωΑ-Ω][A-Za-z0-9_α-ωΑ-Ω]*(?:\s*[=<>+−\-×÷/]\s*[A-Za-z0-9_α-ωΑ-Ω.]+)+/g,
-/\b(?:19|20)\d{2}\b/g,/\b\d+(?:\.\d+)?%?\b/g];
-    patterns.forEach(function(re){ s=s.replace(re,function(m){ var k="⟦P"+tokens.length+"⟧"; tokens.push(m); return k; }); });
-    return {text:s,tokens:tokens};
-  }
-  function p3Restore(s,tokens){ for(var i=0;i<tokens.length;i++) s=s.split("⟦P"+i+"⟧").join(tokens[i]); return s; }
-  function p3AutoRevise(text, english, protect){
-    var lines=String(text||"").replace(/\r\n/g,"\n").split("\n"), out=[], changes=[];
-    lines.forEach(function(line){
-      if(!line.trim()){ out.push(""); return; }
-      var g = protect !== false ? p3Protect(line) : {text:line,tokens:[]};
-      var s=g.text;
-      s=s.replace(/[\u00a0\u3000]+/g," ").replace(/[ \t]+/g," ").replace(/ {2,}/g," ").trim();
-      var pairs = english ? [[/In conclusion[,，]?\s*/gi,"Overall, "],[/It is worth noting that\s*/gi,"Notably, "],[/First of all[,，]?\s*/gi,"First, "],[/Secondly[,，]?\s*/gi,"Second, "],[/In addition[,，]?\s*/gi,"Additionally, "],[/Due to the fact that\s*/gi,"Because "],[/has a significant impact on/gi,"affects"],[/plays an important role in/gi,"contributes to"]] : [[/综上所述[，,]?\s*/g,"因此，"],[/由此可见[，,]?\s*/g,"可见，"],[/值得注意的是[，,]?\s*/g,"需要注意的是，"],[/需要指出的是[，,]?\s*/g,"需要说明的是，"],[/众所周知[，,]?\s*/g,""],[/显而易见[，,]?\s*/g,""],[/不可否认的是[，,]?\s*/g,""],[/毋庸置疑[，,]?\s*/g,""],[/除此之外[，,]?\s*/g,"此外，"],[/与此同时[，,]?\s*/g,"同时，"],[/在此基础上[，,]?\s*/g,"据此，"],[/总而言之[，,]?\s*/g,"总体而言，"],[/首先[，,]\s*/g,""],[/其次[，,]\s*/g,"进一步，"],[/最后[，,]\s*/g,"最终，"],[/对其进行了研究/g,"研究了其"],[/具有一定的/g,"具有"],[/非常重要/g,"重要"],[/非常显著/g,"显著"],[/；/g,"。"],[/——/g,"，"],[/，，+/g,"，"],[/。。+/g,"。"],[/\s+([，。；：！？])/g,"$1"]];
-      pairs.forEach(function(p){ s=s.replace(p[0],p[1]); });
-      s=s.replace(/\s+([，。；：！？])/g,"$1").replace(/^[，。；：]+/,"").trim();
-      var restored=p3Restore(s,g.tokens), raw=protect !== false ? p3Restore(g.text,g.tokens) : g.text;
-      if(restored !== raw) changes.push({from:raw,to:restored});
-      out.push(restored !== raw ? restored : line);
-    });
-    var revised=out.join("\n");
-    return {revised:revised, changed:revised!==String(text||""), changes:changes};
   }
   function p3ParseJson(txt){
     var s=String(txt||"").trim().replace(/^\x60{3}(?:json)?\s*/i,"").replace(/\x60{3}$/,"");
@@ -10129,7 +10820,7 @@ globalThis.P3_REVERSE_INTEL = {"meta": {"source": "https://lyu.ai-or.com", "capt
   function p3ReadPending(){ try{ return JSON.parse(localStorage.getItem(P3_PENDING_KEY)||"{}"); }catch(e){ return {}; } }
   function p3WritePending(p){ localStorage.setItem(P3_PENDING_KEY, JSON.stringify(p)); }
   function p3SavePendingJob(jobId,job){ var pending=p3ReadPending(); pending[jobId]=job; p3WritePending(pending); }
-  var p3Inflight={};
+  var p3Inflight=Object.create(null);
   async function p3StartAiJob(kind, payload, prompt, requestKey){
     if(!cindy.tasks) throw Error("当前 Cindy 未提供任务接口");
     requestKey=String(requestKey||p3Id("p3-request"));
@@ -10162,30 +10853,34 @@ globalThis.P3_REVERSE_INTEL = {"meta": {"source": "https://lyu.ai-or.com", "capt
     try{ return await promise; } finally { delete p3Inflight[requestKey]; }
   }
   async function p3ReadOutput(job, r){
-    var after=null, found=null, last=null;
+    if(!r.outputMessageId) throw Error("任务未返回最终消息编号，请在原任务中核对结果");
+    var after=null, cursors=new Set();
     do{
       var page=await cindy.tasks.readMessages({taskId:job.taskId,limit:100,...(after?{after:after}:{})});
-      var items=page.items||[];
-      items.forEach(function(it){ if(it && typeof it.content==="string" && it.content.trim()){ last=it; if(r.outputMessageId && it.id===r.outputMessageId) found=it; } });
+      var msg=(page.items||[]).find(function(it){return it && it.id===r.outputMessageId;});
+      if(msg && typeof msg.content==="string" && msg.content.trim()) return msg.content;
       after=page.nextCursor;
-    }while(after && !found);
-    var msg=found || (last && last.content !== job.prompt ? last : null);
-    return String((msg && msg.content) || (r.preview && r.preview.text) || "");
+      if(cursors.has(after)) break;
+      cursors.add(after);
+    }while(after);
+    throw Error("未读到该任务的完整回复，请稍后恢复任务");
   }
   function p3NormalizeRefine(job, content){
     var parsed=p3ParseJson(content);
     var arr=Array.isArray(parsed)?parsed:(parsed && Array.isArray(parsed.paragraphs)?parsed.paragraphs:null);
-    if(arr && arr.every(function(x){ return typeof x === "string"; })) return arr;
-    var fallback=p3SplitParagraphs(content);
-    return fallback.length ? fallback : [""];
+    if(!arr || !arr.length || !arr.every(function(x){return typeof x==="string" && x.trim() && globalThis.PaperOSCore.splitParagraphs(x).length===1;}))
+      throw Error("精修结果缺少有效段落，请核对原任务回复");
+    if(job.payload.paragraphCount && arr.length!==job.payload.paragraphCount)
+      throw Error("精修结果段落数与原文不一致，请核对原任务回复");
+    return arr;
   }
   function p3NormalizeDrafts(job, content){
     var parsed=p3ParseJson(content);
     var arr=Array.isArray(parsed)?parsed:(parsed && Array.isArray(parsed.drafts)?parsed.drafts:null);
-    if(arr && arr.length){
+    if(arr && arr.length && arr.every(function(x){return x && typeof (x.content||x.body)==="string" && (x.content||x.body).trim();})){
       return arr.map(function(x,i){ return {id:"ai-draft-"+Date.now()+"-"+i,title:String(x.title||(job.payload.titles&&job.payload.titles[0])||"未命名"),variant:Number(x.variant)||1,angle:String(x.angle||(job.payload.differentAngles?"模型规划角度":"综合论证")),length:Number(job.payload.length)||1200,style:job.payload.style||"学术论文",outline:Array.isArray(x.outline)?x.outline:[],content:String(x.content||x.body||"")}; });
     }
-    return [{id:"ai-draft-"+Date.now(),title:(job.payload.titles&&job.payload.titles[0])||"未命名",variant:1,angle:job.payload.differentAngles?"模型规划角度":"综合论证",length:Number(job.payload.length)||1200,style:job.payload.style||"学术论文",outline:[],content:String(content||"")}];
+    throw Error("创作结果缺少有效正文，请核对原任务回复");
   }
   async function p3PollAiJob(jobId){
     var pending=p3ReadPending(), job=pending[jobId];
@@ -10208,8 +10903,9 @@ globalThis.P3_REVERSE_INTEL = {"meta": {"source": "https://lyu.ai-or.com", "capt
     try{
       var a=m.args||{};
       if(m.tool==="refine_document"){
+        if(!String(a.text||"").trim()) throw Error("请输入精修正文");
         var d=p3ReadExt();
-        var res=p3AutoRevise(a.text||"", !!a.english, a.protect !== false);
+        var res=globalThis.PaperOSCore.autoRevise(a.text, {english:!!a.english, protect:a.protect !== false});
         var job={id:p3Id("refine"),at:new Date().toISOString(),title:String(a.text||"").slice(0,24)+"…",project:a.project||"",original:String(a.text||""),revised:res.revised,decisions:[],result:res.revised,mode:a.mode||"paragraph"};
         d.refineJobs=d.refineJobs||[]; d.refineJobs.unshift(job); if(d.refineJobs.length>30) d.refineJobs.length=30;
         var pts=(d.settings&&d.settings.global&&d.settings.global.pointsPerK)||10;
@@ -10221,6 +10917,8 @@ globalThis.P3_REVERSE_INTEL = {"meta": {"source": "https://lyu.ai-or.com", "capt
       if(m.tool==="create_articles"){
         var d2=p3ReadExt();
         var titles=Array.isArray(a.titles)?a.titles:p3SplitParagraphs(a.titles||"");
+        titles=titles.map(function(t){return String(t||"").trim();}).filter(Boolean);
+        if(!titles.length) throw Error("请输入创作题目");
         var drafts=p3GenerateDrafts({titles:titles,requirements:a.requirements||"",style:a.style||"学术论文",length:a.length||1200,variants:a.variants||1,differentAngles:!!a.differentAngles});
         var job2={id:p3Id("creator"),at:new Date().toISOString(),project:a.project||"",spec:{titles:titles,style:a.style||"学术论文",length:a.length||1200,variants:a.variants||1,requirements:a.requirements||"",webSearch:false},drafts:drafts};
         d2.creatorJobs=d2.creatorJobs||[]; d2.creatorJobs.unshift(job2); if(d2.creatorJobs.length>20) d2.creatorJobs.length=20;
@@ -10276,12 +10974,14 @@ globalThis.P3_REVERSE_INTEL = {"meta": {"source": "https://lyu.ai-or.com", "capt
       }
 
       if(m.tool==="usage_summary"){
-        var d4=p3ReadExt(); var events=(d4.usageEvents||[]).filter(function(e){ return !a.project || e.project===a.project; });
+        var d4=p3ReadExt();
+        function inProject(e){return !a.project || e.project===a.project;}
+        var events=(d4.usageEvents||[]).filter(inProject);
         var limit=Math.max(1,Math.min(100,Number(a.limit)||20));
         var totalChars=0,totalPoints=0; events.forEach(function(e){ totalChars+=Number(e.chars)||0; totalPoints+=Number(e.points)||0; });
-        cindy.send({type:"tool-result",callId:m.callId,ok:true,result:{project:a.project||null,totalEvents:events.length,totalChars:totalChars,totalPoints:Number(totalPoints.toFixed(2)),refineJobs:(d4.refineJobs||[]).length,creatorJobs:(d4.creatorJobs||[]).length,recent:events.slice(0,limit)}}); return;
+        cindy.send({type:"tool-result",callId:m.callId,ok:true,result:{project:a.project||null,totalEvents:events.length,totalChars:totalChars,totalPoints:Number(totalPoints.toFixed(2)),refineJobs:(d4.refineJobs||[]).filter(inProject).length,creatorJobs:(d4.creatorJobs||[]).filter(inProject).length,recent:events.slice(0,limit)}}); return;
       }
-    }catch(e){ cindy.send({type:"tool-result",callId:m.callId,ok:true,result:{error:e.message}}); return; }
+    }catch(e){ cindy.send({type:"tool-result",callId:m.callId,ok:false,error:e.message}); return; }
   }
   async function handleAction(m){
     if(m.op==="p3RefineStart"){
@@ -10289,7 +10989,7 @@ globalThis.P3_REVERSE_INTEL = {"meta": {"source": "https://lyu.ai-or.com", "capt
       var opts=m.options||{};
       var rules=(opts.english?"Use clear academic English. ":"使用客观、简洁的中文学术语体。")+(opts.protect!==false?"保留文献角标、数字、变量、公式、DOI与URL。":"")+"只修改表达，不添加事实，不编造文献或数据，不改变段落数量。只返回JSON数组，每个元素是一段修改后的文字，不要Markdown代码块。"+(opts.retryAttempt?" 上次改写仍与原文过于相似或改变了受保护内容，本次请显著重组句式和表达，但必须保持原意，并原样保留所有公式、引文、数字和变量符号。":"");
       var prompt=rules+"\n"+JSON.stringify({style:opts.style||"",paragraphs:paras});
-      return await p3StartAiJob("refine",{title:(paras[0]||"").slice(0,20)},prompt,m.requestKey);
+      return await p3StartAiJob("refine",{title:(paras[0]||"").slice(0,20),paragraphCount:paras.length},prompt,m.requestKey);
     }
     if(m.op==="p3RefinePoll") return await p3PollAiJob(m.jobId);
     if(m.op==="p3CreatorStart"){

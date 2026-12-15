@@ -1691,8 +1691,8 @@
     "requires": []
   },
   "command": "论文研究",
-  "releaseNotes": "PaperOS 3.3.0 融合 3.2.0 受保护精修与可编辑 Office 导出、2.12.0 答辩 PPT 阶段/原稿三模式保护及全新独立「优秀案例库」：新增 exemplar_library 工具与顶栏「优秀案例库」主标签，落地 S/A/B/C 四级质量校验、九类任务精准匹配、案例驱动七步前置流程、私人历史作品脱敏隔离、项目内匹配案例视图与 paperos-sources/cases.py 案例对标核验脚本。",
+  "releaseNotes": "修复精修时嵌套引文和跨行公式被改写、任务预览被当作成稿、待审阅段落在 Word 中标记错误等问题。项目用量按项目单独统计，窄窗口可访问全部工作台。",
   "description": "案例驱动的学术与报告工作台：集成独立优秀案例库（S/A/B/C 分级、9 类任务精准匹配、结构拆解与私人历史作品脱敏隔离）、PPT 开题/毕业答辩阶段与三模式原稿保护、受保护内容精修对照与可编辑 Office 导出、五大项目分类流程与双维隔离资料库。",
-  "whenToUse": "单篇优先 plan_batch，在当前对话完成，勿自动启动画布。制作任何学术或报告材料前先用 exemplar_library(action=match) 检索并拆解同类型真实优秀案例（按 S/A/B/C 分级，严格隔离作业报告与毕业论文及未脱敏私稿）；项目、进度与知识库用 project_workspace、project_knowledge、zotero_sync；批量制作、画布与 AI 编排用 production_board；专业匹配用 resolve_research_skill；精修、创作、模板、用量与逆向资料用 refine_document、create_articles、manage_templates、usage_summary、reverse_reference。",
-  "version": "3.3.0"
+  "whenToUse": "学术论文与报告写作。单篇用 plan_batch 在当前对话完成，先用 exemplar_library 匹配同类真实案例，区分文种与私稿权限。项目、进度、知识库与 Zotero 用 project_workspace、project_knowledge、zotero_sync；批量画布用 production_board；专业匹配用 resolve_research_skill；精修、创作、模板、用量与逆向资料用 refine_document、create_articles、manage_templates、usage_summary、reverse_reference。",
+  "version": "3.3.1"
 }

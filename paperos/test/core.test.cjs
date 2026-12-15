@@ -118,3 +118,19 @@ assert.equal(slides12.slides[0].page, 1);
 assert.equal(slides12.slides[11].title, '致谢与问答');
 assert.equal(core.generateSlides({title:'六页', targetSlides:6, duration:6}).slides.length, 6);
 console.log('paperos-core PPT blueprint tests: OK');
+
+for(const literal of ['（张三[1]，2020）','（Smith，$x$，2020）','⟦P0⟧ 35%', '$$a  b\n非常重要  c$$', '\\[非常重要  x\n  y\\]', '$'+ 'a  '.repeat(80)+'$']){
+  const source='综上所述，'+literal+'。';
+  assert.equal(core.autoRevise(source).revised,'因此，'+literal+'。');
+  const masked=core.protectTokens(source);
+  assert.equal(core.restoreTokens(masked.text,masked.tokens),source);
+}
+assert.equal(core.composeFromDecisions('甲','甲\n乙',['accept','reject']),'甲');
+assert.equal(core.composeFromDecisions('甲','甲\n乙',[]),'甲');
+assert.equal(core.composeFromDecisions('甲\n乙','甲',['accept','accept']),'甲');
+assert.equal(core.verifyProtectedIntegrity('\\[x\\]','\\[y\\]').ok,false);
+
+const layoutSample='  原文\r\n\r\n  $$a  b\n非常重要  c$$\n末段\n';
+assert.equal(core.splitParagraphs(layoutSample).length,3);
+assert.equal(core.composeFromDecisions(layoutSample,layoutSample.replace('原文','建议'),[]),layoutSample);
+assert.equal(core.composeFromDecisions(layoutSample,layoutSample.replace('原文','建议'),['accept']),layoutSample.replace('原文','建议'));

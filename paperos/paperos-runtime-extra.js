@@ -25,31 +25,6 @@
     var base=Number.isFinite(Number(pts))?Number(pts):10;
     return {chars:chars, charsNoSpace:charsNoSpace, estTokens:Math.ceil(chars/4), estPoints:Number((charsNoSpace/1000*base).toFixed(2))};
   }
-  function p3Protect(text){
-    var tokens=[], s=String(text||"");
-    var patterns=[/\$\$[\s\S]*?\$\$/g,/\\\([\s\S]*?\\\)/g,/\$[^$\n]{1,120}\$/g,/https?:\/\/[^\s)，。；;]+/g,/10\.\d{4,9}\/[^\s，。；;]+/g,/\[\d+(?:\s*[-–,，、]\s*\d+)*\]/g,/[（(][^（）()\n]{1,30}(?:19|20)\d{2}[a-z]?[）)]/g,/[A-Za-zα-ωΑ-Ω][A-Za-z0-9_α-ωΑ-Ω]*(?:\s*[=<>+−\-×÷/]\s*[A-Za-z0-9_α-ωΑ-Ω.]+)+/g,
-/\b(?:19|20)\d{2}\b/g,/\b\d+(?:\.\d+)?%?\b/g];
-    patterns.forEach(function(re){ s=s.replace(re,function(m){ var k="⟦P"+tokens.length+"⟧"; tokens.push(m); return k; }); });
-    return {text:s,tokens:tokens};
-  }
-  function p3Restore(s,tokens){ for(var i=0;i<tokens.length;i++) s=s.split("⟦P"+i+"⟧").join(tokens[i]); return s; }
-  function p3AutoRevise(text, english, protect){
-    var lines=String(text||"").replace(/\r\n/g,"\n").split("\n"), out=[], changes=[];
-    lines.forEach(function(line){
-      if(!line.trim()){ out.push(""); return; }
-      var g = protect !== false ? p3Protect(line) : {text:line,tokens:[]};
-      var s=g.text;
-      s=s.replace(/[\u00a0\u3000]+/g," ").replace(/[ \t]+/g," ").replace(/ {2,}/g," ").trim();
-      var pairs = english ? [[/In conclusion[,，]?\s*/gi,"Overall, "],[/It is worth noting that\s*/gi,"Notably, "],[/First of all[,，]?\s*/gi,"First, "],[/Secondly[,，]?\s*/gi,"Second, "],[/In addition[,，]?\s*/gi,"Additionally, "],[/Due to the fact that\s*/gi,"Because "],[/has a significant impact on/gi,"affects"],[/plays an important role in/gi,"contributes to"]] : [[/综上所述[，,]?\s*/g,"因此，"],[/由此可见[，,]?\s*/g,"可见，"],[/值得注意的是[，,]?\s*/g,"需要注意的是，"],[/需要指出的是[，,]?\s*/g,"需要说明的是，"],[/众所周知[，,]?\s*/g,""],[/显而易见[，,]?\s*/g,""],[/不可否认的是[，,]?\s*/g,""],[/毋庸置疑[，,]?\s*/g,""],[/除此之外[，,]?\s*/g,"此外，"],[/与此同时[，,]?\s*/g,"同时，"],[/在此基础上[，,]?\s*/g,"据此，"],[/总而言之[，,]?\s*/g,"总体而言，"],[/首先[，,]\s*/g,""],[/其次[，,]\s*/g,"进一步，"],[/最后[，,]\s*/g,"最终，"],[/对其进行了研究/g,"研究了其"],[/具有一定的/g,"具有"],[/非常重要/g,"重要"],[/非常显著/g,"显著"],[/；/g,"。"],[/——/g,"，"],[/，，+/g,"，"],[/。。+/g,"。"],[/\s+([，。；：！？])/g,"$1"]];
-      pairs.forEach(function(p){ s=s.replace(p[0],p[1]); });
-      s=s.replace(/\s+([，。；：！？])/g,"$1").replace(/^[，。；：]+/,"").trim();
-      var restored=p3Restore(s,g.tokens), raw=protect !== false ? p3Restore(g.text,g.tokens) : g.text;
-      if(restored !== raw) changes.push({from:raw,to:restored});
-      out.push(restored !== raw ? restored : line);
-    });
-    var revised=out.join("\n");
-    return {revised:revised, changed:revised!==String(text||""), changes:changes};
-  }
   function p3ParseJson(txt){
     var s=String(txt||"").trim().replace(/^\x60{3}(?:json)?\s*/i,"").replace(/\x60{3}$/,"");
     var a=s.indexOf("["), o=s.indexOf("{"); var start = a>=0 && (o<0 || a<o) ? a : o;
@@ -78,7 +53,7 @@
   function p3ReadPending(){ try{ return JSON.parse(localStorage.getItem(P3_PENDING_KEY)||"{}"); }catch(e){ return {}; } }
   function p3WritePending(p){ localStorage.setItem(P3_PENDING_KEY, JSON.stringify(p)); }
   function p3SavePendingJob(jobId,job){ var pending=p3ReadPending(); pending[jobId]=job; p3WritePending(pending); }
-  var p3Inflight={};
+  var p3Inflight=Object.create(null);
   async function p3StartAiJob(kind, payload, prompt, requestKey){
     if(!cindy.tasks) throw Error("当前 Cindy 未提供任务接口");
     requestKey=String(requestKey||p3Id("p3-request"));
@@ -111,30 +86,34 @@
     try{ return await promise; } finally { delete p3Inflight[requestKey]; }
   }
   async function p3ReadOutput(job, r){
-    var after=null, found=null, last=null;
+    if(!r.outputMessageId) throw Error("任务未返回最终消息编号，请在原任务中核对结果");
+    var after=null, cursors=new Set();
     do{
       var page=await cindy.tasks.readMessages({taskId:job.taskId,limit:100,...(after?{after:after}:{})});
-      var items=page.items||[];
-      items.forEach(function(it){ if(it && typeof it.content==="string" && it.content.trim()){ last=it; if(r.outputMessageId && it.id===r.outputMessageId) found=it; } });
+      var msg=(page.items||[]).find(function(it){return it && it.id===r.outputMessageId;});
+      if(msg && typeof msg.content==="string" && msg.content.trim()) return msg.content;
       after=page.nextCursor;
-    }while(after && !found);
-    var msg=found || (last && last.content !== job.prompt ? last : null);
-    return String((msg && msg.content) || (r.preview && r.preview.text) || "");
+      if(cursors.has(after)) break;
+      cursors.add(after);
+    }while(after);
+    throw Error("未读到该任务的完整回复，请稍后恢复任务");
   }
   function p3NormalizeRefine(job, content){
     var parsed=p3ParseJson(content);
     var arr=Array.isArray(parsed)?parsed:(parsed && Array.isArray(parsed.paragraphs)?parsed.paragraphs:null);
-    if(arr && arr.every(function(x){ return typeof x === "string"; })) return arr;
-    var fallback=p3SplitParagraphs(content);
-    return fallback.length ? fallback : [""];
+    if(!arr || !arr.length || !arr.every(function(x){return typeof x==="string" && x.trim() && globalThis.PaperOSCore.splitParagraphs(x).length===1;}))
+      throw Error("精修结果缺少有效段落，请核对原任务回复");
+    if(job.payload.paragraphCount && arr.length!==job.payload.paragraphCount)
+      throw Error("精修结果段落数与原文不一致，请核对原任务回复");
+    return arr;
   }
   function p3NormalizeDrafts(job, content){
     var parsed=p3ParseJson(content);
     var arr=Array.isArray(parsed)?parsed:(parsed && Array.isArray(parsed.drafts)?parsed.drafts:null);
-    if(arr && arr.length){
+    if(arr && arr.length && arr.every(function(x){return x && typeof (x.content||x.body)==="string" && (x.content||x.body).trim();})){
       return arr.map(function(x,i){ return {id:"ai-draft-"+Date.now()+"-"+i,title:String(x.title||(job.payload.titles&&job.payload.titles[0])||"未命名"),variant:Number(x.variant)||1,angle:String(x.angle||(job.payload.differentAngles?"模型规划角度":"综合论证")),length:Number(job.payload.length)||1200,style:job.payload.style||"学术论文",outline:Array.isArray(x.outline)?x.outline:[],content:String(x.content||x.body||"")}; });
     }
-    return [{id:"ai-draft-"+Date.now(),title:(job.payload.titles&&job.payload.titles[0])||"未命名",variant:1,angle:job.payload.differentAngles?"模型规划角度":"综合论证",length:Number(job.payload.length)||1200,style:job.payload.style||"学术论文",outline:[],content:String(content||"")}];
+    throw Error("创作结果缺少有效正文，请核对原任务回复");
   }
   async function p3PollAiJob(jobId){
     var pending=p3ReadPending(), job=pending[jobId];
@@ -157,8 +136,9 @@
     try{
       var a=m.args||{};
       if(m.tool==="refine_document"){
+        if(!String(a.text||"").trim()) throw Error("请输入精修正文");
         var d=p3ReadExt();
-        var res=p3AutoRevise(a.text||"", !!a.english, a.protect !== false);
+        var res=globalThis.PaperOSCore.autoRevise(a.text, {english:!!a.english, protect:a.protect !== false});
         var job={id:p3Id("refine"),at:new Date().toISOString(),title:String(a.text||"").slice(0,24)+"…",project:a.project||"",original:String(a.text||""),revised:res.revised,decisions:[],result:res.revised,mode:a.mode||"paragraph"};
         d.refineJobs=d.refineJobs||[]; d.refineJobs.unshift(job); if(d.refineJobs.length>30) d.refineJobs.length=30;
         var pts=(d.settings&&d.settings.global&&d.settings.global.pointsPerK)||10;
@@ -170,6 +150,8 @@
       if(m.tool==="create_articles"){
         var d2=p3ReadExt();
         var titles=Array.isArray(a.titles)?a.titles:p3SplitParagraphs(a.titles||"");
+        titles=titles.map(function(t){return String(t||"").trim();}).filter(Boolean);
+        if(!titles.length) throw Error("请输入创作题目");
         var drafts=p3GenerateDrafts({titles:titles,requirements:a.requirements||"",style:a.style||"学术论文",length:a.length||1200,variants:a.variants||1,differentAngles:!!a.differentAngles});
         var job2={id:p3Id("creator"),at:new Date().toISOString(),project:a.project||"",spec:{titles:titles,style:a.style||"学术论文",length:a.length||1200,variants:a.variants||1,requirements:a.requirements||"",webSearch:false},drafts:drafts};
         d2.creatorJobs=d2.creatorJobs||[]; d2.creatorJobs.unshift(job2); if(d2.creatorJobs.length>20) d2.creatorJobs.length=20;
@@ -225,12 +207,14 @@
       }
 
       if(m.tool==="usage_summary"){
-        var d4=p3ReadExt(); var events=(d4.usageEvents||[]).filter(function(e){ return !a.project || e.project===a.project; });
+        var d4=p3ReadExt();
+        function inProject(e){return !a.project || e.project===a.project;}
+        var events=(d4.usageEvents||[]).filter(inProject);
         var limit=Math.max(1,Math.min(100,Number(a.limit)||20));
         var totalChars=0,totalPoints=0; events.forEach(function(e){ totalChars+=Number(e.chars)||0; totalPoints+=Number(e.points)||0; });
-        cindy.send({type:"tool-result",callId:m.callId,ok:true,result:{project:a.project||null,totalEvents:events.length,totalChars:totalChars,totalPoints:Number(totalPoints.toFixed(2)),refineJobs:(d4.refineJobs||[]).length,creatorJobs:(d4.creatorJobs||[]).length,recent:events.slice(0,limit)}}); return;
+        cindy.send({type:"tool-result",callId:m.callId,ok:true,result:{project:a.project||null,totalEvents:events.length,totalChars:totalChars,totalPoints:Number(totalPoints.toFixed(2)),refineJobs:(d4.refineJobs||[]).filter(inProject).length,creatorJobs:(d4.creatorJobs||[]).filter(inProject).length,recent:events.slice(0,limit)}}); return;
       }
-    }catch(e){ cindy.send({type:"tool-result",callId:m.callId,ok:true,result:{error:e.message}}); return; }
+    }catch(e){ cindy.send({type:"tool-result",callId:m.callId,ok:false,error:e.message}); return; }
   }
   async function handleAction(m){
     if(m.op==="p3RefineStart"){
@@ -238,7 +222,7 @@
       var opts=m.options||{};
       var rules=(opts.english?"Use clear academic English. ":"使用客观、简洁的中文学术语体。")+(opts.protect!==false?"保留文献角标、数字、变量、公式、DOI与URL。":"")+"只修改表达，不添加事实，不编造文献或数据，不改变段落数量。只返回JSON数组，每个元素是一段修改后的文字，不要Markdown代码块。"+(opts.retryAttempt?" 上次改写仍与原文过于相似或改变了受保护内容，本次请显著重组句式和表达，但必须保持原意，并原样保留所有公式、引文、数字和变量符号。":"");
       var prompt=rules+"\n"+JSON.stringify({style:opts.style||"",paragraphs:paras});
-      return await p3StartAiJob("refine",{title:(paras[0]||"").slice(0,20)},prompt,m.requestKey);
+      return await p3StartAiJob("refine",{title:(paras[0]||"").slice(0,20),paragraphCount:paras.length},prompt,m.requestKey);
     }
     if(m.op==="p3RefinePoll") return await p3PollAiJob(m.jobId);
     if(m.op==="p3CreatorStart"){
