@@ -252,6 +252,8 @@
 
   function composeFromDecisions(original, revised, decisions){
     var layout=paragraphLayout(original), a=layout.parts, b=splitParagraphs(revised), out=[];
+    // Preserve an intentionally blank document. This matters for imported templates and spacing-only paragraphs.
+    if(!a.length && !b.length) return String(original || "");
     var n = Math.max(a.length, b.length);
     for(var i=0;i<n;i++){
       var d = decisions && decisions[i] ? decisions[i] : "pending";
@@ -704,7 +706,7 @@
 
 
   return {
-    VERSION: "3.3.2",
+    VERSION: "3.3.3",
     MODULE_DEFS: MODULE_DEFS, DEFAULT_TEMPLATES: DEFAULT_TEMPLATES, DEFAULT_SETTINGS: DEFAULT_SETTINGS,
     mergeDefaults: mergeDefaults, deepClone: deepClone,
     estimateUsage: estimateUsage, protectTokens: protectTokens, restoreTokens: restoreTokens, autoRevise: autoRevise,

@@ -134,3 +134,5 @@ const layoutSample='  原文\r\n\r\n  $$a  b\n非常重要  c$$\n末段\n';
 assert.equal(core.splitParagraphs(layoutSample).length,3);
 assert.equal(core.composeFromDecisions(layoutSample,layoutSample.replace('原文','建议'),[]),layoutSample);
 assert.equal(core.composeFromDecisions(layoutSample,layoutSample.replace('原文','建议'),['accept']),layoutSample.replace('原文','建议'));
+
+for (const blank of ['', '  ', '\n', '  \n  ']) assert.equal(core.composeFromDecisions(blank, blank, []), blank);
