@@ -22,6 +22,9 @@
     try{ return core.mergeDefaults(JSON.parse(localStorage.getItem(EXT_KEY) || "null")); }
     catch(e){ return core.mergeDefaults(null); }
   }
+  window.addEventListener("storage", function(event){
+    if(event.key===EXT_KEY) state=loadState();
+  });
   function saveState(){ localStorage.setItem(EXT_KEY, JSON.stringify(state)); }
   function notice(el, msg, kind){ if(!el) return; el.textContent = msg || ""; el.className = "p3-notice" + (kind ? " " + kind : ""); }
   function downloadBlob(name, data, mime){
@@ -269,13 +272,19 @@
       $("refineCount").className = u.chars > state.settings.global.freeTextLimit ? "over" : "";
       var risk = core.estimateHumanizerRisk(input.value); $("refineEstimate").textContent = "预计 " + u.estPoints + " 点 · 约 " + u.estTokens + " tokens · AI味风险采样 " + risk.riskSampleChars + " 字 / 检测位 " + risk.detectSegments;
     }
-    input.addEventListener("input", updateMeta);
+    function resetReview(){
+      refineState.original=""; refineState.revised=""; refineState.diff=[]; refineState.decisions=[];
+      refineState.previousAttempt=null; refineState.aiHistory=[]; refineState.docxInfo=null;
+      $("refineCompareWrap").hidden=true; $("refineResult").value=""; $("refineNotice").textContent="";
+      updateMeta();
+    }
+    input.addEventListener("input", resetReview);
     $("refineSample").onclick = function(){
       input.value = "综上所述，本研究具有重要意义。首先，随着调查的开展，本文对相关数据进行了分析；研究结果表明指标变化非常重要[1]，总体占比达到35.5%。其次，值得注意的是，该结论与既有研究基本一致[2]；最后，由此可见，后续仍需扩大样本范围并完善变量测量。";
       refineState.sourceDocx = null; refineState.sourceName = "";
-      $("refinePatchDocx").hidden = true; updateMeta();
+      $("refinePatchDocx").hidden = true; resetReview();
     };
-    $("refineClear").onclick = function(){ input.value = ""; refineState = {original:"", revised:"", diff:[], decisions:[], sourceDocx:null, sourceName:"", mode:"paragraph", lang:"zh", integrity:null, evaluation:null, previousAttempt:null, aiHistory:[], docxInfo:null}; $("refineCompareWrap").hidden = true; $("refinePatchDocx").hidden = true; updateMeta(); };
+    $("refineClear").onclick = function(){ input.value = ""; refineState = {original:"", revised:"", diff:[], decisions:[], sourceDocx:null, sourceName:"", mode:"paragraph", lang:"zh", integrity:null, evaluation:null, previousAttempt:null, aiHistory:[], docxInfo:null}; $("refineCompareWrap").hidden = true; $("refinePatchDocx").hidden = true; resetReview(); };
     $("refineFile").onchange = async function(e){
       var f = e.target.files && e.target.files[0]; if(!f) return;
       try{
@@ -285,11 +294,11 @@
           var buf = await f.arrayBuffer();
           var text = await globalThis.PaperOSDocx.extractDocxText(buf);
           refineState.sourceDocx = buf; refineState.sourceName = f.name; refineState.mode = "document";
-          input.value = text; $("refinePatchDocx").hidden = false;
+          input.value = text; resetReview(); $("refinePatchDocx").hidden = false;
           notice($("refineNotice"), "已从 " + f.name + " 读取正文段落；精修后可直接导出保版式修订 Word；多格式段落会保留上标、引文、公式与编号 run，表格和无法安全对齐的段落自动跳过。", "ok");
         } else {
           refineState.sourceDocx = null; refineState.sourceName = f.name; refineState.mode = "paragraph";
-          input.value = await f.text(); $("refinePatchDocx").hidden = true;
+          input.value = await f.text(); resetReview(); $("refinePatchDocx").hidden = true;
           notice($("refineNotice"), "已导入 " + f.name, "ok");
         }
         updateMeta();
@@ -407,12 +416,14 @@
       try{
         notice($("refineNotice"), "正在创建 AI 精修任务…", "");
         var first = await runAiSingle(text, false, baseKey+"-1");
+        if(input.value.trim()!==text) throw Error("原文已更换，未应用旧任务结果");
         var ev1 = core.evaluateRewrite(text, first.revised, {similarityThreshold: state.settings.global.similarityThreshold || 0.88, maxCommonSubstring: state.settings.global.maxCommonSubstring || 80});
         refineState.aiHistory = [{attempt:1, evaluation:ev1, revised:first.revised}];
         if(ev1.needsRetry || !ev1.protectedIntegrity.ok){
           refineState.previousAttempt = first.revised;
           notice($("refineNotice"), "首版相似度 " + ev1.similarity + " 或受保护内容存在差异，正在自动重试一次…", "");
           var second = await runAiSingle(text, true, baseKey+"-2");
+          if(input.value.trim()!==text) throw Error("原文已更换，未应用旧任务结果");
           var ev2 = core.evaluateRewrite(text, second.revised, {similarityThreshold: state.settings.global.similarityThreshold || 0.88, maxCommonSubstring: state.settings.global.maxCommonSubstring || 80});
           refineState.aiHistory.push({attempt:2, evaluation:ev2, revised:second.revised});
           performRevise(second.revised, "AI 精修（已重试一次）", {attempts:2, durationMs:first.durationMs+second.durationMs});
@@ -433,12 +444,15 @@
       if(!saved||!saved.requestKey){ notice($("refineNotice"), "没有可恢复的 AI 任务。", "error"); return; }
       $("refineResume").disabled=true;
       try{
-        input.value=saved.text||input.value; updateMeta();
+        if(input.value.trim() && saved.text && input.value.trim()!==saved.text.trim()) throw Error("当前原文与待恢复任务不同，请先保存并清空当前原文");
+        if(!input.value.trim()){ input.value=saved.text||""; resetReview(); refineState.sourceDocx=null; $("refinePatchDocx").hidden=true; }
+        var resumeSource=input.value;
         var paras=core.splitParagraphs(saved.text||input.value);
         var started=await p3Rpc("p3RefineStart",{requestKey:saved.requestKey,text:saved.text||input.value,paragraphs:paras,options:{protect:$("refineProtect").checked, english:refineState.lang === "english", style:state.settings.global.style, retryAttempt:!!saved.retryAttempt}});
         for(var i=0;i<160;i++){
           var st=await p3Rpc("p3RefinePoll",{jobId:started.jobId});
           if(st.status==="completed"){
+            if(input.value!==resumeSource) throw Error("原文已更换，未应用旧任务结果");
             performRevise(st.revised.join("\n\n"),"AI 精修（恢复）",{attempts:saved.retryAttempt?2:1});
             try{ localStorage.removeItem("paperos.extra.lastRefineResume"); }catch(e){}
             $("refineResume").hidden=true; break;
@@ -454,7 +468,13 @@
       }
       $("refineResume").disabled=false;
     };
-    $("refineAcceptAll").onclick = function(){ refineState.decisions = refineState.decisions.map(function(){ return "accept"; }); renderDiff(); };
+    $("refineAcceptAll").onclick = function(){ var blocked=0;
+      refineState.decisions = refineState.diff.map(function(item){
+        if(item.changed && !core.verifyProtectedIntegrity(item.before,item.after).ok){blocked++; return "reject";}
+        return "accept";
+      });
+      renderDiff();
+      if(blocked) notice($("refineNotice"),blocked+" 段受保护内容不一致，已保留原文。请逐段核对。","error"); };
     $("refineRejectAll").onclick = function(){ refineState.decisions = refineState.decisions.map(function(){ return "reject"; }); renderDiff(); };
     $("refineApply").onclick = function(){ updateResultPreview(); notice($("refineNotice"), "已根据审阅选择合成当前稿。", "ok"); };
     $("refineCopy").onclick = async function(){
@@ -467,11 +487,12 @@
         var paras = ["精修对照记录", "生成时间：" + nowText(), "处理范围：" + refineState.mode, "绑定项目：" + ($("refineProject").value || "未绑定")];
         refineState.diff.forEach(function(item, i){
           var d = refineState.decisions[i] || "pending";
-          paras.push("第 " + (i+1) + " 段 · " + (d === "reject" ? "保留原文" : "接受修改"));
+          paras.push("第 " + (i+1) + " 段 · " + (!item.changed ? "无修改" : d === "accept" ? "接受修改" : d === "reject" ? "保留原文" : "待审阅（保留原文）"));
           paras.push("原文：" + item.before);
           paras.push("修改稿：" + item.after);
         });
-        var buf = globalThis.PaperOSDocx ? globalThis.PaperOSDocx.buildDocx("精修对照记录", paras) : new TextEncoder().encode(paras.join("\n\n")).buffer;
+        if(!globalThis.PaperOSDocx) throw Error("Word 导出模块尚未加载");
+        var buf = globalThis.PaperOSDocx.buildDocx("精修对照记录", paras);
         downloadBlob("精修对照记录.docx", new Blob([buf], {type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"}));
         notice($("refineNotice"), "已导出对照 Word。", "ok");
       }catch(e){ notice($("refineNotice"), "导出失败：" + e.message, "error"); }
@@ -830,7 +851,7 @@
       recordUsage("quality", fixed, "安全修复", "");
     };
     $("qaToRefine").onclick = function(){
-      var text = lastQaOriginal || $("qaInput").value; $("refineInput").value = text; showPane("refine");
+      var text = lastQaOriginal || $("qaInput").value; $("refineClear").click(); $("refineInput").value = text; $("refineInput").dispatchEvent(new Event("input")); showPane("refine");
       $("refineMode").value = "paragraph"; $("refineLang").value = "zh";
       $("refineLocal").click();
     };

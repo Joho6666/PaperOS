@@ -1521,8 +1521,8 @@
     "requires": []
   },
   "command": "论文研究",
-  "releaseNotes": "PaperOS 3.2.0：在 2.11 项目分类与文件自动归档基础上，新增公式、引文、数字、变量与表格内容的确定性保护和校验；Word 多 run 改写保留上标引文、公式、编号与表格；AI 精修自动重试一次；加入 12 项质检门禁、原生批注 Word、修改说明表、报告 JSON 与质检包；新增任务幂等、恢复、进度、预计点数和用量账本；新增可编辑 PPTX、按模板规则排版的 Word 与本地评估集。",
+  "releaseNotes": "修复精修时嵌套引文、跨行公式和原文标记被改写的问题，修正新增和删除段落的采纳行为。AI 任务只读取对应的最终回复，并核对精修段落数。窄窗口下导航自动换行。",
   "description": "多类型学术与报告项目工作台：支持项目分类、进度流程、独立知识库、受保护内容精修、创作排版、质检审计包、任务恢复、可编辑 PPTX/Word 输出与脱敏逆向资料检索。",
   "whenToUse": "单篇优先 plan_batch，在当前对话完成，勿自动启动画布。项目、进度与知识库用 project_workspace、project_knowledge、zotero_sync；批量制作、画布与 AI 编排用 production_board；专业匹配用 resolve_research_skill；精修、创作、模板、用量与逆向资料用 refine_document、create_articles、manage_templates、usage_summary、reverse_reference。",
-  "version": "3.2.0"
+  "version": "3.2.1"
 }

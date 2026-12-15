@@ -67,3 +67,13 @@
 @media(max-width:760px){.p3-two,.p3-diff-cols{grid-template-columns:1fr}.p3-pane{padding:14px 3% 38px}.p3-card{padding:13px}.p3-head h1{font-size:21px}}
 @media(prefers-color-scheme:dark){.p3-preview{background:#fff;color:#111}.p3-card textarea,.p3-row input,.p3-row select{background:var(--bg)}}
 
+
+/* Keep every workbench reachable when the host pane is narrow. */
+@media(max-width:820px){
+  #paperTabs{flex-wrap:wrap;height:auto;row-gap:0;justify-content:center}
+  #paperTabs button{min-height:40px}
+}
+
+/* The batch page uses a two-column section grid. Tool cards stack their own content. */
+.p3-pane section.p3-card{display:block}
+.p3-pane [hidden],.p3-pane[hidden]{display:none!important}
