@@ -3,9 +3,6 @@
   "minCindyVersion": "0.1.174",
   "id": "paperos",
   "name": "PaperOS 论文工作台",
-  "description": "多类型学术与报告项目工作台：支持按项目分类（毕业论文、作业/实训报告、开题申报、期刊论文、竞赛汇报）自动匹配进度流程、独立知识库文件与资料数据库，支持 AI 编排与协作。",
-  "whenToUse": "单篇优先 plan_batch，在当前对话完成，勿自动启动画布。论文与报告工作台 PaperOS。按分类管理项目、项目指令与阶段进度用 project_workspace；存查项目知识库资料与笔记用 project_knowledge；从本机/云端 Zotero 或 BibTeX/RIS 导入文献用 zotero_sync；批量制作、画布、AI 编排用 production_board。按专业匹配研究技能用 resolve_research_skill。",
-  "version": "2.11.0",
   "kind": "chip",
   "entry": "main.js",
   "tools": [
@@ -1280,6 +1277,175 @@
           }
         }
       }
+    },
+    {
+      "name": "refine_document",
+      "description": "对论文段落进行规则精修并保存对照任务。确定性保护并校验引文角标、数字、变量、公式、DOI、URL 与表格行；返回修改稿、改动清单和任务编号。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "待精修文本"
+          },
+          "project": {
+            "type": "string",
+            "description": "可选：绑定的论文项目名称"
+          },
+          "english": {
+            "type": "boolean",
+            "description": "是否按英文学术语体处理"
+          },
+          "protect": {
+            "type": "boolean",
+            "description": "是否保护引文、数字与公式，默认 true"
+          }
+        },
+        "required": [
+          "text"
+        ]
+      }
+    },
+    {
+      "name": "create_articles",
+      "description": "按标题、风格、篇幅与差异角度生成创作骨架并保存草稿任务。离线运行，不编造文献或数据。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "titles": {
+            "oneOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "description": "标题列表或每行一个标题的文本"
+          },
+          "requirements": {
+            "type": "string",
+            "description": "通用写作要求"
+          },
+          "style": {
+            "type": "string",
+            "description": "写作风格"
+          },
+          "length": {
+            "type": "integer",
+            "description": "目标字数"
+          },
+          "variants": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "description": "每个标题生成篇数"
+          },
+          "differentAngles": {
+            "type": "boolean",
+            "description": "是否规划差异化角度"
+          },
+          "project": {
+            "type": "string",
+            "description": "可选：绑定项目"
+          }
+        },
+        "required": [
+          "titles"
+        ]
+      }
+    },
+    {
+      "name": "manage_templates",
+      "description": "管理 PaperOS 设置中心的模板库。支持 list、save、delete、export。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "list",
+              "save",
+              "delete",
+              "export"
+            ],
+            "description": "操作类型"
+          },
+          "id": {
+            "type": "string",
+            "description": "模板 ID（编辑或删除时使用）"
+          },
+          "name": {
+            "type": "string",
+            "description": "模板名称"
+          },
+          "type": {
+            "type": "string",
+            "description": "适用模块 ID"
+          },
+          "content": {
+            "type": "string",
+            "description": "模板内容"
+          }
+        },
+        "required": [
+          "action"
+        ]
+      }
+    },
+    {
+      "name": "usage_summary",
+      "description": "查看 PaperOS 本地用量账本、任务保存数量、重试与耗时记录及预计点数汇总。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string",
+            "description": "可选：按项目筛选"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "返回最近记录数量"
+          }
+        }
+      }
+    },
+    {
+      "name": "reverse_reference",
+      "description": "只读查询 PaperOS 内置的脱敏逆向资料，包括目标站点的模块说明、界面控件、接口目录、计费规则与待迁移备查清单。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "关键词，匹配模块名、摘要、字段、接口与备查项"
+          },
+          "module": {
+            "type": "string",
+            "description": "可选：指定模块 id 或名称"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "migrated",
+              "reference",
+              "backlog"
+            ],
+            "description": "可选：按迁移状态筛选"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "返回条数上限"
+          }
+        }
+      }
     }
   ],
   "mainView": {
@@ -1355,5 +1521,8 @@
     "requires": []
   },
   "command": "论文研究",
-  "releaseNotes": "建立统一的论文文件分类管理系统：批量写作、我的资料库与研究项目全面支持拖拽上传，按「格式模板 / 开题报告 / 任务书与计划书 / 参考范文 / 参考文献原文 / 初稿修订稿 / 数据图表 / 导师批注 / 答辩材料」自动分组管理，提供关键材料齐备度视图，并自动将文件分类清单注入 AI 写作指令。"
+  "releaseNotes": "PaperOS 3.2.0：在 2.11 项目分类与文件自动归档基础上，新增公式、引文、数字、变量与表格内容的确定性保护和校验；Word 多 run 改写保留上标引文、公式、编号与表格；AI 精修自动重试一次；加入 12 项质检门禁、原生批注 Word、修改说明表、报告 JSON 与质检包；新增任务幂等、恢复、进度、预计点数和用量账本；新增可编辑 PPTX、按模板规则排版的 Word 与本地评估集。",
+  "description": "多类型学术与报告项目工作台：支持项目分类、进度流程、独立知识库、受保护内容精修、创作排版、质检审计包、任务恢复、可编辑 PPTX/Word 输出与脱敏逆向资料检索。",
+  "whenToUse": "单篇优先 plan_batch，在当前对话完成，勿自动启动画布。项目、进度与知识库用 project_workspace、project_knowledge、zotero_sync；批量制作、画布与 AI 编排用 production_board；专业匹配用 resolve_research_skill；精修、创作、模板、用量与逆向资料用 refine_document、create_articles、manage_templates、usage_summary、reverse_reference。",
+  "version": "3.2.0"
 }

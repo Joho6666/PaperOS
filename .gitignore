@@ -18,3 +18,5 @@ config.json
 /paperos_scan/
 /PaperOS-*.png
 /paperos/*.cindy
+!paperos/evals/fixtures/sample-doc.docx
+/paperos/evals/private/

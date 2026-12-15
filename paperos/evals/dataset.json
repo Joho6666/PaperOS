@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "description": "PaperOS 3.2 合成评估集。private/ 用于用户自行放入真实学校模板和论文样例，不随项目分发。",
+  "cases": [
+    {
+      "id": "formula_and_citation_protection",
+      "input": "综上所述，本研究对合成数据进行了分析，结果非常重要[1]，总体占比达到35.5%。模型为 Y = α + βX + ε。",
+      "expect": { "preserve": ["[1]", "35.5%", "Y = α + βX + ε"], "reject": ["综上所述"] }
+    },
+    {
+      "id": "similarity_requires_retry",
+      "input": "首先，需要指出的是，本研究具有重要意义，并对合成数据进行了分析。",
+      "same": true,
+      "expect": { "needsRetry": true }
+    },
+    {
+      "id": "protected_formula_change_rejected",
+      "input": "回归模型 Y = α + βX + ε 对结果具有解释作用。",
+      "after": "回归模型 Y = α - βX + ε 对结果具有解释作用。",
+      "expect": { "integrityOk": false, "needsRetry": true }
+    },
+    {
+      "id": "gates_twelve_checks",
+      "input": "第一章 绪论\n本研究对合成数据进行了分析[1]，结果见35.5%。",
+      "expect": { "gateCount": 12, "pass": true }
+    },
+    {
+      "id": "gate_detects_number_change",
+      "input": "样本量为320份。",
+      "after": "样本量为329份。",
+      "expect": { "failedGate": "table_numbers_preserved" }
+    },
+    {
+      "id": "page_estimate",
+      "input": "第一章 绪论\n",
+      "repeat": 1900,
+      "expect": { "minPages": 3 }
+    }
+  ]
+}

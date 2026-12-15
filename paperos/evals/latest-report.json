@@ -1,0 +1,71 @@
+{
+  "generatedAt": "2026-12-15T02:57:40.960Z",
+  "skillVersion": "3.2.0",
+  "total": 10,
+  "passed": 10,
+  "failed": 0,
+  "privateSampleCount": 0,
+  "realResults": [],
+  "results": [
+    {
+      "id": "formula_and_citation_protection",
+      "name": "公式、引文、数字与模板化表达处理",
+      "passed": true,
+      "detail": "因此，本研究对合成数据进行了分析，结果重要[1]，总体占比达到35.5%。模型为 Y = α + βX + ε。"
+    },
+    {
+      "id": "similarity_requires_retry",
+      "name": "完全相同的改写触发重试",
+      "passed": true,
+      "detail": "similarity=1"
+    },
+    {
+      "id": "protected_formula_change_rejected",
+      "name": "公式符号变化被保护和重试规则拦截",
+      "passed": true,
+      "detail": "protectedIntegrity"
+    },
+    {
+      "id": "gates_twelve_checks",
+      "name": "12 项质检门禁完整执行",
+      "passed": true,
+      "detail": "checks=12"
+    },
+    {
+      "id": "gate_detects_number_change",
+      "name": "数字变化触发质检门禁",
+      "passed": true,
+      "detail": "protected_objects_conserved,table_numbers_preserved"
+    },
+    {
+      "id": "page_estimate",
+      "name": "页数估算与长段落检查",
+      "passed": true,
+      "detail": "pages=3"
+    },
+    {
+      "id": "sample_docx_roundtrip",
+      "name": "合成多段 DOCX 读取、校验与保版式回写",
+      "passed": true,
+      "detail": "patched=4, skipped=4"
+    },
+    {
+      "id": "audit_package",
+      "name": "批注版 Word、修改说明表与报告 JSON 打包",
+      "passed": true,
+      "detail": "bytes=15726"
+    },
+    {
+      "id": "sample_article_refine",
+      "name": "合成论文段落精修与保护校验",
+      "passed": true,
+      "detail": "changed=true"
+    },
+    {
+      "id": "editable_office_outputs",
+      "name": "可编辑 PPTX 与按规则排版的 Word 结构",
+      "passed": true,
+      "detail": "pptx=18975, docx=3917"
+    }
+  ]
+}
