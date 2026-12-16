@@ -61,12 +61,12 @@ window.paperProjectKB = (() => {
     const hash = await sha256(bytes);
     const excerpt = await extractExcerpt(file, bytes);
     const id = crypto.randomUUID();
-    await tx('readwrite', s => s.put({ bytes, name: file.name, type: file.type || 'application/octet-stream', sha256: hash }, id));
-    return { id, name: file.name, size: file.size, mime: file.type || 'application/octet-stream', sha256: hash, excerpt, hasBlob: true, addedAt: new Date().toISOString() };
+    await rpc('archivePut',{fileId:id,content:await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result.split(',')[1]);r.onerror=()=>reject(Error('文件读取失败'));r.readAsDataURL(file)})});await tx('readwrite', s => s.put({ bytes, name: file.name, type: file.type || 'application/octet-stream', sha256: hash }, id));
+    return { id, name: file.name, size: file.size, mime: file.type || 'application/octet-stream', sha256: hash, excerpt, archived: true, hasBlob: true, addedAt: new Date().toISOString() };
   }
 
   async function getBlob(id) {
-    return tx('readonly', s => s.get(id));
+    const hit=await tx('readonly',s=>s.get(id)).catch(()=>null);if(hit)return hit;const f=JSON.parse(localStorage.getItem('research')||'{}').kbFiles?.find(x=>x.id===id);const data=await rpc('archiveGet',{fileId:id});const bytes=Uint8Array.from(atob(data),c=>c.charCodeAt(0)).buffer;if(f?.sha256&&await sha256(bytes)!==f.sha256)throw Error('归档文件校验失败');return {bytes,name:f?.name,type:f?.mime,sha256:f?.sha256};
   }
 
   async function removeBlob(id) {

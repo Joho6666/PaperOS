@@ -161,3 +161,42 @@ export function createIndexedDB(dir) {
     },
   };
 }
+
+// Implement only the revision queries used by history-core.js. Each snapshot
+// has its own file so a new revision never rewrites a previous one.
+export function createArchive(home) {
+  const dir = path.join(home, 'revisions');
+  const files = path.join(home, 'attachments');
+  fs.mkdirSync(dir, { recursive: true });
+  fs.mkdirSync(files, { recursive: true });
+  const indexes = () => fs.readdirSync(dir).filter(f => /^\d+\.json$/.test(f))
+    .map(f => Number.parseInt(f, 10)).sort((a, b) => b - a);
+  const get = seq => JSON.parse(fs.readFileSync(path.join(dir, seq + '.json'), 'utf8'));
+  return async ({ op, sql = '', params = [], path: name, content }) => {
+    if (op === 'open' || op === 'db.open') return { ok: true };
+    if (op === 'read' || op === 'write') {
+      if (!/^attachments\/[a-f0-9-]{36}\.bin$/i.test(name)) throw Error('附件编号无效');
+      const file = path.join(files, path.basename(name));
+      if (op === 'read') return { ok: true, content: fs.readFileSync(file, 'base64') };
+      atomicWrite(file, Buffer.from(content, 'base64'));
+      return { ok: true };
+    }
+    const ids = indexes();
+    if (op === 'db.check') return { ok: true, healthy: ids.every(id => get(id).seq === id) };
+    if (op !== 'db.exec') throw Error('不支持的存储操作');
+    let rows = [];
+    if (sql.startsWith('INSERT INTO revisions')) {
+      const seq = (ids[0] || 0) + 1;
+      const [stamp, label, payload] = params;
+      const tmp = path.join(dir, seq + '.' + process.pid + '.tmp');
+      atomicWrite(tmp, JSON.stringify({ seq, stamp, label, payload }));
+      try { fs.linkSync(tmp, path.join(dir, seq + '.json')); }
+      finally { fs.unlinkSync(tmp); }
+    } else if (sql.startsWith('SELECT * FROM revisions ORDER BY')) rows = ids.slice(0, 1).map(get);
+    else if (sql.startsWith('SELECT * FROM revisions WHERE seq=?')) rows = ids.filter(id => id === params[0]).map(get);
+    else if (sql.startsWith('SELECT seq,stamp,label FROM revisions WHERE seq <')) {
+      rows = ids.filter(id => id < params[0]).slice(0, 30).map(get).map(({ seq, stamp, label }) => ({ seq, stamp, label }));
+    } else if (!sql.startsWith('CREATE TABLE IF NOT EXISTS revisions')) throw Error('不支持的版本查询');
+    return { ok: true, rows };
+  };
+}

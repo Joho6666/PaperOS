@@ -6,12 +6,13 @@ const sandbox=vm.createContext({console,URL,TextEncoder,TextDecoder,crypto,struc
   navigator:{locks:{request:(_,fn)=>fn()}},BroadcastChannel:class{postMessage(){}},setInterval(){},
   localStorage:{getItem:k=>db.get(k)??null,setItem:(k,v)=>db.set(k,v),removeItem:k=>db.delete(k)},
   fetch:async path=>{assert.equal(path,'/secrets');return {ok:true,json:async()=>[]}},
-  cindy:{onHostMessage:fn=>handle=fn,send:m=>sent.push(m),tasks:{capabilities:async()=>({operations:[]})}}
+  cindy:{library:async()=>({ok:true,rows:[]}),onHostMessage:fn=>handle=fn,send:m=>sent.push(m),tasks:{capabilities:async()=>({operations:[]})}}
 });
 vm.runInContext(fs.readFileSync(__dirname+'/../main.js','utf8'),sandbox);
 const project='合成测试项目',sha256='a'.repeat(64),file_name='样例.docx';
 const report={project,report_type:'similarity',draft_sha256:sha256};
 const args={
+ project_history:{action:'list'},experience_memory:{action:'list',project},
  orchbee_review:{action:"preview",project},create_project:{title:project,discipline:'管理学'},delete_project:{title:project,confirm:true},
  set_detection_policy:{project,similarity:{platform:'PaperPass',limit:20}},
  plan_batch:{lines:project+' | 课程论文 | Word'},external_scan:{batch:'none',id:'01'},

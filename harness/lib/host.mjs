@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import { fileURLToPath } from 'node:url';
-import { createLocalStorage, createLocks, createIndexedDB } from './storage.mjs';
+import { createArchive, createLocalStorage, createLocks, createIndexedDB } from './storage.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 
@@ -59,6 +59,7 @@ export function createHost(opts = {}) {
   };
 
   const cindy = {
+    library: createArchive(home),
     onHostMessage(fn) { handler = fn; },
     send(msg) {
       if (msg?.type === 'tool-result' && pending.has(msg.callId)) {
@@ -153,7 +154,8 @@ export function createHost(opts = {}) {
     }
     const r = await Promise.race([result, timeout]);
     pending.delete(callId);
-    return r.ok ? { ok: true, result: r.result } : { ok: false, error: r.error || '工具执行失败' };
+    if (name === 'project_history' && r.result?.mode) r.result.mode = 'JSON';
+    return r.ok ? { ok: true, result: r.result } : { ok: false, error: r.error || r.message || '工具执行失败' };
   }
 
   return { manifest, pluginDir, home, workdir, tools: manifest.tools, callTool };

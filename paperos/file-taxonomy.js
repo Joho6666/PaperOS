@@ -16,6 +16,7 @@ window.paperFiles = (() => {
     { key: '格式模板', hint: '学校排版原表、格式规范、封面页眉样式' },
     { key: '作业 / 实训报告', hint: '课程作业、实训报告、调研/实习/实验报告与实训日志' },
     { key: '开题报告', hint: '开题报告、开题申请书、开题答辩材料' },
+    { key: '任务书', hint: '学校任务书' }, { key: '计划书', hint: '研究计划书' }, { key: '参考文献', hint: '书目及题录' },
     { key: '任务书 / 计划书', hint: '毕业设计任务书、研究计划书、项目申报书' },
     { key: '参考范文', hint: '相近学位论文、往届优秀范文、结构对标稿' },
     { key: '参考文献原文', hint: '期刊论文 PDF、中英文参考文献全文' },
@@ -30,7 +31,7 @@ window.paperFiles = (() => {
   const KEYS = CATEGORIES.map(c => c.key);
 
   const CORE_BY_SCOPE = {
-    thesis: ['格式模板', '任务书 / 计划书', '开题报告', '参考范文', '参考文献原文', '查重 / AIGC 报告', '交付成品'],
+    thesis: ['格式模板', '任务书', '计划书', '开题报告', '参考文献', '初稿 / 修订稿', '答辩 / 汇报材料', '参考范文', '参考文献原文', '查重 / AIGC 报告', '交付成品'],
     report: ['格式模板', '作业 / 实训报告', '数据与图表', '查重 / AIGC 报告', '交付成品'],
     proposal: ['格式模板', '任务书 / 计划书', '参考范文', '开题报告', '参考文献原文', '交付成品'],
     journal: ['格式模板', '参考文献原文', '数据与图表', '初稿 / 修订稿', '查重 / AIGC 报告', '交付成品'],
@@ -87,6 +88,11 @@ window.paperFiles = (() => {
     if (/\.json$/i.test(low) && /zotero|csl|ref|bib|文献|题录/i.test(low)) return { category: 'Zotero 题录', scope, isBib: true };
     if (/查重|aigc|paperpass|知网检测|维普检测|检测报告|相似|原创度|核验说明|结构验收|本地比对|外部检测|排版复核/i.test(raw)) return { category: '查重 / AIGC 报告', scope, isBib: false };
     if (/模板|格式|排版|规范|样式|封面|附件\d|template/i.test(raw) && !/修订版|定稿|终稿|交付/.test(raw)) return { category: '格式模板', scope, isBib: false };
+    if (/任务书/i.test(raw)&&!/[.]zip$/i.test(raw)) return { category: '任务书', scope, isBib: false };
+    if (/计划书/i.test(raw)&&!/[.]zip$/i.test(raw)) return { category: '计划书', scope, isBib: false };
+    if (/答辩|讲稿|路演|汇报|\.pptx?$/i.test(raw)&&!/[.]zip$/i.test(raw)) return { category: '答辩 / 汇报材料', scope, isBib: false };
+    if (/参考文献|文献清单|题录|\.(bib|ris)$/i.test(raw)&&!/[.]zip$/i.test(raw)) return { category: '参考文献', scope, isBib: false };
+    if (/开题/i.test(raw)&&!/[.]zip$/i.test(raw)) return { category: '开题报告', scope, isBib: false };
     if (/交付|定稿|终稿|修订包|成品|归档|\.zip$/i.test(raw)) return { category: '交付成品', scope, isBib: false };
     if (/开题/i.test(raw)) return { category: '开题报告', scope: scope === 'general' ? 'proposal' : scope, isBib: false };
     if (/实训|作业|调研报告|实习报告|实验报告|课程报告|日志/i.test(raw)) return { category: '作业 / 实训报告', scope: scope === 'general' ? 'report' : scope, isBib: false };

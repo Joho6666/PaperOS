@@ -152,7 +152,8 @@ window.paperCases = (() => {
   }
 
   function writeDB(d) {
-    localStorage.setItem(KEY, JSON.stringify(d));
+    PaperExperience.sync(d,JSON.parse(localStorage.getItem(KEY)||'{}'));
+    localStorage.setItem(KEY, JSON.stringify(d));window.savePaperArchive?.('案例编辑');
     try {
       if (typeof channel !== 'undefined') channel.postMessage({ op: 'research-change' });
     } catch {}

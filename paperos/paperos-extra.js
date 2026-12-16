@@ -50,7 +50,7 @@
       var d = JSON.parse(localStorage.getItem(RESEARCH_KEY) || "{}");
       d.notes = Array.isArray(d.notes) ? d.notes : [];
       d.notes.unshift({id: makeId("note"), project: project, title: title, category: category || "初稿 / 修订稿", tags:["PaperOS "+core.VERSION], sourceRef:"", content: content, pinned:false, created:new Date().toISOString(), updated:new Date().toISOString()});
-      localStorage.setItem(RESEARCH_KEY, JSON.stringify(d));
+      localStorage.setItem(RESEARCH_KEY, JSON.stringify(d));window.savePaperArchive?.('知识笔记');
       bc.postMessage({op:"research-change"});
       return true;
     }catch(e){ return false; }

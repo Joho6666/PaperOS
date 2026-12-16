@@ -32,12 +32,13 @@ test('all plugin tools answer through the harness host', async () => {
     prepare_browser_detection: { project, task_id: 'missing' }, update_browser_detection: { ...report, task_id: 'missing', revision: 1, action: 'pause' },
     plan_literature_search: { jobs: [{ project, queries: ['库存'] }] }, resolve_research_skill: { discipline: '管理学' }, search_research_majors: { query: '管理学' },
     production_board: { action: 'preview', lines: project + ' | 课程论文 | Word' }, project_workspace: { action: 'list' }, project_knowledge: { project, action: 'list' },
+    experience_memory: { project, action: 'list' }, project_history: { action: 'list' },
     exemplar_library: { action: 'list' }, zotero_sync: { action: 'status' }, refine_document: { text: '综上所述，见（张三[1]，2020）。' }, create_articles: { titles: ['示例'] }, manage_templates: { action: 'list' },
   };
   const names = h.tools.map((t) => t.name);
   const order = ['create_project', 'set_detection_policy', 'register_manuscript', 'queue_browser_detection', 'prepare_browser_detection', 'update_browser_detection'];
   const calls = [...order, ...names.filter((n) => !order.includes(n) && n !== 'delete_project'), 'delete_project'];
-  assert.equal(calls.length, 45);
+  assert.equal(calls.length, 47);
   assert.ok(!names.includes('orchbee_review'));
   for (const tool of calls) {
     const schema = h.tools.find((t) => t.name === tool).parameters;
@@ -102,7 +103,7 @@ test('MCP server speaks JSON-RPC over stdio', async () => {
     assert.equal(init.result.serverInfo.name, 'paperos');
     child.stdin.write(JSON.stringify({ jsonrpc: '2.0', method: 'notifications/initialized' }) + '\n');
     const list = await rpc('tools/list', {});
-    assert.equal(list.result.tools.length, 45);
+    assert.equal(list.result.tools.length, 47);
     for (const t of list.result.tools) assert.equal(t.inputSchema.type, 'object', t.name);
     const call = await rpc('tools/call', { name: 'catalog', arguments: {} });
     assert.equal(call.result.isError, false);
@@ -137,7 +138,7 @@ test('HTTP transport requires the bearer token and serves tools', async () => {
     assert.equal(init.result.protocolVersion, '2025-03-26');
     assert.equal((await post({ jsonrpc: '2.0', method: 'notifications/initialized' })).status, 202);
     const list = await (await post({ jsonrpc: '2.0', id: 2, method: 'tools/list' })).json();
-    assert.equal(list.result.tools.length, 45);
+    assert.equal(list.result.tools.length, 47);
     const call = await (await post({ jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'create_project', arguments: { title: 'HTTP 项目' } } })).json();
     assert.equal(call.result.isError, false);
   } finally { server.close(); }
@@ -152,4 +153,21 @@ test('pack-skills writes valid zips with SKILL.md at the root', async () => {
   assert.equal(buf.slice(30, 30 + nameLen).toString(), 'SKILL.md');
   const body = buf.slice(30 + nameLen, 30 + nameLen + size);
   assert.match(zlib.inflateRawSync(body).toString(), /^---\nname: t/);
+});
+
+test('archive restores the original bytes after restart', async () => {
+  const opts = { home: tmp(), workdir: tmp() }, project = '归档测试';
+  const host = createHost(opts);
+  await host.callTool('create_project', { title: project });
+  const file = path.join(opts.workdir, 'report.docx');
+  fs.writeFileSync(file, 'original');
+  const saved = await host.callTool('project_knowledge', { project, action: 'register_file', path: 'report.docx' });
+  const file_id = saved.result.saved[0].id;
+  fs.unlinkSync(file);
+  const next = createHost(opts);
+  const restored = await next.callTool('project_knowledge', { project, action: 'restore_file', file_id });
+  assert.equal(fs.readFileSync(path.join(opts.workdir, restored.result.path), 'utf8'), 'original');
+  const history = await next.callTool('project_history', { action: 'list' });
+  assert.equal(history.result.mode, 'JSON');
+  assert.ok(history.result.rows.length >= 2);
 });

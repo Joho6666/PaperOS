@@ -267,7 +267,7 @@ function autoArchiveStageDeliverables(p,rawDeliverables,stageName='',note=''){
   const name=part.split(/[\\/]/).pop()||part;
   const cat=window.paperFiles?window.paperFiles.normalize(window.paperFiles.classify(name,projCat).category):'交付成品';
   const tags=[...new Set([scopeShort,stageName,'自动归档'].filter(Boolean))];
-  const existing=db.kbFiles.find(x=>x.project===p.title&&(x.localPath===part||x.name===name));
+  const existing=db.kbFiles.find(x=>x.project===p.title&&(x.localPath===part));
   if(existing){
    existing.category=cat;existing.projectCategory=projCat;existing.localPath=part;existing.stageName=stageName||existing.stageName;existing.autoArchived=true;existing.updatedAt=now;
    if(note)existing.note=note;
@@ -8917,7 +8917,7 @@ window.addEventListener('storage',e=>{if(e.key===key)sync()})
 if(typeof channel!=='undefined')channel.addEventListener('message',e=>{if(e.data?.op==='research-change'&&snapshot!==localStorage.getItem(key))sync()});
 function save(){
  if(snapshot!==localStorage.getItem(key)){sync();alert('其他窗口或 AI 更新了项目。本次更改未保存，请核对后重试。');return}
- try{const data=JSON.stringify(db);localStorage.setItem(key,data);snapshot=data}
+ try{PaperExperience.sync(db,JSON.parse(snapshot||'{}'));const data=JSON.stringify(db);localStorage.setItem(key,data);window.savePaperArchive?.('研究项目编辑');snapshot=data}
  catch(err){sync();alert('保存失败，请先导出资料并检查本机存储空间。');return}
  render()
 }
@@ -9294,11 +9294,29 @@ function renderRoadmap(p){
     del.onclick=()=>{if(del.textContent==='删除阶段'){del.textContent='确认删除';return}p.stages=p.stages.filter(x=>x.id!==s.id);openStageId='';save()};
    }
    const sv=mk(foot,'button','保存备注','primary-sm');sv.type='button';
-   sv.onclick=()=>{s.note=nIn.value.trim();s.deliverables=dIn.value.trim();s.updatedAt=new Date().toISOString();const arc=autoArchiveStageDeliverables(p,s.deliverables,s.name,s.note);openStageId='';save();if(arc)$('handoff').textContent='已保存备注，并自动归档 '+arc+' 份文件到本项目资料库'};
+   sv.onclick=()=>{s.note=nIn.value.trim();s.deliverables=dIn.value.trim();s.updatedAt=new Date().toISOString();const arc=autoArchiveStageDeliverables(p,s.deliverables,s.name,s.note);openStageId='';save();if(arc)$('handoff').textContent='已保存备注，登记了 '+arc+' 条文件路径。未存副本的文件可在资料库导入。'};
   }
  });
 
  const logsBox=$('progressLogs');logsBox.replaceChildren();
+ const exp=PaperExperience.list(p), hints=PaperExperience.recall(db,p).similar;
+ const panel=mk(logsBox,'details',null,'log-item');
+ mk(panel,'summary','项目经验 · '+exp.filter(x=>!x.disabled).length+' 条启用 · '+hints.length+' 条同类建议');
+ mk(panel,'small','在进度中写下具体反馈，如“导师要求表题与表格同页”。关联项目写作时自动带入最近 8 条。停用和删除只影响经验库，原笔记与日志保留。');
+ for(const hint of hints)mk(panel,'div','同类复核 · '+hint);
+ for(const r of exp){
+  const item=mk(panel,'div',null,'log-item');
+  mk(item,'small',r.topic+' · '+r.kind+' · '+fmtTime(r.at)+' · '+r.count+' 次'+(r.disabled?' · 已停用':''));
+  mk(item,'div',r.text);
+  const buttons=mk(item,'div');
+  for(const [label,act] of [[r.disabled?'恢复':'停用',r.disabled?'enable':'disable'],['删除','delete']]){
+   const b=mk(buttons,'button',label,'soft sm');b.type='button';b.onclick=()=>{
+    if(act==='delete'&&b.textContent==='删除'){b.textContent='确认删除';return}
+    PaperExperience.change(p,r.id,act);save();const next=$('progressLogs').querySelector('details');if(next)next.open=true;
+   };
+  }
+ }
+
  $('logCount').textContent='共 '+(p.logs?.length||0)+' 条';
  if(!p.logs?.length){mk(logsBox,'div','还没有进度记录，在概览底部输入一句话即可保存。','empty-hint');return}
  for(const l of p.logs.slice(0,40)){
@@ -9314,14 +9332,14 @@ function renderKB(p){
  const notes=db.notes.filter(x=>x.project===p.title);
  const kb=window.paperProjectKB;
  const selCount=kb?kb.selectedIds(p.title).filter(id=>files.some(f=>f.id===id&&f.hasBlob!==false)).length:0;
- const autoCount=files.filter(f=>f.autoArchived).length;
+ const autoCount=files.filter(f=>f.autoArchived&&f.archived).length;
  $('kbAttachBadge').textContent=files.length?(files.length+' 份文件（'+PROJECT_CATEGORIES[p.category]?.short+'分区'+(autoCount?' · 含 '+autoCount+' 份自动归档':'')+(selCount?' · 已勾 '+selCount+' 份随批次发送':'')+'）'):'尚未导入文件（'+PROJECT_CATEGORIES[p.category]?.short+'分区）';
 
  // Category-specific core materials checklist (作业/报告不会出现“开题报告”等毕设清单)
  const checkBox=$('kbCoreChecklist');checkBox.replaceChildren();
  const coreCats=window.paperFiles?.coreCategoriesFor?window.paperFiles.coreCategoriesFor(p.category):((window.paperFiles?.CATEGORIES||[]).slice(0,5));
  for(const c of coreCats){
-  const cnt=files.filter(f=>normFileCat(f.category)===c.key).length;
+  const cnt=files.filter(f=>f.hasBlob!==false&&normFileCat(f.category)===c.key).length;
   const chip=mk(checkBox,'button',(cnt?'✓ ':'○ ')+c.key+(cnt?' ('+cnt+')':''),'core-chip'+(cnt?' has':''));
   chip.type='button';chip.title=cnt?'点击筛选「'+c.key+'」':'点击设为待上传分类：'+c.hint;
   chip.onclick=()=>{
@@ -9357,17 +9375,20 @@ function renderKB(p){
     const left=mk(top,'div','','kb-title-col');
     const titleRow=mk(left,'div','','kb-title-line');
     mk(titleRow,'b',f.name);
-    if(f.autoArchived)mk(titleRow,'span','自动归档','kb-auto-badge');
+    if(f.archived)mk(titleRow,'span','已存副本','kb-auto-badge');
+    if(f.addedAt)mk(left,'small',new Date(f.addedAt).toLocaleString('zh-CN'));
+    if(f.archiveError)mk(card,'small','补存失败 · '+f.archiveError);
     const metaParts=[f.size?fmtSize(f.size):'',f.stageName?'阶段:'+f.stageName:'',...(f.tags||[]).filter(t=>t!=='自动归档').map(t=>'#'+t)].filter(Boolean);
     mk(left,'small',metaParts.join(' · ')||(f.localPath||'本地归档记录'));
     const right=mk(top,'div','','kb-row-right');
     if(f.hasBlob!==false){
+     const get=mk(right,'button','下载','ghost sm');get.type='button';get.onclick=()=>kb?.downloadFile(f).catch(e=>alert(e.message));
      const chkLabel=mk(right,'label','','chk');
      const chk=mk(chkLabel,'input','');chk.type='checkbox';chk.checked=!!(kb&&kb.isAttached(p.title,f.id));
      chkLabel.append('随批次');
      chk.onchange=()=>{if(kb){kb.toggleAttach(p.title,f.id,chk.checked);renderKB(p);if(el('linked').dataset.project===p.title)updateLinkedBanner(p.title)}};
     }else if(f.localPath){
-     mk(right,'span','已归档','muted-inline');
+     mk(right,'span','仅记录 · 待补存','muted-inline');
     }
     const menuBtn=mk(right,'button','⋯','ghost sm');menuBtn.type='button';menuBtn.title='文件操作';
     menuBtn.onclick=()=>{openFileMenuId=openFileMenuId===f.id?'':f.id;if(openFileMenuId!==f.id)editingFileId='';renderKB(p)};
@@ -9495,7 +9516,7 @@ function render(){
     const f=inp.files[0];inp.value='';if(!f||!window.paperProjectKB)return;
     try{
      const meta=await window.paperProjectKB.putFile(f);
-     let rec=db.kbFiles.find(x=>x.project===current.title&&x.sha256===meta.sha256);
+     let rec=db.kbFiles.find(x=>x.project===current.title&&x.hasBlob!==false&&x.sha256===meta.sha256);
      if(rec){await window.paperProjectKB.removeBlob(meta.id)}
      else{rec={...meta,project:current.title,category:'参考文献原文',note:'关联文献：'+s.title,tags:['参考文献']};db.kbFiles.unshift(rec);window.paperProjectKB.toggleAttach(current.title,rec.id,true)}
      s.kbFileId=rec.id;s.fileName=rec.name;save();
@@ -9573,7 +9594,7 @@ $('deleteProject').onclick=async()=>{
 async function saveProjectFile(projectTitle,file,category,note='',tags=[]){
  const kb=window.paperProjectKB;if(!kb)return null;
  const meta=await kb.putFile(file);
- const dup=db.kbFiles.find(x=>x.project===projectTitle&&x.sha256===meta.sha256);
+ const dup=db.kbFiles.find(x=>x.project===projectTitle&&x.hasBlob!==false&&x.sha256===meta.sha256);
  if(dup){await kb.removeBlob(meta.id);return dup}
  const owner=db.projects.find(x=>x.title===projectTitle);
  const rec={...meta,project:projectTitle,projectCategory:owner?ensureProject(owner).category:'thesis',category,note,tags};
@@ -9721,12 +9742,12 @@ async function importKBFiles(fileList,overrideCat){
     const res=await rpc('zotero',{args:{action:'parse_import',project:current.title,content:await file.text(),filename:file.name}});
     bibAdded+=res.addedCount||0;
    }catch(e){msgs.push(file.name+'：'+e.message)}
-   continue;
+   guessed.cat='参考文献';
   }
   const cat=chosen==='auto'?normFileCat(guessed.cat):normFileCat(chosen);
   try{
    const meta=await kb.putFile(file);
-   if(db.kbFiles.some(x=>x.project===current.title&&x.sha256===meta.sha256)){
+   if(db.kbFiles.some(x=>x.project===current.title&&x.hasBlob!==false&&x.sha256===meta.sha256)){
     await kb.removeBlob(meta.id);msgs.push(file.name+' 已在库中');continue;
    }
    const rec={...meta,project:current.title,projectCategory:current.category||'thesis',category:cat,note:'',tags:[]};
@@ -10092,7 +10113,7 @@ if($('savePromoteCase'))$('savePromoteCase').onclick=()=>{
  }catch(err){$('promoteMsg').textContent=err.message}
 };
 
-function switchTab(mode){
+window.openHistoryProject=id=>{switchTab('study');const p=db.projects.find(x=>x.id===id);if(p){projCatFilter='all';select(p)}};function switchTab(mode){
  const target=mode===true?'study':mode===false?'write':mode;
  el('writePane').hidden=target!=='write';
  el('studyPane').hidden=target!=='study';
