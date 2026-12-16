@@ -6,6 +6,8 @@ PaperOS 是 [Cindy](https://github.com/makecindy/cindy) 的中文学术与报告
 
 **[论文研究工作台 1.8.0](research/)** 是单独安装的配套插件。可按专业名称或代码查找研究方法、证据清单和底稿。[下载安装包](https://github.com/Joho6666/PaperOS/raw/refs/heads/main/dist/joho-research-1.8.0.cindy) · [下载 883 个本科专业对照表](https://github.com/Joho6666/PaperOS/raw/refs/heads/main/research/majors-2026.xlsx)
 
+**[跨 Agent 版](harness/)**：同一套 45 个工具也能在 Claude Code、Codex、Gemini CLI、DeepSeek Harness、Qoder、WorkBuddy、CodeBuddy、豆包工作、Cursor、OpenCode、VS Code Copilot 等工具中使用，支持 MCP 服务器（本机与 HTTP）、Skill 包和命令行，只需要 Node.js 18 以上。
+
 ![自由画布中的写作和演示分支](docs/canvas.png)
 
 ## 仓库目录结构
@@ -18,6 +20,7 @@ PaperOS 是 [Cindy](https://github.com/makecindy/cindy) 的中文学术与报告
 - `docs/CONFIGURATION.md`：**完整配置指南**，涵盖插件保险库密钥（`zotero_api_key`、`originality_api_key`）、本机 Zotero 7 免密直连、OpenAlex/Crossref/DeepSeek 环境变量、Cindy 配套插件及 LibreOffice/字体环境。
 - `research/`：论文研究工作台 1.8.0 与 883 个本科专业指南。
 - `dist/`：已打包好的 `.cindy` 插件安装包。
+- `harness/`：跨 Agent 版，提供 MCP 服务器、命令行与 Skill 包，直接运行 `paperos/` 中的插件代码。
 
 ## PaperOS 3.3.1 修复
 
