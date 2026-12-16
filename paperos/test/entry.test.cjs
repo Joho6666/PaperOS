@@ -12,7 +12,7 @@ vm.runInContext(fs.readFileSync(__dirname+'/../main.js','utf8'),sandbox);
 const project='合成测试项目',sha256='a'.repeat(64),file_name='样例.docx';
 const report={project,report_type:'similarity',draft_sha256:sha256};
 const args={
- create_project:{title:project,discipline:'管理学'},delete_project:{title:project,confirm:true},
+ orchbee_review:{action:"preview",project},create_project:{title:project,discipline:'管理学'},delete_project:{title:project,confirm:true},
  set_detection_policy:{project,similarity:{platform:'PaperPass',limit:20}},
  plan_batch:{lines:project+' | 课程论文 | Word'},external_scan:{batch:'none',id:'01'},
  apply_research_template:{project,template:'管理学'},batch_create_projects:{projects:[{title:'样例二'}]},
@@ -45,6 +45,13 @@ assert.equal(sandbox.PaperOSCore.VERSION,manifest.version);
    }
    if(tool==='external_scan')assert.match(m.result.error,/无效批次/);
    else assert.ok(!m.result?.error,tool+': '+m.result?.error);
+   if(tool==='orchbee_review'){
+     assert.equal(m.result.enabled,false);
+     for(const action of ['start','list','status','environment']){
+       await handle({type:'tool-call',tool,callId:tool,args:{project,action,confirm:true,ai:true}});
+       const blocked=sent.pop();assert.equal(blocked.ok,false);assert.match(blocked.message,/未开启/);
+     }
+   }
    if(tool==='production_board')assert.equal(m.result.jobs.length,1);
    if(tool==='delete_project')assert.equal(m.result.deleted,project);
    if(tool==='refine_document') assert.equal(m.result.revised,'因此，见（张三[1]，2020）。');

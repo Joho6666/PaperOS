@@ -47,6 +47,8 @@ export function createHost(opts = {}) {
   const workdir = path.resolve(opts.workdir || process.env.PAPEROS_WORKDIR || process.cwd());
   const log = opts.log || ((...a) => process.stderr.write(a.map(String).join(' ') + '\n'));
   const manifest = JSON.parse(fs.readFileSync(path.join(pluginDir, 'ghost.json'), 'utf8'));
+  // The standalone host has no Cindy Node worker or opt-in settings page.
+  manifest.tools = manifest.tools.filter(t => t.name !== 'orchbee_review');
   fs.mkdirSync(home, { recursive: true });
 
   const pending = new Map();

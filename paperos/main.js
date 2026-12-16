@@ -10032,9 +10032,9 @@ async function externalScan(m){
  const receipt={...base,...result,attempts:await ledger(batch,g=>g.attempts)};
  await ledger(batch,g=>{g.receipts??={};g.receipts[id]={status:receipt.status,plagiarism_score:receipt.plagiarism_score,ai_assisted_percent:receipt.ai_assisted_percent}});const written=await fs('write','receipt-'+id+'.json',{content:JSON.stringify(receipt)});if(written?.ok===false)throw Error('回执写入失败，请核对记录');return receipt
 }
-cindy.onHostMessage(async m=>{if(m.type!=='tool-call')return;if(globalThis.PaperOS3&&globalThis.PaperOS3.hasTool(m.tool))return globalThis.PaperOS3.handleTool(m);if(researchTools.has(m.tool))return runResearch(m);try{const result=m.tool==='production_board'?await manageProduction(m.args||{}):m.tool==='external_scan'?await externalScan(m):m.tool==='catalog'?{catalog}:m.tool==='plan_batch'?(m.args.graph?graphPlan({...m.args,scanMax:0}):plan({...m.args,scanMax:0})):{...await caps(),scanConfigured:await scanConfigured()};cindy.send({type:'tool-result',callId:m.callId,ok:true,result})}catch(e){cindy.send({type:'tool-result',callId:m.callId,ok:true,result:{error:e.message}})}});
+cindy.onHostMessage(async m=>{if(m.type!=='tool-call')return;if(m.tool==='orchbee_review'){try{return reply(m,await paperReview(m.args,m.callId))}catch(e){return cindy.send({type:'tool-result',callId:m.callId,ok:false,errorCode:'REVIEW_FAILED',message:e.message})}}if(globalThis.PaperOS3&&globalThis.PaperOS3.hasTool(m.tool))return globalThis.PaperOS3.handleTool(m);if(researchTools.has(m.tool))return runResearch(m);try{const result=m.tool==='production_board'?await manageProduction(m.args||{}):m.tool==='external_scan'?await externalScan(m):m.tool==='catalog'?{catalog}:m.tool==='plan_batch'?(m.args.graph?graphPlan({...m.args,scanMax:0}):plan({...m.args,scanMax:0})):{...await caps(),scanConfigured:await scanConfigured()};cindy.send({type:'tool-result',callId:m.callId,ok:true,result})}catch(e){cindy.send({type:'tool-result',callId:m.callId,ok:true,result:{error:e.message}})}});
 const channel=new BroadcastChannel('paperos.v1'), pending=new Map();
-async function action(m){if(globalThis.PaperOS3&&globalThis.PaperOS3.isAction(m.op))return globalThis.PaperOS3.handleAction(m);if(m.op==='zotero')return runZotero(m.args||m);if(m.op==='aiList')return aiList();if(m.op==='aiRead')return aiDraft(m.draftId);if(m.op==='catalog')return catalog;if(m.op==='plan')return m.graph?graphPlan(m):plan(m);if(['tick','pause','resume','retry'].includes(m.op))return tickGraph(m.graphId,m.op,m.nodeId);const c=await caps();const has=k=>{if(!c.operations.includes(k))throw Error('当前 Cindy 不支持 '+k)};
+async function action(m){if(m.op==='orchbeeReview')return paperReview(m.args);if(globalThis.PaperOS3&&globalThis.PaperOS3.isAction(m.op))return globalThis.PaperOS3.handleAction(m);if(m.op==='zotero')return runZotero(m.args||m);if(m.op==='aiList')return aiList();if(m.op==='aiRead')return aiDraft(m.draftId);if(m.op==='catalog')return catalog;if(m.op==='plan')return m.graph?graphPlan(m):plan(m);if(['tick','pause','resume','retry'].includes(m.op))return tickGraph(m.graphId,m.op,m.nodeId);const c=await caps();const has=k=>{if(!c.operations.includes(k))throw Error('当前 Cindy 不支持 '+k)};
  if(m.op==='open'){has('open');return cindy.tasks.open({taskId:m.taskId})}
  if(m.op==='status'){has('getRun');const r=await cindy.tasks.getRun({runId:m.runId});return {status:r.status}}
  if(m.op!=='start')throw Error('未知请求');has('create');has('send');const p=m.graph?graphPlan(m):plan(m),files=m.files||[],a=c.messageAttachments;
@@ -10757,7 +10757,7 @@ globalThis.P3_REVERSE_INTEL = {"meta": {"source": "https://lyu.ai-or.com", "capt
 
 
   return {
-    VERSION: "3.3.3",
+    VERSION: "3.4.1",
     MODULE_DEFS: MODULE_DEFS, DEFAULT_TEMPLATES: DEFAULT_TEMPLATES, DEFAULT_SETTINGS: DEFAULT_SETTINGS,
     mergeDefaults: mergeDefaults, deepClone: deepClone,
     estimateUsage: estimateUsage, protectTokens: protectTokens, restoreTokens: restoreTokens, autoRevise: autoRevise,
@@ -11004,3 +11004,34 @@ globalThis.P3_REVERSE_INTEL = {"meta": {"source": "https://lyu.ai-or.com", "capt
   }
   globalThis.PaperOS3={ hasTool:function(n){return tools.has(n);}, handleTool:handleTool, isAction:function(op){return actions.has(op);}, handleAction:handleAction };
 })();
+async function paperReview(a,callId){
+ const action=a.action||'preview';
+ if(localStorage.getItem('paperos.orchbee.enabled')!=='1'){
+  if(action==='preview')return {enabled:false,workers:0};
+  throw Error('Orchbee 未开启。请先在 PaperOS 设置中心的全局页启用。');
+ }
+ if(action==='environment'){
+  const result=await cindy.node.request({method:'environment',params:{},timeoutMs:10000});
+  if(!result.ok)throw Error(result.message||'环境检查失败');
+  return result.result;
+ }
+ function project(){const d=read(),matches=d.projects.filter(p=>a.projectId?p.id===a.projectId:p.title===a.project);if(matches.length!==1||d.projects.filter(x=>x.title===matches[0].title).length!==1)throw Error('请选择唯一的已保存项目');return {d,p:matches[0]}}
+ const {d,p}=project(),own=k=>d[k].filter(x=>x.project===p.title);
+ const packet={ai:a.ai===true,text:String(a.text||''),instructions:p.instructions||'',categories:own('kbFiles').filter(f=>!f.tags?.includes('Orchbee')).map(f=>f.category),sources:own('sources').map(({title,authors,year,doi,url,verified})=>({title,authors,year,doi,url,verified})),variables:own('data').flatMap(x=>x.variables||[]),outline:own('outlines').flatMap(x=>x.items||[])};
+ if(action==='preview')return {project:p.title,sources:packet.sources.length,variables:packet.variables.length,characters:packet.text.length,workers:packet.ai?3:0};
+ if(!['start','list','status'].includes(action))throw Error('未知核查操作');
+ if(action==='start'&&packet.ai&&(a.confirm!==true||!packet.text.trim()))throw Error('请提供稿件并确认调用三次本机 Codex，可能消耗额度');
+ const r=await cindy.node.request({method:action,params:{projectId:p.id,run:a.run,retry:a.retry,packet:action==='start'?packet:undefined},timeoutMs:38000,...(callId?{callId}:{})});
+ if(!r.ok)throw Error(r.message||'无法连接本机核查服务');
+ const s=r.result;if(action==='list')return s;
+ if(action==='start'||s.report){
+  const {d:latest,p:target}=project();if(target.id!==p.id||target.title!==p.title)throw Error('项目已切换，请重新打开该项目');
+  const marker='Orchbee '+s.run+' '+(s.report?'结果':'派发');
+  if(!target.logs.some(x=>x.text?.startsWith(marker))){
+   const summary=s.report?'本地初筛 '+s.count+' 项提醒，'+(s.state==='partial'?'部分模型失败':'待人工复核'):'状态 '+s.state;
+   if(s.report)registerDeliverableFile(latest,target,{name:'协作核查-'+s.run+'.json',path:s.path,sha256:s.sha256,category:'其他资料',note:summary,stageName:'协作核查',tags:['Orchbee'],excerpt:s.report.issues.map(x=>x.role+' · '+x.text).join('\n')});
+   target.logs.unshift({id:crypto.randomUUID(),at:new Date().toISOString(),stageName:'协作核查',stageId:'',text:marker+' · '+summary});write(latest);
+  }
+ }
+ return s;
+}

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "minCindyVersion": "0.1.174",
+  "minCindyVersion": "0.1.184",
   "id": "paperos",
   "name": "PaperOS 论文工作台",
   "kind": "chip",
@@ -1616,6 +1616,46 @@
           }
         }
       }
+    },
+    {
+      "name": "orchbee_review",
+      "description": "可选，需先在 PaperOS 设置中心启用。按项目进行 Orchbee 核查。preview 预览，start 启动，list 历史，status 读取并归档完成报告。ai 与 confirm 同为 true 才派发 Codex，须用户明确允许模型处理这些材料。retry 为需重跑的已结束批次号。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "run": {
+            "type": "string"
+          },
+          "retry": {
+            "type": "string"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "preview",
+              "start",
+              "list",
+              "status"
+            ]
+          },
+          "ai": {
+            "type": "boolean"
+          },
+          "confirm": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "project",
+          "action"
+        ]
+      }
     }
   ],
   "mainView": {
@@ -1691,8 +1731,14 @@
     "requires": []
   },
   "command": "论文研究",
-  "releaseNotes": "修复空白原稿在审阅合成时被清空的问题。继续保留 3.3.2 的草稿编辑、Word 保护、案例筛选与响应式界面修复。",
+  "releaseNotes": "Orchbee 协作核查改为可选功能，默认关闭。设置中心可开启和检测本机环境。保留单篇写作、项目库与批量工作流。",
   "description": "案例驱动的学术与报告工作台：集成独立优秀案例库（S/A/B/C 分级、9 类任务精准匹配、结构拆解与私人历史作品脱敏隔离）、PPT 开题/毕业答辩阶段与三模式原稿保护、受保护内容精修对照与可编辑 Office 导出、五大项目分类流程与双维隔离资料库。",
-  "whenToUse": "学术论文与报告写作。单篇用 plan_batch 在当前对话完成，先用 exemplar_library 匹配同类真实案例，区分文种与私稿权限。项目、进度、知识库与 Zotero 用 project_workspace、project_knowledge、zotero_sync；批量画布用 production_board；专业匹配用 resolve_research_skill；精修、创作、模板、用量与逆向资料用 refine_document、create_articles、manage_templates、usage_summary、reverse_reference。",
-  "version": "3.3.3"
+  "whenToUse": "单篇 plan_batch，当前对话完成。项目与知识库 project_workspace、project_knowledge、zotero_sync。批量画布 production_board。可选 Orchbee 后台论文协作、并行核查与回收 orchbee_review。专业匹配 resolve_research_skill。精修、创作、模板、用量与逆向资料 refine_document、create_articles、manage_templates、usage_summary、reverse_reference。",
+  "version": "3.4.1",
+  "node": {
+    "entry": "node/review.cjs",
+    "protocol": "json-rpc-stdio",
+    "lifecycle": "on-demand",
+    "idleTimeoutSeconds": 120
+  }
 }

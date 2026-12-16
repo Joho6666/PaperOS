@@ -10108,5 +10108,6 @@ el('studyTab').onclick=()=>switchTab('study');el('writeTab').onclick=()=>switchT
 if(el('casesTab'))el('casesTab').onclick=()=>switchTab('cases');
 el('unlink').onclick=()=>{delete el('linked').dataset.project;el('linked').hidden=true;window.paperShelf?.setScope?.('all');preview()};
 $('sendWriting').onclick=()=>handoffToWriting(null,false);
+$('obOpen').onclick=()=>{$('moreMenu').hidden=true;window.openPaperReview(current)};
 $('sendBoard').onclick=()=>handoffToWriting(stageProgress(current).currentStage,true);
 })();

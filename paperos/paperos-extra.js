@@ -923,6 +923,7 @@
       '<label class="p3-check"><input type="checkbox" id="setCitation" ' + (g.citationProtection ? "checked" : "") + '> 保护引文、角标与 DOI</label><label class="p3-check"><input type="checkbox" id="setNumber" ' + (g.numberProtection ? "checked" : "") + '> 保护数字与公式</label><label class="p3-check"><input type="checkbox" id="setWebSearch" ' + (g.webSearch ? "checked" : "") + '> 默认启用联网检索</label></div>' +
       '<div class="p3-inline-actions"><button type="button" id="setSaveGlobal" class="p3-primary">保存全局设置</button><button type="button" id="setExportAll">导出全部设置与数据</button><label class="p3-upload">导入设置 JSON<input type="file" id="setImportAll" accept=".json"></label><button type="button" id="setResetAll" class="p3-danger">恢复默认设置</button></div>' +
       '<div id="setGlobalNotice" class="p3-notice"></div></section>';
+    window.renderReviewSettings?.(body);
     $("setSaveGlobal").onclick = function(){
       for(const id of ["setPoints","setCharLimit","setWordMB"]){
         const field=$(id); field.required=true;

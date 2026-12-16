@@ -38,6 +38,7 @@ test('all plugin tools answer through the harness host', async () => {
   const order = ['create_project', 'set_detection_policy', 'register_manuscript', 'queue_browser_detection', 'prepare_browser_detection', 'update_browser_detection'];
   const calls = [...order, ...names.filter((n) => !order.includes(n) && n !== 'delete_project'), 'delete_project'];
   assert.equal(calls.length, 45);
+  assert.ok(!names.includes('orchbee_review'));
   for (const tool of calls) {
     const schema = h.tools.find((t) => t.name === tool).parameters;
     const r = await h.callTool(tool, args[tool] || (schema?.properties?.project ? { project } : {}));

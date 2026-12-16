@@ -706,7 +706,7 @@
 
 
   return {
-    VERSION: "3.3.3",
+    VERSION: "3.4.1",
     MODULE_DEFS: MODULE_DEFS, DEFAULT_TEMPLATES: DEFAULT_TEMPLATES, DEFAULT_SETTINGS: DEFAULT_SETTINGS,
     mergeDefaults: mergeDefaults, deepClone: deepClone,
     estimateUsage: estimateUsage, protectTokens: protectTokens, restoreTokens: restoreTokens, autoRevise: autoRevise,

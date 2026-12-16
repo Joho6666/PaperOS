@@ -127,3 +127,14 @@ python -m pip install -r skills/joho-thesis-writing/scripts/requirements.txt
       "model": "deepseek-chat"
     }
     ```
+
+
+<a id="orchbee"></a>
+## Orchbee 协作核查（可选）
+
+PaperOS 3.4.1 面向 Cindy 0.1.184 及以上版本。安装包声明了按需启动的 Node 工作进程，Cindy 可能要求批准这一能力。每台设备默认关闭协作核查，关闭时不探测、不启动 Orchbee。独立 MCP 和 CLI 不提供这项工具。
+
+1. 如需后台核查，在 macOS 或 Linux 安装 [Orchbee](https://orchbee.com/) 和 Node.js 18 以上版本。已在 Apple 芯片 Mac 上测试。插件从用户的 ~/.local/bin、常用系统目录和进程 PATH 查找程序。仅模型审阅需要另装并登录 Codex CLI。
+2. 在 PaperOS 设置中心的全局页勾选 Orchbee，设置立即生效。点「检测环境」查看缺项。选择已保存项目，在更多菜单打开协作核查。可导入 DOCX、TXT、Markdown 或粘贴正文，限 8 万字符。
+3. 本机模式检查登记资料、题录缺项和简单单编号引文，不验证文献原文，不改写 Word。模型模式每次另行勾选并提交，正文、项目要求、提纲、变量及题录会交给本机 Codex 账号的模型服务，最多发起三次任务。仅使用获准处理的脱敏材料。
+4. 输入副本和报告保存在 ~/.local/share/paperos-reviews/ 下。关闭页面后已启动任务可以继续运行。重新打开对应批次或查询 status 时，结果登记到项目资料库和日志。关闭开关隐藏入口并阻止后续调用，不会终止已启动的任务或删除已有资料。
