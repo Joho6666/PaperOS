@@ -137,16 +137,21 @@
       '    <textarea id="refineInput" maxlength="20000" rows="10" placeholder="粘贴需要精修的论文段落（至少 50 字）..."></textarea>',
       '    <div class="p3-meta"><span id="refineCount">0 / 20,000 字符</span><span id="refineEstimate">预计 0 点</span></div>',
       '    <div class="p3-row p3-between">',
-      '      <label class="p3-check"><input type="checkbox" id="refineProtect" checked> 保护文献角标、数字、公式与 DOI</label>',
+      '      <label class="p3-check"><input type="checkbox" id="refineProtect" checked> 精修时保护引文、数字、公式、原话与标记</label>',
       '      <div class="p3-row"><button type="button" id="refineLocal" class="p3-primary">规则精修</button><button type="button" id="refineAI">AI 精修</button><button type="button" id="refineCopyPrompt">复制 AI 指令</button></div>',
       '    </div>',
+      '    <details id="refineComparePanel" class="p3-compare"><summary>已有改稿？粘贴后对照检查</summary>',
+      '      <p>按原文顺序粘贴。每个非空行算一段，代码块和多行公式按整体核对。只在本地比对，不调用 AI，不记用量。</p>',
+      '      <textarea id="refineCandidate" rows="6" aria-label="已有改稿" placeholder="把改稿粘贴到这里，原稿留在上方"></textarea>',
+      '      <button type="button" class="p3-primary" id="refineCheck">对照检查</button>',
+      '    </details>',
       '    <div id="refineNotice" class="p3-notice" role="status"></div>',
       '  </section>',
       '  <section id="refineCompareWrap" class="p3-card" hidden style="margin-top:16px">',
-      '    <div class="p3-row p3-between"><strong>对照审阅</strong><div class="p3-row"><button type="button" id="refineAcceptAll">全部接受</button><button type="button" id="refineRejectAll">全部还原</button></div></div>',
-      '    <div id="refineDiff" class="p3-diff"></div><div id="refineGates" class="p3-notice"></div><div id="refineIntegrity" class="p3-notice"></div><div id="refinePrevWrap" hidden style="margin-top:8px"><h3>上一版（重试前）</h3><textarea id="refinePrevText" rows="5" readonly></textarea></div>',
+      '    <div class="p3-row p3-between"><strong>对照审阅</strong><div class="p3-row"><button type="button" id="refineAcceptAll">接受无提示段</button><button type="button" id="refineRejectAll">全部还原</button></div></div>',
+      '    <div id="refineFindings" class="p3-notice" role="status"></div><div id="refineDiff" class="p3-diff"></div><div id="refineGates" class="p3-notice"></div><div id="refineIntegrity" class="p3-notice"></div><div id="refinePrevWrap" hidden style="margin-top:8px"><h3>上一版（重试前）</h3><textarea id="refinePrevText" rows="5" readonly></textarea></div>',
       '    <div class="p3-row" style="margin-top:10px"><button type="button" id="refineApply" class="p3-primary">应用已选修改</button><button type="button" id="refineCopy">复制纯净全文</button><button type="button" id="refineExportDocx">导出对照 Word</button><button type="button" id="refinePatchDocx" hidden>导出保版式修订 Word</button><button type="button" id="refineAuditDocx">下载批注版 Word</button><button type="button" id="refineResponseDocx">下载说明表 Word</button><button type="button" id="refineReportJson">下载报告 JSON</button><button type="button" id="refineAuditZip">下载质检包</button><button type="button" id="refineSaveProject">写入项目资料</button><button type="button" id="refineSaveJob">保存任务</button></div>',
-      '    <div id="refineResultWrap" hidden style="margin-top:12px"><h3>当前合成稿</h3><textarea id="refineResult" rows="8"></textarea></div>',
+      '    <div id="refineResultWrap" hidden style="margin-top:12px"><h3>当前合成稿</h3><textarea id="refineResult" rows="8" readonly aria-label="当前合成稿"></textarea></div>',
       '  </section>',
       '</main>',
 
@@ -270,53 +275,75 @@
 
   function initRefine(){
     fillProjectSelect($("refineProject"), true);
-    var input = $("refineInput");
+    var input = $("refineInput"), candidate = $("refineCandidate");
+    var readTicket=0, reading=false, busy=false, revision=0;
     function updateMeta(){
       input.maxLength = state.settings.global.freeTextLimit;
       var u = core.estimateUsage(input.value, state.settings.global.pointsPerK);
-      $("refineCount").textContent = u.chars + " / " + state.settings.global.freeTextLimit + " 字符";
+      $("refineCount").textContent = reading ? "正在读取文件…" : u.chars + " / " + state.settings.global.freeTextLimit + " 字符 · " + core.splitParagraphs(input.value).length + " 段";
       $("refineCount").className = u.chars > state.settings.global.freeTextLimit ? "over" : "";
-      var risk = core.estimateHumanizerRisk(input.value); $("refineEstimate").textContent = "预计 " + u.estPoints + " 点 · 约 " + u.estTokens + " tokens · AI味风险采样 " + risk.riskSampleChars + " 字 / 检测位 " + risk.detectSegments;
+      $("refineEstimate").textContent = reading ? "解析完成后再估算" : "本地估算 " + u.estPoints + " 点（不含空白的 " + u.charsNoSpace + " 字符，非实际扣费）";
+      ["refineCheck","refineAI","refineLocal","refineCopyPrompt","refineResume"].forEach(function(id){$(id).disabled=reading||busy;});
+      $("refineFile").disabled=busy;
+      $("refineCompareWrap").hidden=reading||!refineState.original;
     }
     function resetReview(){
+      revision++;
       refineState.original=""; refineState.revised=""; refineState.diff=[]; refineState.decisions=[];
-      refineState.previousAttempt=null; refineState.aiHistory=[]; refineState.docxInfo=null;
-      $("refineCompareWrap").hidden=true; $("refineResult").value=""; $("refineNotice").textContent="";
+      refineState.previousAttempt=null; refineState.aiHistory=[]; refineState.docxInfo=null; refineState.fromCompare=false;
+      refineState.integrity=null; refineState.evaluation=null;
+      $("refineResult").value=""; $("refineNotice").textContent="";
       $("refineMode").value=refineState.mode;
       updateMeta();
     }
+    function replaceSource(){
+      readTicket++; reading=false; candidate.value="";
+      refineState.sourceDocx=null; refineState.sourceName=""; $("refinePatchDocx").hidden=true;
+      resetReview();
+    }
     window.addEventListener("paperos-settings",updateMeta);
-    input.addEventListener("input", resetReview);
+    input.addEventListener("input", function(){
+      // Keep the pasted candidate while correcting paragraph breaks in the original.
+      readTicket++; reading=false;
+      if(refineState.sourceDocx){
+        refineState.sourceDocx=null; refineState.sourceName=""; $("refinePatchDocx").hidden=true;
+        resetReview(); notice($("refineNotice"),"原文已编辑。为避免错段，保版式导出需重新导入原始 Word。",""); return;
+      }
+      resetReview();
+    });
+    candidate.addEventListener("input",function(){if(refineState.fromCompare) resetReview();});
     $("refineSample").onclick = function(){
       input.value = "综上所述，本研究具有重要意义。首先，随着调查的开展，本文对相关数据进行了分析；研究结果表明指标变化非常重要[1]，总体占比达到35.5%。其次，值得注意的是，该结论与既有研究基本一致[2]；最后，由此可见，后续仍需扩大样本范围并完善变量测量。";
-      refineState.sourceDocx = null; refineState.sourceName = ""; refineState.mode="paragraph";
-      $("refinePatchDocx").hidden = true; resetReview();
+      refineState.mode="paragraph"; replaceSource();
     };
-    $("refineClear").onclick = function(){ input.value = ""; $("refineMode").value="paragraph"; refineState = {original:"", revised:"", diff:[], decisions:[], sourceDocx:null, sourceName:"", mode:"paragraph", lang:$("refineLang").value, integrity:null, evaluation:null, previousAttempt:null, aiHistory:[], docxInfo:null}; $("refineCompareWrap").hidden = true; $("refinePatchDocx").hidden = true; resetReview(); };
+    $("refineClear").onclick = function(){input.value=""; refineState.mode="paragraph"; replaceSource();};
     $("refineFile").onchange = async function(e){
       var f = e.target.files && e.target.files[0]; if(!f) return;
+      var ticket=++readTicket; e.target.value="";
+      reading=true; updateMeta(); notice($("refineNotice"),"正在解析 "+f.name,"");
       try{
         if(f.size > state.settings.global.maxWordMB * 1024 * 1024) throw Error("文件超过 " + state.settings.global.maxWordMB + " MB 限制");
+        var buf=null, text;
         if(/\.docx$/i.test(f.name)){
           if(!globalThis.PaperOSDocx) throw Error("DOCX 工具尚未加载");
-          var buf = await f.arrayBuffer();
-          var text = await globalThis.PaperOSDocx.extractDocxText(buf);
-          refineState.sourceDocx = buf; refineState.sourceName = f.name; refineState.mode = "document";
-          input.value = text; resetReview(); $("refinePatchDocx").hidden = false;
-          notice($("refineNotice"), "已从 " + f.name + " 读取正文段落；精修后可直接导出保版式修订 Word；多格式段落会保留上标、引文、公式与编号 run，表格和无法安全对齐的段落自动跳过。", "ok");
-        } else {
-          refineState.sourceDocx = null; refineState.sourceName = f.name; refineState.mode = "paragraph";
-          input.value = await f.text(); resetReview(); $("refinePatchDocx").hidden = true;
-          notice($("refineNotice"), "已导入 " + f.name, "ok");
-        }
-        updateMeta();
-      }catch(err){ notice($("refineNotice"), "读取失败：" + err.message, "error"); }
-      e.target.value = "";
+          buf=await f.arrayBuffer();
+          if(ticket!==readTicket) return;
+          text=await globalThis.PaperOSDocx.extractDocxText(buf);
+        }else if(/\.(txt|md)$/i.test(f.name)) text=await f.text();
+        else throw Error("仅支持 .docx、.txt 和 .md 文件");
+        if(ticket!==readTicket) return;
+        if(!text.trim()) throw Error("没有读到可用正文");
+        refineState.sourceDocx=buf; refineState.sourceName=f.name; refineState.mode=buf?"document":"paragraph";
+        input.value=text; candidate.value=""; resetReview(); $("refinePatchDocx").hidden=!buf;
+        notice($("refineNotice"),"已读取 "+f.name+(buf?"。保版式导出会跳过表格、复杂对象和无法安全对齐的段落。":""),"ok");
+      }catch(err){if(ticket===readTicket) notice($("refineNotice"),"读取失败，保留原稿。"+err.message,"error");}
+      finally{if(ticket===readTicket){reading=false;updateMeta();}}
     };
     $("refineMode").onchange = function(){ refineState.mode = this.value; };
     $("refineLang").onchange = function(){ refineState.lang = this.value; };
 
     function renderDiff(){
+      refineState.docxInfo=null;
       var box = $("refineDiff");
       if(!refineState.diff.length){ box.innerHTML = '<div class="p3-notice">暂无修改结果</div>'; return; }
       box.innerHTML = refineState.diff.map(function(item, i){
@@ -324,12 +351,16 @@
         var right = item.parts.map(function(p){ return p.t === "del" ? "" : (p.t === "ins" ? "<ins>" + esc(p.text) + "</ins>" : esc(p.text)); }).join("");
         var status = refineState.decisions[i] || "pending";
         var statusText = status === "accept" ? "已接受" : status === "reject" ? "保留原文" : (item.changed ? "待审阅" : "无改动");
-        var itemIntegrity = item.changed ? core.verifyProtectedIntegrity(item.before, item.after) : {ok:true,issues:[]};
-        var safety = item.changed && !itemIntegrity.ok ? '<div class="p3-notice error">受保护内容不一致：' + esc(itemIntegrity.issues.map(function(x){return x.type;}).join("、")) + '（默认保留原文，确认后才能接受）</div>' : '';
+        var r=item.review, safety="";
+        if(r && r.hold){
+          var precise=r.issues.map(core.describeIntegrity), flags=r.details.slice(precise.length);
+          if(precise.length) safety+='<div class="p3-notice error"><b>保护项有变化</b>　'+esc(precise.join("、"))+'</div>';
+          if(flags.length) safety+='<div class="p3-notice"><b>请复核原意</b>　'+esc(flags.join("、"))+'</div>';
+        }
         return '<div class="p3-diff-item ' + (status === "accept" ? "accepted" : status === "reject" ? "rejected" : "") + '" data-index="' + i + '">' +
           '<div class="p3-diff-cols"><div class="p3-diff-col"><h4>原文 · 第 ' + (i+1) + ' 段</h4>' + (left || '<span style="color:var(--sub)">（空）</span>') + '</div>' +
           '<div class="p3-diff-col"><h4>修改稿 · ' + statusText + '</h4>' + (right || '<span style="color:var(--sub)">（空）</span>') + '</div></div>' + safety +
-          (item.changed ? '<div class="p3-diff-actions"><button type="button" data-decision="accept" data-i="' + i + '">接受</button><button type="button" data-decision="reject" data-i="' + i + '">保留原文</button><button type="button" data-decision="pending" data-i="' + i + '">恢复待审</button></div>' : '') +
+          (item.changed ? '<div class="p3-diff-actions"><button type="button" data-decision="accept" data-i="' + i + '">' + (r && r.hold ? '已核对，接受此段' : '接受') + '</button><button type="button" data-decision="reject" data-i="' + i + '">保留原文</button><button type="button" data-decision="pending" data-i="' + i + '">恢复待审</button></div>' : '') +
         '</div>';
       }).join("");
       Array.from(box.querySelectorAll("button[data-decision]")).forEach(function(b){ b.onclick = function(){ var i = Number(b.dataset.i); refineState.decisions[i] = b.dataset.decision; renderDiff(); }; });
@@ -354,12 +385,22 @@
     }
     function renderReviewMeta(){
       var gates=currentGates();
-      var html='<strong>质检结果　</strong>'+(gates.passed?'<span style="color:var(--green)">全部通过</span>':'<span style="color:var(--error)">存在未通过项</span>')+'<div class="p3-list">';
+      var risks=refineState.diff.filter(function(d){return d.review && d.review.hold;});
+      var applied=risks.filter(function(d){return refineState.decisions[d.index]==="accept";}).length;
+      var hard=risks.filter(function(d){return d.review.issues.length;}).length;
+      var soft=risks.filter(function(d){return d.review.reviewFlags.length;}).length;
+      var skipped=gates.checks.filter(function(c){return c.skipped;}).length;
+      var msg="改稿有 "+risks.length+" 段需复核。保护项变化 "+hard+" 段，原意疑点 "+soft+" 段，两类可能重叠。";
+      if(risks.length) msg+="已逐段接受 "+applied+" 段，其余保留原文。";
+      notice($("refineFindings"),risks.length?msg:"本地规则未发现保护项或原意疑点。请对照原稿核实事实。",risks.length?"error":"");
+      var html='<strong>当前合成稿　</strong>'+(gates.passed?(gates.checks.length===skipped?'暂无已执行的检查':'已执行项通过'):'存在未通过项')+'，跳过 '+skipped+' 项。'+(applied?'已人工接受 '+applied+' 段带提示的修改。':'')+'<div class="p3-list">';
       gates.checks.forEach(function(c){ var icon=c.skipped?'—':(c.passed?'✓':'✗'); html+='<div class="p3-list-item"><b>'+icon+' '+esc(c.name)+'</b><small>'+esc(c.detail||'')+'</small></div>'; });
       html+='</div>';
       if($("refineGates")) $("refineGates").innerHTML=html;
       var integrity=refineState.original ? core.verifyProtectedIntegrity(refineState.original, assembledResult()) : {ok:true,issues:[]};
-      if($("refineIntegrity")) $("refineIntegrity").innerHTML=integrity.ok?'<span style="color:var(--green)">受保护内容校验通过：公式、引文、数字与符号一致。</span>':'<span style="color:var(--error)">受保护内容校验未通过：'+esc(integrity.issues.map(function(x){return x.type;}).join("、"))+'。有风险段落默认保留原文。</span>';
+      var checkText=integrity.ok?"合成稿中已识别的保护项一致。":"合成稿仍有变化，"+integrity.issues.map(core.describeIntegrity).join("、");
+      if(refineState.docxInfo){var word=refineState.docxInfo;checkText+=" 导出 Word 实际修改 "+word.patched+" 段，跳过 "+word.skipped+" 段。";}
+      notice($("refineIntegrity"),checkText,integrity.ok?"ok":"error");
       if($("refinePrevWrap")){
         if(refineState.previousAttempt){ $("refinePrevWrap").hidden=false; $("refinePrevText").value=refineState.previousAttempt; }
         else $("refinePrevWrap").hidden=true;
@@ -367,19 +408,32 @@
     }
     function performRevise(revised, label, meta){
       meta=meta||{};
-      refineState.original = input.value;
-      refineState.revised = revised;
-      refineState.diff = core.diffParagraphs(refineState.original, revised);
-      refineState.integrity = core.verifyProtectedIntegrity(refineState.original, revised);
-      refineState.evaluation = core.evaluateRewrite(refineState.original, revised, {similarityThreshold: state.settings.global.similarityThreshold || 0.88, maxCommonSubstring: state.settings.global.maxCommonSubstring || 80});
-      refineState.decisions = refineState.diff.map(function(d){ if(!d.changed) return "accept"; return core.verifyProtectedIntegrity(d.before,d.after).ok ? "pending" : "reject"; });
+      var orig=input.value, selection=core.safeSelection(orig,revised);
+      var diff=core.diffParagraphs(orig,revised);
+      selection.held.forEach(function(r){diff[r.paragraph-1].review=r;});
+      refineState.original=orig; refineState.revised=revised; refineState.diff=diff;
+      refineState.fromCompare=!!meta.compare;
+      if(!meta.ai){refineState.previousAttempt=null;refineState.aiHistory=[];}
+      refineState.evaluation=core.evaluateRewrite(orig,revised,{similarityThreshold:state.settings.global.similarityThreshold||0.88,maxCommonSubstring:state.settings.global.maxCommonSubstring||80});
+      refineState.integrity=refineState.evaluation.protectedIntegrity;
+      refineState.decisions=diff.map(function(d,i){
+        if(!d.changed) return "accept";
+        if(d.review && d.review.hold) return "reject";
+        var v=(meta.restore||[])[i];
+        return v==="accept"||v==="reject"?v:"pending";
+      });
       renderDiff();
-      var changed = refineState.diff.filter(function(d){ return d.changed; }).length;
-      var msg = label + "完成：共 " + refineState.diff.length + " 段，其中 " + changed + " 段发生变化；相似度 " + refineState.evaluation.similarity + "。";
-      if(!refineState.integrity.ok) msg += " 受保护内容存在差异：" + refineState.integrity.issues.map(function(x){return x.type;}).join("、") + "。";
-      notice($("refineNotice"), msg, refineState.integrity.ok ? "ok" : "error");
-      recordUsage("refine", refineState.original, label, $("refineProject").value, {similarity:refineState.evaluation.similarity, protectedOk:refineState.integrity.ok, attempts:meta.attempts||1, durationMs:meta.durationMs||0});
+      var msg=label+"完成。共 "+diff.length+" 段，改动 "+selection.changedCount+" 段，需复核 "+selection.held.length+" 段。";
+      if(selection.changedCount) msg+=" 未接受的修改保留原文。";
+      if(meta.compare) msg+=" 本地对照未记用量。";
+      notice($("refineNotice"),msg,selection.held.length?"":"ok");
+      if(!meta.compare && !meta.restore) recordUsage("refine",orig,label,$("refineProject").value,{similarity:refineState.evaluation.similarity,protectedOk:refineState.integrity.ok,held:selection.held.length,attempts:meta.attempts||1,durationMs:meta.durationMs||0});
     }
+    $("refineCheck").onclick=function(){
+      if(!input.value.trim()||!candidate.value.trim()){notice($("refineNotice"),"请分别填写原文与已有改稿。","error");return;}
+      try{performRevise(candidate.value,"本地对照",{compare:true});}
+      catch(error){resetReview();notice($("refineNotice"),error.message,"error");}
+    };
     async function runAiSingle(text, retryAttempt, requestKey){
       var para = core.splitParagraphs(text), t0=Date.now();
       requestKey=requestKey||makeId("refine-req");
@@ -478,13 +532,12 @@
       }
       $("refineResume").disabled=false;
     };
-    $("refineAcceptAll").onclick = function(){ var blocked=0;
-      refineState.decisions = refineState.diff.map(function(item){
-        if(item.changed && !core.verifyProtectedIntegrity(item.before,item.after).ok){blocked++; return "reject";}
-        return "accept";
-      });
+    $("refineAcceptAll").onclick = function(){
+      var selection=core.safeSelection(refineState.original,refineState.revised);
+      refineState.decisions=selection.decisions;
       renderDiff();
-      if(blocked) notice($("refineNotice"),blocked+" 段受保护内容不一致，已保留原文。请逐段核对。","error"); };
+      notice($("refineNotice"),"已接受 "+(selection.changedCount-selection.held.length)+" 段修改，"+selection.held.length+" 段有提示，保留原文。",selection.held.length?"":"ok");
+    };
     $("refineRejectAll").onclick = function(){ refineState.decisions = refineState.decisions.map(function(){ return "reject"; }); renderDiff(); };
     $("refineApply").onclick = function(){ updateResultPreview(); notice($("refineNotice"), "已根据审阅选择合成当前稿。", "ok"); };
     $("refineCopy").onclick = async function(){
@@ -512,9 +565,11 @@
       try{
         var paras = core.splitParagraphs(assembledResult());
         var res = await globalThis.PaperOSDocx.patchDocxParagraphs(refineState.sourceDocx, paras);
+        var inspected = globalThis.PaperOSDocx.inspectDocx ? await globalThis.PaperOSDocx.inspectDocx(res.buffer, true) : {wellformed:null};
+        if(inspected.wellformed===false) throw Error("导出的 Word 结构未通过校验");
         var name = refineState.sourceName.replace(/\.docx$/i, "") + "_修订版.docx";
         downloadBlob(name, new Blob([res.buffer], {type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"}));
-        refineState.docxInfo={patched:res.patched,skipped:res.skipped,wellformed:true}; notice($("refineNotice"), "已导出保版式修订 Word：改写 " + res.patched + " 段，保护性跳过 " + res.skipped + " 段（含表格或无法安全对齐的受保护内容）。原文件未被修改。", "ok");
+        refineState.docxInfo={patched:res.patched,skipped:res.skipped,unchanged:res.unchanged,wellformed:inspected.wellformed!==false}; notice($("refineNotice"), "已导出保版式修订 Word：改写 " + res.patched + " 段，未变化 " + (res.unchanged||0) + " 段，保护性跳过 " + res.skipped + " 段（含表格或无法安全对齐的受保护内容）。原文件未被修改。", "ok");
       }catch(e){ notice($("refineNotice"), "保版式导出失败：" + e.message, "error"); }
     };
     $("refinePatchDocx").addEventListener("click", function(){ setTimeout(function(){ renderReviewMeta(); }, 1200); });
@@ -1014,7 +1069,7 @@
       '<div class="p3-row p3-between" style="margin-top:14px"><h3>最近用量</h3><button type="button" id="usageExport">导出用量 JSON</button><button type="button" id="usageClear" class="p3-danger">清空用量记录</button></div>' +
       '<table class="p3-table"><thead><tr><th>时间</th><th>模块</th><th>项目</th><th>字符数</th><th>预计点数</th><th>说明</th></tr></thead><tbody>' +
       (events.slice(0,60).map(function(e){ return '<tr><td>' + esc(new Date(e.at).toLocaleString()) + '</td><td>' + esc(e.kind) + '</td><td>' + esc(e.project || "-") + '</td><td>' + esc(e.chars) + '</td><td>' + esc(e.points) + '</td><td>' + esc(e.note || "") + '</td></tr>'; }).join("") || '<tr><td colspan="6">暂无记录</td></tr>') +
-      '</tbody></table><p style="color:var(--sub);font-size:12px">用量为本地估算，用于透明展示处理规模，不代表任何第三方平台的实际扣费。</p>' + (function(){ var p=window.PAPEROS_REVERSE_INTEL && window.PAPEROS_REVERSE_INTEL.pricing; if(!p||!p.rates||!p.rates.length) return ""; return "<h3>目标站点公开费率参考（2026-12-15 快照）</h3><table class=\"p3-table\"><thead><tr><th>工具</th><th>点数</th><th>单位</th></tr></thead><tbody>"+p.rates.map(function(r){return "<tr><td>"+esc(r.tool)+"</td><td>"+esc(r.points)+"</td><td>"+esc(r.perCharacters?("每 "+r.perCharacters+" 字符"):"按次/固定")+"</td></tr>";}).join("")+"</tbody></table>"; })() + '</section>';
+      '</tbody></table><p style="color:var(--sub);font-size:12px">用量为本地估算，用于透明展示处理规模，不代表任何第三方平台的实际扣费。</p>' + (function(){ var p=window.PAPEROS_REVERSE_INTEL && window.PAPEROS_REVERSE_INTEL.pricing; if(!p||!p.rates||!p.rates.length) return ""; return "<h3>目标站点公开费率参考（2026-12-17 快照）</h3><table class=\"p3-table\"><thead><tr><th>工具</th><th>点数</th><th>单位</th></tr></thead><tbody>"+p.rates.map(function(r){return "<tr><td>"+esc(r.tool)+"</td><td>"+esc(r.points)+"</td><td>"+esc(r.perCharacters?("每 "+r.perCharacters+" 字符"):"按次/固定")+"</td></tr>";}).join("")+"</tbody></table>"; })() + '</section>';
     $("usageExport").onclick=function(){ downloadBlob("PaperOS-usage-"+new Date().toLocaleDateString("sv-SE")+".json", JSON.stringify(state.usageEvents||[],null,2), "application/json"); };
     $("usageClear").onclick=function(){ if(!confirm("确定清空用量记录？")) return; state.usageEvents=[]; saveState(); renderSettings(); };
   }
@@ -1022,8 +1077,8 @@
   function renderSettingsReverse(body){
     var intel = window.PAPEROS_REVERSE_INTEL || {meta:{},modules:[],apiCatalog:[],backlog:[],pricing:{rates:[]}};
     var statusNames = {migrated:"已实现/已迁移", reference:"仅参考", backlog:"备查"};
-    body.innerHTML = '<section class="p3-card"><div class="p3-row p3-between"><h2>逆向资料库</h2><span class="p3-badge">脱敏摘要 · 2026-12-15</span></div>' +
-      '<p style="color:var(--sub);font-size:12.5px">来自 lyu.ai-or.com 的页面、公开接口与前端资源分析，敏感账号信息已移除。用途：功能对照、后续扩展与备查。</p>' +
+    body.innerHTML = '<section class="p3-card"><div class="p3-row p3-between"><h2>逆向资料库</h2><span class="p3-badge">脱敏摘要 · 2026-12-18 · 第五轮</span></div>' +
+      '<p style="color:var(--sub);font-size:12.5px">来自 lyu.ai-or.com 的页面、公开接口与前端资源分析，敏感账号信息已移除。资料按已确认、推断和边界分层，用于功能对照、后续扩展与备查。</p>' +
       '<div class="p3-row"><label>搜索模块 / 接口 / 备查项<input type="text" id="revSearch" placeholder="例如：改写、文章创作、检测、token、PPT"></label>' +
       '<label>状态<select id="revStatus"><option value="">全部</option><option value="migrated">已实现/已迁移</option><option value="reference">仅参考</option><option value="backlog">备查</option></select></label></div>' +
       '<div id="revStats" class="p3-notice"></div><div id="revContent"></div></section>';
@@ -1046,7 +1101,13 @@
         return !q || blob.indexOf(q) >= 0;
       });
       $("revStats").textContent = "模块 " + mods.length + " / " + (intel.modules||[]).length + " · 接口 " + apis.length + " / " + (intel.apiCatalog||[]).length + " · 备查 " + backlog.length + " / " + (intel.backlog||[]).length;
-      var html = '<h3>模块与界面要点</h3><div class="p3-module-grid">';
+      var r5 = intel.round5, html = "";
+      if(r5 && (!st || st==="reference") && (!q || /第五轮|round5|去\s*ai|改写|润色|aigc/.test(q) || JSON.stringify(r5).toLowerCase().includes(q))){
+        html += '<h3>第五轮 · 文档预览与改稿核对</h3><p class="p3-notice">'+esc(r5.scope)+'</p><div class="p3-list">';
+        (r5.observations||[]).forEach(function(item){ html += '<div class="p3-list-item"><b>'+esc(item.title)+'</b><small>'+esc(item.text)+'</small></div>'; });
+        html += '<div class="p3-list-item"><b>待验证的解释</b><small>'+esc(r5.hypothesis)+'</small></div><div class="p3-list-item"><b>在 PaperOS 中使用</b><small>'+esc(r5.application)+'</small></div></div><p class="p3-notice">'+esc(r5.limits)+'</p>';
+      }
+      html += '<h3>模块与界面要点</h3><div class="p3-module-grid">';
       html += (mods.slice(0,40).map(function(m){
         var refs = (m.apiRefs || []).slice(0,6).map(esc).join("<br>");
         return '<details class="p3-module-card"><summary><b>' + esc(m.name) + '</b> <small>· ' + esc(statusNames[m.migrationStatus] || m.migrationStatus || "") + '</small></summary>' +
@@ -1087,6 +1148,15 @@
         html += '<h3 style="margin-top:14px">算法与前端机制</h3><div class="p3-list">';
         Object.keys(names).forEach(function(k){ if(alg[k]) html += '<div class="p3-list-item"><b>' + esc(names[k]) + '</b><small>' + esc(sums[k] ? sums[k](alg[k]) : JSON.stringify(alg[k]).slice(0,500)) + '</small></div>'; });
         html += '</div>';
+      }
+      var r4 = intel.round4;
+      if(r4){
+        var confirmed = r4.confirmed || {}, lifecycle = confirmed.taskLifecycle || {}, input = confirmed.input || {};
+        html += '<h3 style="margin-top:14px">第四轮可迁移规则</h3><div class="p3-list">' +
+          '<div class="p3-list-item"><b>输入预检查</b><small>上限 ' + esc(input.maxChars || 20000) + ' 字符；最小长度常量 ' + esc(input.minLengthConstant || 10) + '；句末风险只提示，不删除内容。</small></div>' +
+          '<div class="p3-list-item"><b>任务状态</b><small>PROCESSING=' + esc((lifecycle.statusCodes || {}).PROCESSING) + '，SUCCESS=' + esc((lifecycle.statusCodes || {}).SUCCESS) + '，FAILED=' + esc((lifecycle.statusCodes || {}).FAILED) + '；每 ' + esc(lifecycle.pollIntervalMs || 1000) + ' 毫秒轮询。</small></div>' +
+          '<div class="p3-list-item"><b>迁移边界</b><small>服务端提示词、模型权重和完整算法不可见。PaperOS 将质量检查、保护层和重试账本独立维护。</small></div>' +
+          '</div>';
       }
       $("revContent").innerHTML = html;
     }

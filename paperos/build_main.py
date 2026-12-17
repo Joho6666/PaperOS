@@ -15,6 +15,8 @@ assert src.count('async function action(m){')==1
 src=src.replace('async function action(m){',"async function action(m){if(m.op.startsWith('archive'))return archive.action(m);await archive.start();")
 src=open(os.path.join(base,'history-core.js')).read()+chr(10)+src
 intel=json.load(open(os.path.join(base,"reverse-kb","lyu-reverse-intel.json"),encoding="utf-8"))
+with open(os.path.join(base,"paperos-reverse-intel.js"),"w",encoding="utf-8") as web_intel:
+    web_intel.write("window.PAPEROS_REVERSE_INTEL = "+json.dumps(intel,ensure_ascii=False,indent=2)+";\n")
 core=open(os.path.join(base,"paperos-core.js"),encoding="utf-8").read()
 extra=open(os.path.join(base,"paperos-runtime-extra.js"),encoding="utf-8").read()
 prefix="globalThis.P3_REVERSE_INTEL = "+json.dumps(intel,ensure_ascii=False)+";\n"

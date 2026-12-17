@@ -26,6 +26,17 @@
 .p3-notice.error{color:#b13d2d}.p3-notice.ok{color:var(--green)}
 .p3-between{justify-content:space-between;align-items:center}
 .p3-diff{display:grid;gap:12px;margin:12px 0}
+.p3-compare{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.p3-compare summary{color:var(--green);cursor:pointer;font-weight:600}
+.p3-compare p{font-size:12.5px;line-height:1.6;color:var(--sub)}
+#refinePane .p3-meta{gap:6px 16px;flex-wrap:wrap;line-height:1.6}
+#refinePane .p3-diff-item,#refinePane .p3-diff-col,#refinePane .p3-row>*{min-width:0;max-width:100%}
+#refinePane .p3-notice,#refinePane .p3-list-item,#revContent{overflow-wrap:anywhere}
+#refinePane .p3-diff-col{white-space:pre-wrap}
+#refinePane .p3-diff-actions button{white-space:normal}
+#refineFindings{line-height:1.6}
+#revContent .p3-table{table-layout:fixed;width:100%;overflow-wrap:anywhere}
+@media(prefers-color-scheme:dark){#refinePane .p3-notice.error{color:#ffb3a9}}
 .p3-diff-item{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--well,var(--bg))}
 .p3-diff-item.accepted{border-left:3px solid var(--green)}.p3-diff-item.rejected{border-left:3px solid #b13d2d}
 .p3-diff-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}

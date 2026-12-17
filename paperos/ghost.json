@@ -1309,7 +1309,7 @@
     },
     {
       "name": "refine_document",
-      "description": "对论文段落进行规则精修并保存对照任务。确定性保护并校验引文角标、数字、变量、公式、DOI、URL 与表格行；返回修改稿、改动清单和任务编号。",
+      "description": "对论文用本地规则精修并保存任务。提供 candidate 时只对照两稿，返回逐段决定、疑点与保守合成稿，不新增精修任务或用量。",
       "parameters": {
         "type": "object",
         "properties": {
@@ -1328,6 +1328,10 @@
           "protect": {
             "type": "boolean",
             "description": "是否保护引文、数字与公式，默认 true"
+          },
+          "candidate": {
+            "type": "string",
+            "description": "可选的已有改稿，与 text 按段对应。提供后只做本地核对，检查重复引文、原话、公式、数字、Markdown 范围和部分事实变化。"
           }
         },
         "required": [
@@ -1446,7 +1450,7 @@
     },
     {
       "name": "reverse_reference",
-      "description": "只读查询 PaperOS 内置的脱敏逆向资料，包括目标站点的模块说明、界面控件、接口目录、计费规则与待迁移备查清单。",
+      "description": "只读检索脱敏资料。第五轮包括蓝鱼改写的文档预览、朱雀样稿、重复引文与格式风险，可按“第五轮”查询。",
       "parameters": {
         "type": "object",
         "properties": {
@@ -1841,10 +1845,10 @@
     "requires": []
   },
   "command": "论文研究",
-  "releaseNotes": "优先由已连接的 TikHub 搜索插件执行公开案例检索。支持独立密钥模式和故障诊断。",
+  "releaseNotes": "精修对照可直接检查已有改稿。逐段提示重复引文丢失、原话和 Markdown 范围变化以及部分事实疑点，批量接受时保留疑点段的原文。导出报告列明原因。内置第五轮文档预览与改稿实测摘要。",
   "description": "案例驱动的学术与报告工作台：集成独立优秀案例库（S/A/B/C 分级、9 类任务精准匹配、结构拆解与私人历史作品脱敏隔离）、PPT 开题/毕业答辩阶段与三模式原稿保护、受保护内容精修对照与可编辑 Office 导出、五大项目分类流程与双维隔离资料库。",
   "whenToUse": "论文与导师反馈 experience_memory；小红书、抖音案例用 plan_literature_search 的 tikhub。 plan_batch。项目与知识库 project_workspace、project_knowledge、zotero_sync。批量画布 production_board。可选协作 orchbee_review。专业匹配 resolve_research_skill。文稿与资料 refine_document、create_articles、manage_templates、usage_summary、reverse_reference。",
-  "version": "3.8.3",
+  "version": "3.8.4",
   "node": {
     "entry": "node/review.cjs",
     "protocol": "json-rpc-stdio",

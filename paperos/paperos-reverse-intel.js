@@ -1,9 +1,11 @@
 window.PAPEROS_REVERSE_INTEL = {
   "meta": {
     "source": "https://lyu.ai-or.com",
-    "capturedAt": "2026-12-15",
-    "version": "3.1-intel-1",
-    "note": "脱敏逆向摘要；仅用于功能研究与 PaperOS 独立实现"
+    "capturedAt": "2026-12-18",
+    "version": "3.8.4-intel-5",
+    "note": "脱敏逆向摘要；仅用于功能研究与 PaperOS 独立实现；服务端提示词、模型权重和完整算法不在可见范围内",
+    "latestRound": 5,
+    "latestTarget": "https://lyu.ai-or.com/chat-workbench/tools?type=rewrite"
   },
   "modules": [
     {
@@ -5552,5 +5554,188 @@ window.PAPEROS_REVERSE_INTEL = {
       ],
       "inferredPipeline": "analyze → create/start task → segment rewrite/charge → revise → complete; 未实测"
     }
+  },
+  "round4": {
+    "target": "https://lyu.ai-or.com/ai-reduce",
+    "capturedAt": "2026-12-17",
+    "confidence": "confirmed-frontend-and-public-request",
+    "confirmed": {
+      "input": {
+        "maxChars": 20000,
+        "minLengthConstant": 10,
+        "lineSplit": "CRLF 或 LF",
+        "trimCharacters": [
+          "普通空格",
+          "不换行空格",
+          "全角空格"
+        ],
+        "titleWarning": "仅标记未以句末标点结尾的非空行，不删除用户内容",
+        "titleWarningRegex": "/[。.!！?？;；．｡][”’\"'）)】》〉〕］\\]}]*$/"
+      },
+      "modeTree": {
+        "nodeCount": 26,
+        "assembly": "按 parentId 组装树",
+        "nodeFields": [
+          "id",
+          "modeCode",
+          "modeName",
+          "language",
+          "workType",
+          "modeLevel",
+          "status",
+          "ttag"
+        ],
+        "defaultSelection": "中文 → 名称或 workType 含降重 → 优先 zh-dup-all_02/reduce_zero/可降到0",
+        "caveat": "默认选择只说明前端选择器逻辑，不能证明服务端模型身份"
+      },
+      "taskLifecycle": {
+        "submitText": "POST /m/rewrite/website/text",
+        "submitDocument": "POST /m/rewrite/website/document",
+        "parseDocument": "POST /m/rewrite/document/parse",
+        "poll": "GET /m/rewrite/task/{taskId}",
+        "running": "GET /m/rewrite/task/running",
+        "cancel": "POST /m/rewrite/task/cancel",
+        "statusCodes": {
+          "PROCESSING": 0,
+          "SUCCESS": 1,
+          "FAILED": 2
+        },
+        "pollIntervalMs": 1000,
+        "successFields": [
+          "outputText",
+          "executeTime",
+          "consumeCharCount"
+        ],
+        "failureField": "errorMsg"
+      },
+      "documentInput": {
+        "formats": [
+          "docx",
+          "pdf",
+          "txt",
+          "md"
+        ],
+        "maxFileMB": 20,
+        "parseResponse": [
+          "totalCharCount",
+          "processableParagraphs"
+        ],
+        "txtNormalization": [
+          "U+FF61 转中文句号",
+          "不换行空格与全角空格转普通空格",
+          "句末标点后的空白压缩"
+        ],
+        "scope": "第四轮记录。不同入口的格式可能不同，使用时以当前文件选择器为准。"
+      },
+      "detection": {
+        "endpoints": [
+          "POST /m/aigc-detect/5090/text",
+          "POST /m/aigc-detect/5090/file",
+          "GET /m/aigc-detect/5090/report/{id}"
+        ],
+        "meaning": "页面将结果定义为片段被判为 AI 生成的概率，不代表写作水平，也不能代替学校或平台要求",
+        "scoreObservation": "第三轮实验中，页面分数与中高风险字符占比高度一致"
+      }
+    },
+    "inferences": [
+      "服务端模型、隐藏提示词、模型权重和完整算法仍不可见",
+      "前端轮询本身没有内置相似度复核、事实校验或二次重试",
+      "任务生命周期应与 PaperOS 的质量检查、保护对象校验和重试账本分开",
+      "页面展示的用户或余额状态不能当作服务端任务或余额已确认"
+    ],
+    "migration": {
+      "preflight": [
+        "行级句末标点风险提示",
+        "输入长度和文件大小校验",
+        "文档解析统计落账",
+        "工作模式树快照"
+      ],
+      "taskLedger": [
+        "requestKey 幂等键",
+        "提交/解析/轮询/成功/失败/取消/结算事件",
+        "taskId、时间、消耗字符数和错误信息",
+        "未知状态先恢复原任务，不自动重复扣费"
+      ],
+      "qualityLoop": [
+        "保护公式、引文、数字、单位、日期、指标对象和因果关系",
+        "改写后相似度与保护对象完整性检查",
+        "最多自动重试一次并保留前一版",
+        "AIGC 分数只作为本地记录和人工复核依据"
+      ],
+      "ui": [
+        "段落与整篇文档分开适配",
+        "高亮、纯净全文和双栏对照",
+        "任务状态恢复与进度展示",
+        "逆向资料库中区分已确认、推断和备查"
+      ]
+    },
+    "evidence": [
+      "round4/report.md",
+      "round4/summary.json",
+      "round4/endpoint-snapshots.json",
+      "round4/ai-reduce-page.js",
+      "round4/chunks/8825-b3e081aec90c1360.js",
+      "round4/chunks/1676-c7d3b5a4d8baf9f2.js"
+    ],
+    "boundaries": [
+      "未绕过登录、未提取令牌、未探测未公开接口、未提交付费任务",
+      "不能据此承诺学校检测通过或复现目标站点的实际输出质量",
+      "只能迁移公开可见的交互约束和可复核的任务编排思路"
+    ]
+  },
+  "round5": {
+    "date": "2026-12-18",
+    "scope": "合成样本，仅代表观察当时的入口和所选模式。文档预览、付费交付与朱雀试用分开核对。",
+    "sources": [
+      "/chat-workbench/tools?type=rewrite",
+      "/ai-reduce",
+      "/zhuque-workbench"
+    ],
+    "documentInput": {
+      "formats": [
+        "doc",
+        "docx",
+        "txt",
+        "md"
+      ],
+      "maxFileMB": 20
+    },
+    "preview": {
+      "n": 88,
+      "txt": 58,
+      "md": 29,
+      "docx": 1,
+      "ratePer1000": 10,
+      "animationFrames": 14
+    },
+    "observations": [
+      {
+        "title": "文档预览与分段",
+        "text": "同一份 49 字正文含两个空行分隔，TXT 显示 1 段，Markdown 和 DOCX 显示 3 段。把无标点标题移到不同位置，TXT 依次显示 49、38 和 23 字。"
+      },
+      {
+        "title": "换行和格式",
+        "text": "20 份 TXT 预先估算中，段数吻合 20 份，字数吻合 17 份。其余 3 份各多 1 字。加入回车计数条件后，新做的 8 对换行样本都吻合。Markdown 预览计入链接文字和引文，部分标记不计。"
+      },
+      {
+        "title": "点数动画",
+        "text": "88 份预览的稳定点数等于解析字符数除以 100。另一个样本中，屏幕读数从 0.204 变到 0.23，无障碍文本 14 次都为 0.23。只按最终提示核对。"
+      },
+      {
+        "title": "Markdown 交付",
+        "text": "D1 文档交付保留了标题、96 份、80% 和两处相同引文，96 份的加粗丢失。该样本实扣 0.30 点。"
+      },
+      {
+        "title": "朱雀 4.0 与事实核对",
+        "text": "Z5 样稿 4 处引文只剩 2 处，加粗范围偏移，直接引语变化。“没有记录填写所需的时间”被改成“没有要求填写时间”。公式和表格仍在。"
+      },
+      {
+        "title": "段落提醒",
+        "text": "在 /ai-reduce，同样的 13 个字符，80%[1]。结尾未提示，80%。[1] 结尾出现提示。提醒不能证明正文会被排除。"
+      }
+    ],
+    "hypothesis": "TXT 可能先合并部分标点后的空白，再判断合并后各行的结尾。合并、计数、生成和导出须分别验证。",
+    "application": "精修对照按段检验引文次数、原话、格式和事实疑点，批量接受保留风险段。估算只按 PaperOS 自身口径。",
+    "limits": "未验证隐藏的模型、提示词、后端服务拆分或学校检测结果。界面记录不能说明是哪一步丢失信息。"
   }
 };

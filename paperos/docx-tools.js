@@ -149,9 +149,28 @@
     return result;
   }
 
+  async function inspectDocx(arrayBuffer, checkXml = false) {
+    const { entries, document } = directory(arrayBuffer);
+    const xml = decoder.decode(await unpack(document));
+    const list = paragraphs(xml).map(p => p.text);
+    let wellformed = null;
+    if (checkXml && typeof DOMParser !== 'undefined') {
+      const parser = new DOMParser();
+      for (const entry of entries) {
+        if (!/\.(xml|rels)$/i.test(decoder.decode(entry.name))) continue;
+        const part = entry === document ? xml : decoder.decode(await unpack(entry));
+        const doc = parser.parseFromString(part, 'application/xml');
+        if (doc.getElementsByTagName('parsererror').length || (entry === document && doc.documentElement.localName !== 'document')) {
+          throw new Error('Word 中存在无法解析的 XML，已取消导出');
+        }
+      }
+      wellformed = true;
+    }
+    return { paragraphs: list, wellformed };
+  }
+
   async function extractDocxText(arrayBuffer) {
-    const xml = decoder.decode(await unpack(directory(arrayBuffer).document));
-    return paragraphs(xml).map(p => p.text).join('\n');
+    return (await inspectDocx(arrayBuffer)).paragraphs.join('\n');
   }
 
   function replaceRunText(raw, text) {
@@ -170,9 +189,10 @@
     for (const entry of entries) entry.data = await unpack(entry);
     const xml = decoder.decode(document.data);
     const list = paragraphs(xml), edits = [];
-    let skipped = 0;
+    let skipped = 0, unchanged = 0;
     list.forEach((paragraph, i) => {
       const revised = revisedParagraphs[i];
+      if (revised === paragraph.text) { unchanged++; return; }
       if (paragraph.inTable || paragraph.complex || revised == null) { skipped++; return; }
       if (paragraph.nodes.length === 1) {
         if (paragraph.nodes[0].run.protected) { skipped++; return; }
@@ -228,7 +248,8 @@
     for (const edit of ordered) { chunks.push(xml.slice(cursor, edit.start), edit.text); cursor = edit.end; }
     chunks.push(xml.slice(cursor));
     document.data = encoder.encode(chunks.join(''));
-    return { buffer: store(entries), patched: edits.length ? new Set(ordered.map(e => e.pid)).size : 0, skipped, total: list.length };
+    const patchedIndices = Array.from(new Set(ordered.map(e => e.pid)));
+    return { buffer: store(entries), patched: patchedIndices.length, patchedIndices, unchanged, skipped, total: list.length };
   }
 
   function buildDocx(title, paragraphs) {
@@ -261,5 +282,5 @@
         '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style></w:styles>')
     ]);
   }
-  return { extractDocxText, patchDocxParagraphs, buildDocx, crc32 };
+  return { inspectDocx, extractDocxText, patchDocxParagraphs, buildDocx, crc32 };
 });

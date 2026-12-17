@@ -46,6 +46,8 @@ assert.ok(globalThis.PaperOS3.hasTool("refine_document"));
   assert.ok(Array.isArray(poll.revised));
   await globalThis.PaperOS3.handleTool({callId:"c6", tool:"reverse_reference", args:{query:"改写", limit:5}});
   r = sent.pop(); assert.ok(r.ok); assert.ok(r.result.modules.length >= 1 || r.result.apis.length >= 1);
+  await globalThis.PaperOS3.handleTool({callId:"c7", tool:"reverse_reference", args:{query:"第四轮任务状态", limit:5}});
+  r = sent.pop(); assert.ok(r.ok); assert.equal(r.result.round4.confirmed.taskLifecycle.statusCodes.SUCCESS, 1);
   const pollAgain=()=>PaperOS3.handleAction({op:'p3RefinePoll',jobId:start.jobId});
   cindy.tasks.readMessages=async()=>({items:[{id:'old',content:'["此前回复"]'}]});
   await assert.rejects(pollAgain,/完整回复/);

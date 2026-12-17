@@ -20,7 +20,7 @@ with sync_playwright() as p, TemporaryDirectory() as d:
     errors = []
     t.on('pageerror', lambda e: errors.append(str(e)))
     t.route('**/*', route)
-    t.add_init_script(script="""window.cindy={onHostMessage(){},tasks:{capabilities:async()=>({operations:[]})}};""" + (root/'main.js').read_text())
+    t.add_init_script(script="""window.cindy={library:async()=>({ok:true,rows:[]}),onHostMessage(){},send:async()=>({ok:true}),tasks:{capabilities:async()=>({operations:[]})}};""" + (root/'main.js').read_text())
     t.goto('https://localhost/index.html')
     for theme, width in [('light', 1024), ('dark', 320)]:
         t.emulate_media(color_scheme=theme)

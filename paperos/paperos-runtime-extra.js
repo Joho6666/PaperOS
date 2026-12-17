@@ -137,15 +137,22 @@
       var a=m.args||{};
       if(m.tool==="refine_document"){
         if(!String(a.text||"").trim()) throw Error("请输入精修正文");
+        var core=globalThis.PaperOSCore, source=String(a.text);
+        if(Object.prototype.hasOwnProperty.call(a,"candidate")){
+          if(typeof a.candidate!=="string" || !a.candidate.trim()) throw Error("请提供非空的已有改稿");
+          var checked=core.safeSelection(source,a.candidate);
+          cindy.send({type:"tool-result",callId:m.callId,ok:true,result:{mode:"compare",revised:checked.text,changed:source!==checked.text,changedCount:checked.changedCount,held:checked.held,decisions:checked.decisions,notes:"本地按段比对。疑点保留原文，仍需人工核实，未写入精修任务或用量。"}}); return;
+        }
         var d=p3ReadExt();
-        var res=globalThis.PaperOSCore.autoRevise(a.text, {english:!!a.english, protect:a.protect !== false});
-        var job={id:p3Id("refine"),at:new Date().toISOString(),title:String(a.text||"").slice(0,24)+"…",project:a.project||"",original:String(a.text||""),revised:res.revised,decisions:[],result:res.revised,mode:a.mode||"paragraph"};
+        var res=core.autoRevise(source, {english:!!a.english, protect:a.protect !== false});
+        var safe=core.safeSelection(source,res.revised);
+        var job={id:p3Id("refine"),at:new Date().toISOString(),title:source.slice(0,24)+"…",project:a.project||"",original:source,revised:res.revised,decisions:safe.decisions,result:safe.text,mode:a.mode||"paragraph"};
         d.refineJobs=d.refineJobs||[]; d.refineJobs.unshift(job); if(d.refineJobs.length>30) d.refineJobs.length=30;
         var pts=(d.settings&&d.settings.global&&d.settings.global.pointsPerK)??10;
         var usage=p3Estimate(a.text||"",pts);
         d.usageEvents=d.usageEvents||[]; d.usageEvents.unshift({id:p3Id("use"),at:new Date().toISOString(),kind:"refine-tool",project:a.project||"",chars:usage.chars,points:usage.estPoints,note:"Agent 工具规则精修"});
         p3WriteExt(d);
-        cindy.send({type:"tool-result",callId:m.callId,ok:true,result:{jobId:job.id,revised:res.revised,changed:res.changed,changes:res.changes,usage:usage}}); return;
+        cindy.send({type:"tool-result",callId:m.callId,ok:true,result:{jobId:job.id,revised:safe.text,changed:source!==safe.text,changes:res.changes,held:safe.held,decisions:safe.decisions,usage:usage}}); return;
       }
       if(m.tool==="create_articles"){
         var d2=p3ReadExt();
@@ -200,6 +207,8 @@
           return match([b.id,b.name,b.reason,b.route].join(" "));
         }).slice(0, limit);
         var result={meta:intel.meta || {},modules:mods,apis:apis,backlog:backlog};
+        if(intel.round5 && (!q || /round5|第五轮|引文|去\s*ai|朱雀|格式|md\b|markdown|计数|换行|事实|文档预览|对照|润色|改写|aigc/i.test(q) || JSON.stringify(intel.round5).toLowerCase().includes(q))) result.round5=intel.round5;
+        if(intel.round4 && (!q || /round4|第四轮|句末|任务状态|标题风险|20,?000|aigc/i.test(q))) result.round4=intel.round4;
         if(q && (q.indexOf("价格")>=0 || q.indexOf("费率")>=0 || q.indexOf("points")>=0 || q.indexOf("token")>=0)) result.pricing=intel.pricing || {};
         if(q && (q.indexOf("规则")>=0 || q.indexOf("字数")>=0 || q.indexOf("范围")>=0)) result.rules=intel.rules || {};
         if(!q || /算法|原理|逻辑|怎么|改写|润色|真人|ppt|排版|质检|开题|任务书|文章/i.test(q)) result.algorithms=intel.algorithms || {};
@@ -218,10 +227,9 @@
   }
   async function handleAction(m){
     if(m.op==="p3RefineStart"){
-      var paras=Array.isArray(m.paragraphs)?m.paragraphs:p3SplitParagraphs(m.text||"");
-      var opts=m.options||{};
-      var rules=(opts.english?"Use clear academic English. ":"使用客观、简洁的中文学术语体。")+(opts.protect!==false?"保留文献角标、数字、变量、公式、DOI与URL。":"")+"只修改表达，不添加事实，不编造文献或数据，不改变段落数量。只返回JSON数组，每个元素是一段修改后的文字，不要Markdown代码块。"+(opts.retryAttempt?" 上次改写仍与原文过于相似或改变了受保护内容，本次请显著重组句式和表达，但必须保持原意，并原样保留所有公式、引文、数字和变量符号。":"");
-      var prompt=rules+"\n"+JSON.stringify({style:opts.style||"",paragraphs:paras});
+      var paras=Array.isArray(m.paragraphs)?m.paragraphs:globalThis.PaperOSCore.splitParagraphs(m.text||"");
+      if(!paras.length) throw Error("请输入精修正文");
+      var prompt=globalThis.PaperOSCore.refinePrompt(paras,m.options||{});
       return await p3StartAiJob("refine",{title:(paras[0]||"").slice(0,20),paragraphCount:paras.length},prompt,m.requestKey);
     }
     if(m.op==="p3RefinePoll") return await p3PollAiJob(m.jobId);
