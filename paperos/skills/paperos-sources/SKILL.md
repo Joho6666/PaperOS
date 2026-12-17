@@ -3,6 +3,10 @@ name: paperos-sources
 description: PaperOS 批次的资料分组、事实核验与引用追踪。
 ---
 
+## TikHub 公开案例检索
+
+查找往届任务书、教学活动和实践案例时，若官网资料不足或用户指定社交平台，可调用 PaperOS 的 plan_literature_search，单独传 tikhub={source,query}。source 选 xiaohongshu 或 douyin，query 只用公开脱敏关键词，不含姓名、学号、私有文件内容。返回 stage=planned 时检索尚未执行。由当前助手通过 ghost_info 核对 tikhub-search，沿用其真实 namespace。已就绪则按 next.args 调用 search 一次，使用原生计费确认。仅独立插件缺失或未连接，且 PaperOS 直连已配置时，才在首次搜索前选 route=direct。取消、失败或状态未知不得换路径重试。仅把结果当作线索，分别核查原文和审核证明。学术文献仍查原刊及学术数据库。
+
 ## 项目文件归档
 
 每题按原项目完整题名归档，开题与答辩沿用所属毕业论文项目。续写先查 project_knowledge(list)，按需用 restore_file(project,file_id) 取回副本。交付前将本次收到或生成的关键文件（原表、任务书、计划书、开题报告、文献、正文各稿、导师意见、答辩PPT及讲稿等）逐题复制到工作目录 archive/题号/ 下，路径各段只用英文字母数字及下划线，保留扩展名。调用 PaperOS project_knowledge(action=register_file,project,files)，逐项传 path、中文原名 name、stage_name 和 note。核对每项 archived=true，失败用 file_id 补存并说明未存项。不要收录临时文件或其他题目的资料。

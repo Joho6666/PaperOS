@@ -604,7 +604,7 @@
     },
     {
       "name": "plan_literature_search",
-      "description": "根据项目和公开检索词生成学术套件的 Crossref 检索请求清单。未给检索词时返回专业示例，不联网。",
+      "description": "传 jobs 离线生成 Crossref 清单。单独传 tikhub={source,query} 获取脱敏检索请求，收到 next 后由当前助手核对 tikhub-search 的配置并调用 search 一次，须经原生确认，可能收费。仅有 PaperOS 密钥时加 route=direct。source=check 只检查 PaperOS 直连。",
       "parameters": {
         "type": "object",
         "properties": {
@@ -630,11 +630,35 @@
           },
           "limit": {
             "type": "integer"
+          },
+          "tikhub": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "type": "string",
+                "enum": [
+                  "xiaohongshu",
+                  "douyin",
+                  "check"
+                ]
+              },
+              "query": {
+                "type": "string",
+                "maxLength": 120
+              },
+              "route": {
+                "type": "string",
+                "enum": [
+                  "plugin",
+                  "direct"
+                ]
+              }
+            },
+            "required": [
+              "source"
+            ]
           }
-        },
-        "required": [
-          "jobs"
-        ]
+        }
       }
     },
     {
@@ -1771,7 +1795,8 @@
     "hosts": [
       "api.originality.ai",
       "api.zotero.org",
-      "http://127.0.0.1:23119"
+      "http://127.0.0.1:23119",
+      "api.tikhub.io"
     ],
     "secrets": [
       {
@@ -1797,6 +1822,18 @@
             "api.zotero.org"
           ]
         }
+      },
+      {
+        "key": "tikhub_api_key",
+        "label": "TikHub API Key",
+        "hint": "用于按次确认的小红书和抖音案例搜索。",
+        "inject": {
+          "header": "Authorization",
+          "format": "Bearer {value}",
+          "hosts": [
+            "api.tikhub.io"
+          ]
+        }
       }
     ]
   },
@@ -1804,15 +1841,16 @@
     "requires": []
   },
   "command": "论文研究",
-  "releaseNotes": "项目资料库按阶段留存文件，区分副本和待补存记录。相同内容去重，修改后保留旧版，续写可取回原件。",
+  "releaseNotes": "优先由已连接的 TikHub 搜索插件执行公开案例检索。支持独立密钥模式和故障诊断。",
   "description": "案例驱动的学术与报告工作台：集成独立优秀案例库（S/A/B/C 分级、9 类任务精准匹配、结构拆解与私人历史作品脱敏隔离）、PPT 开题/毕业答辩阶段与三模式原稿保护、受保护内容精修对照与可编辑 Office 导出、五大项目分类流程与双维隔离资料库。",
-  "whenToUse": "论文纠错、导师反馈、审核通过用 experience_memory 记录与复核。单篇 plan_batch，当前对话完成。项目与知识库 project_workspace、project_knowledge、zotero_sync。批量画布 production_board。可选协作 orchbee_review。专业匹配 resolve_research_skill。精修、创作、模板、用量与逆向资料 refine_document、create_articles、manage_templates、usage_summary、reverse_reference。",
-  "version": "3.8.0",
+  "whenToUse": "论文与导师反馈 experience_memory；小红书、抖音案例用 plan_literature_search 的 tikhub。 plan_batch。项目与知识库 project_workspace、project_knowledge、zotero_sync。批量画布 production_board。可选协作 orchbee_review。专业匹配 resolve_research_skill。文稿与资料 refine_document、create_articles、manage_templates、usage_summary、reverse_reference。",
+  "version": "3.8.3",
   "node": {
     "entry": "node/review.cjs",
     "protocol": "json-rpc-stdio",
     "lifecycle": "on-demand",
     "idleTimeoutSeconds": 120
   },
-  "library": true
+  "library": true,
+  "confirm": true
 }

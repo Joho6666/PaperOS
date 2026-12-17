@@ -21,3 +21,10 @@ prefix="globalThis.P3_REVERSE_INTEL = "+json.dumps(intel,ensure_ascii=False)+";\
 open(os.path.join(base,"main.js"),"w",encoding="utf-8").write(src.rstrip()+"\n"+prefix+core.rstrip()+"\n"+extra.rstrip()+"\n"+open(os.path.join(base,"review-bridge.js"),encoding="utf-8").read().rstrip()+"\n")
 print("rebuilt main.js")
 
+
+path=os.path.join(base,'main.js')
+code=open(path,encoding='utf8').read()
+anchor="if(m.type!=='tool-call')return;"
+assert code.count(anchor)==1
+code=code.replace(anchor,anchor+"if(m.tool==='plan_literature_search' && m.args && 'tikhub' in m.args)return paperTikHub({callId:m.callId,args:m.args.jobs?{}:m.args.tikhub});")
+open(path,'w',encoding='utf8').write(open(os.path.join(base,'tikhub.js'),encoding='utf8').read()+chr(10)+code)

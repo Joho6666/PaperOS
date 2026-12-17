@@ -2,7 +2,7 @@
 
 PaperOS 是 [Cindy](https://github.com/makecindy/cindy) 的中文学术与报告写作插件，配合仓库内的 `joho-thesis-writing`、`humanizer` 与 `paperpass-humanizer` Skills 使用，实现**严守学校原表模板、真范文对标、数据与文献验真、深度去 AI 味与排版自动验收**。
 
-**[下载 PaperOS 3.8.0 安装包](https://github.com/Joho6666/PaperOS/raw/refs/heads/main/dist/paperos-3.8.0.cindy)** · [插件源码](paperos/) · [配套 Skills](skills/) · **[API 与环境配置指南](docs/CONFIGURATION.md)** · [3.3.0 实现说明](docs/paperos-3.3.md) · [测试](tests/)
+**[下载 PaperOS 3.8.3 安装包](https://github.com/Joho6666/PaperOS/raw/refs/heads/main/dist/paperos-3.8.3.cindy)** · [插件源码](paperos/) · [配套 Skills](skills/) · **[API 与环境配置指南](docs/CONFIGURATION.md)** · [3.3.0 实现说明](docs/paperos-3.3.md) · [测试](tests/)
 
 **[论文研究工作台 1.8.0](research/)** 是单独安装的配套插件。可按专业名称或代码查找研究方法、证据清单和底稿。[下载安装包](https://github.com/Joho6666/PaperOS/raw/refs/heads/main/dist/joho-research-1.8.0.cindy) · [下载 883 个本科专业对照表](https://github.com/Joho6666/PaperOS/raw/refs/heads/main/research/majors-2026.xlsx)
 
@@ -10,7 +10,7 @@ PaperOS 是 [Cindy](https://github.com/makecindy/cindy) 的中文学术与报告
 
 ![自由画布中的写作和演示分支](docs/canvas.png)
 
-## 3.8.0 项目资料归档
+## 3.8.3 项目资料归档
 
 打开「研究项目 → 资料库」可按用途查看任务书、计划书、开题报告、文献、各版正文和答辩材料。交付时通过 project_knowledge 的 register_file 保存副本，按项目和文件内容去重。续写时用 restore_file 取回已保存的版本。仅登记路径的文件需要补存。
 
@@ -20,7 +20,7 @@ PaperOS 是 [Cindy](https://github.com/makecindy/cindy) 的中文学术与报告
 
 ## 仓库目录结构
 
-- `paperos/`：**PaperOS 3.8.0** 插件源码（融合独立「优秀案例库」与 `exemplar_library` 工具、九类任务精准匹配与 S/A/B/C 分级、答辩 PPT 阶段与三模式原稿保护、五大项目分类与双维隔离资料库，以及 3.2.0 的受保护内容精修校验、Word 多 run 改写、12 项质检门禁、原生批注与审计包、可编辑 PPTX/Word 输出及本地评估集）。
+- `paperos/`：**PaperOS 3.8.3** 插件源码（融合独立「优秀案例库」与 `exemplar_library` 工具、九类任务精准匹配与 S/A/B/C 分级、答辩 PPT 阶段与三模式原稿保护、五大项目分类与双维隔离资料库，以及 3.2.0 的受保护内容精修校验、Word 多 run 改写、12 项质检门禁、原生批注与审计包、可编辑 PPTX/Word 输出及本地评估集）。
 - `skills/`：同步提供的三套核心 Skills（可直接放入 `~/.agents/skills/` 使用）：
   - [skills/joho-thesis-writing](skills/joho-thesis-writing/)：中文毕业论文、开题报告与外文翻译全流程规则、多库文献验真脚本（`verify_refs.py`）、开题自动质检（`verify_proposal.py`）与 Word 交叉引用/脚注检查（`word_audit.py`、`link_refs.py`）。
   - [skills/paperpass-humanizer](skills/paperpass-humanizer/)：中文学术文本五步去 AI 味 / 降 AIGC 流水线与文体统计基线工具（`metrics.py`、`rewrite.mjs`、`punct-fix.mjs`）。
