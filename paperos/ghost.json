@@ -15,6 +15,60 @@
       }
     },
     {
+      "name": "route_paper_task",
+      "description": "根据任务目标、范围、资料状态和交付要求自动选择论文处理档位。只读返回路由卡与可交给 production_board 的画布配置，不创建任务、不联网、不修改项目。支持用 route_mode 或 override 强制选择档位。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "task": {
+            "type": "string",
+            "description": "单个任务描述。"
+          },
+          "title": {
+            "type": "string"
+          },
+          "lines": {
+            "type": "string",
+            "description": "可选。每行使用 题目 | 文种 | 格式 | 要求。"
+          },
+          "type": {
+            "type": "string"
+          },
+          "format": {
+            "type": "string"
+          },
+          "requirements": {
+            "type": "string"
+          },
+          "project": {
+            "type": "string"
+          },
+          "research": {
+            "type": "string",
+            "enum": [
+              "standard",
+              "deep",
+              "local"
+            ]
+          },
+          "route_mode": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "fast_edit",
+              "section_draft",
+              "research_draft",
+              "final_delivery"
+            ]
+          },
+          "override": {
+            "type": "string",
+            "description": "自然语言强制指令，例如只改语言、完整流程、只用附件、深度检索。"
+          }
+        }
+      }
+    },
+    {
       "name": "plan_batch",
       "description": "为当前对话生成逐项写作与交付方案。每行用 题目 | 类型 | 格式 | 要求，格式用 Word、PPT、Word+PPT 等。由当前 Agent 按方案生成文件，不另建任务。 指定 project 可直接使用已保存项目，按需附带 lines，题目需一致。",
       "parameters": {
@@ -881,7 +935,7 @@
     },
     {
       "name": "production_board",
-      "description": "单篇默认返回当前对话执行方案，不创建子对话。仅用户明确指定分节点独立任务时传 separate_tasks=true，先告知预计对话数。AI 管理批量制作。preview 仅预检，create 按题目自动分流并存入 AI 批次，不执行。list 列出 AI 批次和已保存模板，read 取详情，fromId 复用流程。start 仅在用户明确要求执行该批并允许消耗模型额度时传 confirm=true，按 ID 防重复，不上传附件、不授权外部检测。status 查看逐题进度。 list 同时返回当前本机画布。可以用 canvasId 从旧画布复用步骤。",
+      "description": "单篇默认自动选择论文处理档位并显示路由卡。快速修改和局部写作使用轻量画布，定稿任务回到完整流程。仅用户明确指定分节点独立任务时传 separate_tasks=true，先告知预计对话数。AI 管理批量制作。preview 仅预检，create 按题目自动分流并存入 AI 批次，不执行。list 列出 AI 批次和已保存模板，read 取详情，fromId 复用流程。start 仅在用户明确要求执行该批并允许消耗模型额度时传 confirm=true，按 ID 防重复，不上传附件、不授权外部检测。status 查看逐题进度。list 同时返回当前本机画布。可以用 canvasId 从旧画布复用步骤。",
       "parameters": {
         "type": "object",
         "required": [
@@ -996,6 +1050,25 @@
           "separate_tasks": {
             "type": "boolean",
             "description": "用户明确要求分节点新建对话时启用。单篇默认不派发。"
+          },
+          "auto_route": {
+            "type": "boolean",
+            "description": "默认 true。根据任务内容自动选择快速修改、局部写作、研究写作或定稿交付。传 false 时使用显式 graph、template 或默认完整画布。"
+          },
+          "route_mode": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "fast_edit",
+              "section_draft",
+              "research_draft",
+              "final_delivery"
+            ],
+            "description": "可选的路由档位。auto 使用规则选择。"
+          },
+          "override": {
+            "type": "string",
+            "description": "自然语言强制指令，例如只改语言、完整流程、只用附件、深度检索。"
           }
         }
       }
@@ -1845,9 +1918,9 @@
     "requires": []
   },
   "command": "论文研究",
-  "releaseNotes": "精修对照可直接检查已有改稿。逐段提示重复引文丢失、原话和 Markdown 范围变化以及部分事实疑点，批量接受时保留疑点段的原文。导出报告列明原因。内置第五轮文档预览与改稿实测摘要。",
-  "description": "案例驱动的学术与报告工作台：集成独立优秀案例库（S/A/B/C 分级、9 类任务精准匹配、结构拆解与私人历史作品脱敏隔离）、PPT 开题/毕业答辩阶段与三模式原稿保护、受保护内容精修对照与可编辑 Office 导出、五大项目分类流程与双维隔离资料库。",
-  "whenToUse": "论文与导师反馈 experience_memory；小红书、抖音案例用 plan_literature_search 的 tikhub。 plan_batch。项目与知识库 project_workspace、project_knowledge、zotero_sync。批量画布 production_board。可选协作 orchbee_review。专业匹配 resolve_research_skill。文稿与资料 refine_document、create_articles、manage_templates、usage_summary、reverse_reference。",
+  "releaseNotes": "精修对照可直接检查已有改稿。逐段提示重复引文丢失、原话和 Markdown 范围变化以及部分事实疑点，批量接受时保留疑点段的原文。导出报告列明原因。内置第五轮文档预览与改稿实测摘要。\n新增论文任务智能路由。快速修改和局部写作可走轻量画布，研究写作与定稿保留来源核验和完整质量门禁。支持 route_paper_task 只读预览路由卡与可执行画布配置。",
+  "description": "案例驱动的学术与报告工作台：集成论文任务智能路由、独立优秀案例库（S/A/B/C 分级、9 类任务精准匹配、结构拆解与私人历史作品脱敏隔离）、PPT 开题/毕业答辩阶段与三模式原稿保护、受保护内容精修对照与可编辑 Office 导出、五大项目分类流程与双维隔离资料库。",
+  "whenToUse": "论文任务先用 route_paper_task 判断快速修改、局部写作、研究写作或定稿交付档位；快速修改和局部写作使用 production_board 轻量画布，正式定稿使用 plan_batch。论文与导师反馈 experience_memory；小红书、抖音案例用 plan_literature_search 的 tikhub。项目与知识库 project_workspace、project_knowledge、zotero_sync。批量画布 production_board。可选协作 orchbee_review。专业匹配 resolve_research_skill。文稿与资料 refine_document、create_articles、manage_templates、usage_summary、reverse_reference。",
   "version": "3.8.4",
   "node": {
     "entry": "node/review.cjs",

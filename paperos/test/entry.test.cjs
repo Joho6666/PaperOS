@@ -27,6 +27,7 @@ const args={
  prepare_browser_detection:{project,task_id:'missing'},update_browser_detection:{...report,task_id:'missing',revision:1,action:'pause'},
  plan_literature_search:{jobs:[{project,queries:['库存']}]},resolve_research_skill:{discipline:'管理学'},search_research_majors:{query:'管理学'},
  production_board:{action:'preview',lines:project+' | 课程论文 | Word'},project_workspace:{action:'list'},project_knowledge:{project,action:'list'},
+  route_paper_task:{task:'只改语言，把这一段改得更自然',title:'测试题目',type:'毕业论文',format:'Word'},
  exemplar_library:{action:'list'},zotero_sync:{action:'status'},refine_document:{text:'综上所述，见（张三[1]，2020）。'},create_articles:{titles:['示例']},manage_templates:{action:'list'}
 };
 assert.equal(sandbox.PaperOSCore.VERSION,manifest.version);
@@ -53,9 +54,42 @@ assert.equal(sandbox.PaperOSCore.VERSION,manifest.version);
        const blocked=sent.pop();assert.equal(blocked.ok,false);assert.match(blocked.message,/未开启/);
      }
    }
-   if(tool==='production_board')assert.equal(m.result.jobs.length,1);
+   if(tool==='production_board'){
+     assert.equal(m.result.jobs.length,1);
+     assert.equal(m.result.route.mode,'section_draft');
+   }
+   if(tool==='route_paper_task'){
+     assert.equal(m.result.mode,'fast_edit');
+     assert.equal(m.result.research,'local');
+     assert.equal(Array.from(m.result.graph.nodes,n=>n.kind).join(','),'humanizer');
+     assert.equal(m.result.graph.needsDraft,true);
+   }
    if(tool==='delete_project')assert.equal(m.result.deleted,project);
    if(tool==='refine_document') assert.equal(m.result.revised,'因此，见（张三[1]，2020）。');
+ }
+ const routeCases=[
+   {task:'查近五年中文文献，补研究现状并增加引用',title:'研究现状',type:'毕业论文',format:'Word',expect:'research_draft'},
+   {task:'按学校模板完整流程生成最终 Word 并验收',title:'最终稿',type:'毕业论文',format:'Word',expect:'final_delivery'},
+   {task:'把这一节补写 800 字',title:'局部章节',type:'毕业论文',format:'Word',expect:'section_draft'},
+   {task:'论文修改',title:'附件修改',type:'毕业论文',format:'Word',override:'只用附件',expect:'section_draft'}
+ ];
+ for(const item of routeCases){
+   await handle({type:'tool-call',tool:'route_paper_task',callId:'route-'+item.expect,args:item});
+   const routed=sent.pop();assert.equal(routed.ok,true,item.expect);assert.equal(routed.result.mode,item.expect);
+   if(item.override==='只用附件')assert.equal(routed.result.research,'local');
+   assert.ok(routed.result.graph.nodes.length>=1,item.expect+' should have nodes');
+ }
+ const boardCases=[
+   {lines:'只改语言 | 毕业论文 | Word | 只改语言',expect:'fast_edit',nodes:['humanizer']},
+   {lines:'补写 2.1 小节 | 毕业论文 | Word | 按已有资料补写一节',expect:'section_draft',nodes:['outline','chapter_writing','humanizer']},
+   {lines:'研究现状 | 毕业论文 | Word | 查近五年文献并增加引用',expect:'research_draft',nodes:['benchmark','source_research','evidence','outline','chapter_writing','humanizer']},
+   {lines:'最终稿 | 毕业论文 | Word | 按学校模板完整流程生成最终 Word 并验收',expect:'final_delivery',nodes:['benchmark','source_research','evidence','outline','chapter_writing','humanizer','review','render','audit','local_scan','delivery']},
+   {lines:'开题答辩 | 开题答辩PPT | PPT | 完整流程制作并验收',expect:'final_delivery',nodes:['source_research','evidence','outline','slides','humanizer','review','render','audit','delivery']}
+ ];
+ for(const item of boardCases){
+   await handle({type:'tool-call',tool:'production_board',callId:'board-'+item.expect,args:{action:'preview',...item}});
+   const board=sent.pop();assert.equal(board.ok,true,item.expect);assert.equal(board.result.route.mode,item.expect);
+   assert.deepEqual(Array.from(board.result.steps.filter(s=>s.items.length),s=>s.id),item.nodes,item.expect+' route');
  }
  console.log(calls.length,'entry points checked');
 })().catch(e=>{console.error(e);process.exitCode=1});
