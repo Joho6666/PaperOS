@@ -11,7 +11,7 @@ class Match(unittest.TestCase):
   lines=['样例学校 本科毕业论文 示例库存研究 甲乙 2022']
   for i,k in enumerate(['方法','分析','局限'],2):
    a='对照短语'+k;lines.append(a+'仅供单元测试'*190);self.r['parts'].append(dict(kind=k,location='行'+str(i),anchor=a,use='使用',need='数据'))
-  (self.root/'source.txt').write_text('\n'.join(lines+['参考文献']))
+  (self.root/'source.txt').write_text('\n'.join(lines+['参考文献']), encoding='utf-8')
  def match(self,**kw):
   e=dict(title=self.job['title'],queries=['库存'],candidates=[dict(self.r,**kw)]);return benchmark.compare(self.job,e,self.root)
  def test_failures(self):
@@ -23,4 +23,4 @@ class Match(unittest.TestCase):
  def test_audit(self):
   folder=self.root/'01';folder.mkdir();d=Document();d.add_paragraph('结构测试'*100);d.save(folder/'正文.docx');f=folder/'学位论文对照.json'
   def retry():return batch.audit([self.job],self.root)['retry']
-  self.assertEqual(retry(),['01']);r=self.match();self.assertEqual(r['status'],'matched');f.write_text(json.dumps(r));self.assertEqual(retry(),[]);self.job['title']='另一题';self.assertEqual(retry(),['01'])
+  self.assertEqual(retry(),['01']);r=self.match();self.assertEqual(r['status'],'matched');f.write_text(json.dumps(r), encoding='utf-8');self.assertEqual(retry(),[]);self.job['title']='另一题';self.assertEqual(retry(),['01'])
