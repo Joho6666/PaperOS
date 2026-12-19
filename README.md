@@ -6,7 +6,7 @@ PaperOS 是 [Cindy](https://github.com/makecindy/cindy) 的中文学术与报告
 
 **[论文研究工作台 1.8.0](research/)** 是单独安装的配套插件。可按专业名称或代码查找研究方法、证据清单和底稿。[下载安装包](https://github.com/Joho6666/PaperOS/raw/refs/heads/main/dist/joho-research-1.8.0.cindy) · [下载 883 个本科专业对照表](https://github.com/Joho6666/PaperOS/raw/refs/heads/main/research/majors-2026.xlsx)
 
-**[跨 Agent 版](harness/)**：同一套 47 个工具也能在 Claude Code、Codex、Gemini CLI、DeepSeek Harness、Qoder、WorkBuddy、CodeBuddy、豆包工作、Cursor、OpenCode、VS Code Copilot 等工具中使用，支持 MCP 服务器（本机与 HTTP）、Skill 包和命令行，只需要 Node.js 18 以上。
+**[跨 Agent 版](harness/)**：同一套 48 个工具也能在 Claude Code、Codex、Gemini CLI、DeepSeek Harness、Qoder、WorkBuddy、CodeBuddy、豆包工作、Cursor、OpenCode、VS Code Copilot 等工具中使用，支持 MCP 服务器（本机与 HTTP）、Skill 包和命令行，只需要 Node.js 18 以上。
 
 ![自由画布中的写作和演示分支](docs/canvas.png)
 
@@ -64,7 +64,7 @@ PaperOS 是 [Cindy](https://github.com/makecindy/cindy) 的中文学术与报告
 
 ## 快速使用
 
-需要 Cindy 0.1.174 或更高版本。在 Cindy 中导入下载的 `.cindy` 文件，启用插件，打开「论文工作台」。API、Zotero、字体与本机工具配置请先阅读 **[API 与环境配置指南](docs/CONFIGURATION.md)**。
+需要 Cindy 0.1.184 或更高版本。在 Cindy 中导入下载的 `.cindy` 文件，启用插件，打开「论文工作台」。API、Zotero、字体与本机工具配置请先阅读 **[API 与环境配置指南](docs/CONFIGURATION.md)**。
 
 1. **按项目类型分流管理**：建项时区分 `毕业论文 / 学位论文`（8 步）、`作业 / 实训 / 调研报告`（4 步：需求分析→资料准备→文件完成→查重 AIGC 与交付）、`开题 / 申报书`（5 步）、`期刊论文`（6 步）与 `竞赛 / 汇报`（5 步），不同类型项目与资料库分区严格隔离、互不串台。
 2. **产出自动归档分类**：每次完成交付物并在阶段记录或调用 `project_knowledge(action="register_file")` 后，自动按项目分区与 13 类文件用途归档入库。

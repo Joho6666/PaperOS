@@ -9,6 +9,9 @@ import { createHost } from '../lib/host.mjs';
 import { createIndexedDB, createLocalStorage } from '../lib/storage.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
+// Expected tool count follows the plugin manifest (orchbee_review is Cindy-only).
+const ghost = JSON.parse(fs.readFileSync(path.join(here, '..', '..', 'paperos', 'ghost.json'), 'utf8'));
+const TOOL_COUNT = ghost.tools.filter((t) => t.name !== 'orchbee_review').length;
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'paperos-h-'));
 
 // Same scenario as paperos/test/entry.test.cjs, but through the Node host.
@@ -38,7 +41,7 @@ test('all plugin tools answer through the harness host', async () => {
   const names = h.tools.map((t) => t.name);
   const order = ['create_project', 'set_detection_policy', 'register_manuscript', 'queue_browser_detection', 'prepare_browser_detection', 'update_browser_detection'];
   const calls = [...order, ...names.filter((n) => !order.includes(n) && n !== 'delete_project'), 'delete_project'];
-  assert.equal(calls.length, 47);
+  assert.equal(calls.length, TOOL_COUNT);
   assert.ok(!names.includes('orchbee_review'));
   for (const tool of calls) {
     const schema = h.tools.find((t) => t.name === tool).parameters;
@@ -103,7 +106,7 @@ test('MCP server speaks JSON-RPC over stdio', async () => {
     assert.equal(init.result.serverInfo.name, 'paperos');
     child.stdin.write(JSON.stringify({ jsonrpc: '2.0', method: 'notifications/initialized' }) + '\n');
     const list = await rpc('tools/list', {});
-    assert.equal(list.result.tools.length, 47);
+    assert.equal(list.result.tools.length, TOOL_COUNT);
     for (const t of list.result.tools) assert.equal(t.inputSchema.type, 'object', t.name);
     const call = await rpc('tools/call', { name: 'catalog', arguments: {} });
     assert.equal(call.result.isError, false);
@@ -138,7 +141,7 @@ test('HTTP transport requires the bearer token and serves tools', async () => {
     assert.equal(init.result.protocolVersion, '2025-03-26');
     assert.equal((await post({ jsonrpc: '2.0', method: 'notifications/initialized' })).status, 202);
     const list = await (await post({ jsonrpc: '2.0', id: 2, method: 'tools/list' })).json();
-    assert.equal(list.result.tools.length, 47);
+    assert.equal(list.result.tools.length, TOOL_COUNT);
     const call = await (await post({ jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'create_project', arguments: { title: 'HTTP 项目' } } })).json();
     assert.equal(call.result.isError, false);
   } finally { server.close(); }

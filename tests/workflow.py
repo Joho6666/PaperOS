@@ -11,7 +11,7 @@ def route(r):
  else:r.fulfill(path=root/k)
 with sync_playwright() as p:
  b=p.chromium.launch(channel='chrome');t=b.new_page(viewport={'width':390,'height':900});t.route('**/*',route);t.set_default_timeout(3500)
- t.add_init_script(script="""window.sent=[];window.cindy={onHostMessage(){},tasks:{capabilities:async()=>({operations:['send','create','getRun','open'],messageAttachments:{kinds:['file'],maxBytes:10000,maxItemBytes:10000,maxCount:2}}),create:async()=>({taskId:'demo',revision:1}),send:async a=>{sent.push(a);return {runId:'test',status:'running'}},getRun:async()=>({status:'completed'})}};"""+(root/'main.js').read_text())
+ t.add_init_script(script="""window.sent=[];window.cindy={onHostMessage(){},tasks:{capabilities:async()=>({operations:['send','create','getRun','open'],messageAttachments:{kinds:['file'],maxBytes:10000,maxItemBytes:10000,maxCount:2}}),create:async()=>({taskId:'demo',revision:1}),send:async a=>{sent.push(a);return {runId:'test',status:'running'}},getRun:async()=>({status:'completed'})}};"""+(root/'main.js').read_text(encoding='utf-8'))
  import json
  errors=[];t.on('pageerror',lambda e:errors.append(str(e)))
  t.goto('https://localhost/index.html');t.wait_for_selector('#kind option',state='attached');t.click('#quick');t.click('.wf summary')

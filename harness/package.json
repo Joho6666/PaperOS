@@ -1,6 +1,6 @@
 {
   "name": "paperos-agent",
-  "version": "3.3.3",
+  "version": "3.8.4",
   "description": "PaperOS 论文与报告工作台的跨 Agent 版本：MCP 服务器、命令行与 Skill 包，适用于 Claude Code、Codex、Gemini CLI、Cursor、OpenCode 等",
   "type": "module",
   "bin": {

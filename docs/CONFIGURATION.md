@@ -1,6 +1,6 @@
 # PaperOS 插件与配套 Skills API / 环境配置指南
 
-本文档说明 **PaperOS 2.11.0 插件** 及仓库内配套 Skills（[joho-thesis-writing](../skills/joho-thesis-writing/)、[humanizer](../skills/humanizer/)、[paperpass-humanizer](../skills/paperpass-humanizer/)）在实际使用中需要配置的 **API Key、外部服务、配套插件、本机软件与 Python/Node 环境**。
+本文档说明 **PaperOS 3.8.4 插件** 及仓库内配套 Skills（[joho-thesis-writing](../skills/joho-thesis-writing/)、[humanizer](../skills/humanizer/)、[paperpass-humanizer](../skills/paperpass-humanizer/)）在实际使用中需要配置的 **API Key、外部服务、配套插件、本机软件与 Python/Node 环境**。
 
 > 所有敏感密钥均应保存在 **Cindy 插件保险库**、本机 `~/.config/` 或环境变量中，**切勿提交到 Git 仓库**。
 
@@ -15,6 +15,7 @@
 | **LibreOffice + 中文字体** | **必须（输出 PDF/改旧 `.doc`）** | 本机软件与字体目录 | `.doc` 转 `.docx`、`.docx` 转 `.pdf` 及逐页渲染预览 |
 | **Zotero 云端 API (`zotero_api_key`)** | 可选 | PaperOS 插件设置页 | 仅同步 Zotero 云端库时需要；本机 Zotero 7 或 `.bib/.ris` 导入**免 Key** |
 | **Originality.ai API (`originality_api_key`)** | 可选（付费） | PaperOS 插件设置页 | 仅在用户显式勾选并授权「外部查重与 AIGC」时请求 |
+| **TikHub API (`tikhub_api_key`)** | 可选（按次计费） | PaperOS 插件设置页 | 仅在 `plan_literature_search` 直连检索小红书/抖音并经确认框同意后请求 |
 | **Web Search / Ego Lite / ARS** | 推荐（联网调研） | Cindy 宿主插件市场 | 用于检索公网开题范文、学位论文全文、CrossRef/DOI 与高校官网 |
 | **OpenAlex / Crossref (`config.env`)** | 可选（提高配额） | `~/.config/joho-thesis/config.env` 或环境变量 | 供 `joho-thesis-writing/scripts/verify_refs.py` 多库联合查证 |
 | **DeepSeek API (`DEEPSEEK_API_KEY`)** | 可选（脚本批量改写） | 环境变量或本地 `config.json` | 仅在命令行运行 `paperpass-humanizer` 的 `rewrite.mjs` / `punct-fix.mjs` 时需要 |
@@ -23,7 +24,7 @@
 
 ## 二、PaperOS 插件本体配置（Cindy 插件设置页）
 
-在 Cindy 中导入 [paperos-2.11.0.cindy](../dist/paperos-2.11.0.cindy) 后，打开插件详情页的 **设置（`settings.html`）**。以下两项密钥均写入 Cindy 加密保险库，网络请求时由宿主按域名自动注入请求头，插件前端代码不读取明文密钥：
+在 Cindy 中导入 [paperos-3.8.4.cindy](../dist/paperos-3.8.4.cindy) 后，打开插件详情页的 **设置（`settings.html`）**。以下三项密钥均写入 Cindy 加密保险库，网络请求时由宿主按域名自动注入请求头，插件前端代码不读取明文密钥：
 
 ### 1. Zotero 文献同步（`zotero_api_key`，可选）
 PaperOS 支持三种文献导入路径（对应工具 `zotero_sync`）：
@@ -44,7 +45,15 @@ PaperOS 支持三种文献导入路径（对应工具 `zotero_sync`）：
   - 本接口按 Originality.ai 账户点数计费，且其结果仅作为辅助参考，**不等同于知网、维普或 PaperPass 校内检测结果**；
   - 若需使用 **PaperPass / PaperYY / 知网 / 维普**，请通过浏览器的登录与人工验证通道上传，不要试图自动化绕过验证码。
 
-> `paperos/ghost.json` 中声明的完整网络白名单域名仅三项：`api.originality.ai`、`api.zotero.org`、`http://127.0.0.1:23119`。
+### 3. 小红书 / 抖音检索（`tikhub_api_key`，可选 / 按次计费）
+- 目标接口：`https://api.tikhub.io/api/v1/`（自动注入请求头 `Authorization: Bearer {value}`）。
+- 配置位置：PaperOS 设置页「TikHub API Key」。
+- 安全约束：
+  - 默认路由只生成检索计划，交给 TikHub 搜索插件执行；只有 `route="direct"` 时才由 PaperOS 直接请求；
+  - 每次直连请求前都会弹出 Cindy 确认框，显示要发送的关键词，取消即不发送；
+  - 关键词限 120 字，含手机号、邮箱、疑似密钥等内容会被直接拒绝。
+
+> `paperos/ghost.json` 中声明的完整网络白名单域名共四项：`api.originality.ai`、`api.zotero.org`、`http://127.0.0.1:23119`、`api.tikhub.io`。
 
 ---
 
