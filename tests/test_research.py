@@ -15,4 +15,4 @@ class Research(unittest.TestCase):
   with tempfile.TemporaryDirectory() as d:
    p=Path(d)/'test.csv';r=dict(id='01',title='情绪劳动',author='示例',year='2024',source='示例',url='https://example.org/a',level='摘要',location='摘要',method='=1+2',limit='样本局限',use='讨论')
    report=research.check([dict(id='01'),dict(id='02')],[r,r,dict(r,id='02'),dict(r,level='搜索片段')],p)
-   self.assertEqual(report['counts'],{'01':1,'02':1});self.assertEqual(len(report['issues']),2);self.assertIn("'=1+2",p.read_text())
+   self.assertEqual(report['counts'],{'01':1,'02':1});self.assertEqual(len(report['issues']),2);self.assertIn("'=1+2",p.read_text(encoding='utf-8'))

@@ -9357,7 +9357,9 @@ async function runResearch(msg){ try{
     if(priorState!==localStorage.getItem('research'))throw Error('项目已更新，请重新提交');
     const prog=stageProgress(p);p.status=prog.done===prog.total?'已完成':prog.done>0||p.stages.some(s=>s.status==='doing')?'进行中':'未开始';
     if(a.log_text!==false){const label={todo:'待开始',doing:'进行中',done:'已完成'}[st.status];p.logs.unshift({id:crypto.randomUUID(),at:st.updatedAt,stageId:st.id,stageName:st.name,text:safe(a.log_text,400)||('更新阶段状态为「'+label+'」'+(archived.length?' · 已保存副本 '+archived.filter(x=>x.archived).length+'/'+archived.length+' 份':'')+(st.note?' · '+st.note.slice(0,120):''))});p.logs=p.logs.slice(0,80)}
-    write(d);await reply(msg,{project:p.title,stage:st,archivedFiles:archived,progress:prog});return
+    write(d);const out={project:p.title,stage:st,archivedFiles:archived,progress:prog};
+    if(['doing','done'].includes(st.status)&&/交付|答辩|查重|归档|终稿|deliver|check_deliver/i.test((st.id||'')+(st.name||''))){const hint=PaperExperience.deliveryHint(p);if(hint)out.experience_hint=hint}
+    await reply(msg,out);return
    }
    if(act==='add_stage'){
     const name=safe(a.stage_name,60);if(!name)throw Error('请提供 stage_name');
@@ -9411,7 +9413,9 @@ async function runResearch(msg){ try{
     for(const item of batch){const res=await archive.capture(d,pObj,item,msg.callId);if(res)saved.push(res)}
     if(prior!==localStorage.getItem('research'))throw Error('项目已更新，请重新归档');
     if(!saved.length)throw Error('请提供文件 name 或 path');
-    write(d);await reply(msg,{project:pObj.title,projectCategory:pObj.category,saved:saved.map(x=>({id:x.file.id,name:x.file.name,category:x.file.category,projectCategory:x.file.projectCategory,localPath:x.file.localPath,archived:!!x.file.archived,archiveError:x.file.archiveError,created:x.created})),totalFiles:d.kbFiles.filter(f=>f.project===pObj.title).length});return
+    write(d);const out={project:pObj.title,projectCategory:pObj.category,saved:saved.map(x=>({id:x.file.id,name:x.file.name,category:x.file.category,projectCategory:x.file.projectCategory,localPath:x.file.localPath,archived:!!x.file.archived,archiveError:x.file.archiveError,created:x.created})),totalFiles:d.kbFiles.filter(f=>f.project===pObj.title).length};
+    const hint=PaperExperience.deliveryHint(pObj);if(hint)out.experience_hint=hint;
+    await reply(msg,out);return
    }
    if(act==='read_note'){
     if(a.file_id){const f=d.kbFiles.find(x=>x.project===project&&x.id===a.file_id);if(!f)throw Error('未找到知识库文件');await reply(msg,{file:f});return}

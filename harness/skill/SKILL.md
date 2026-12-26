@@ -5,7 +5,7 @@ description: PaperOS 论文与报告工作台（跨 Agent 版）。中文毕业�
 
 # PaperOS（命令行版）
 
-PaperOS 的 47 个工具可以通过命令行调用。如果当前环境已经接入名为 `paperos` 的 MCP 服务器，直接调用 MCP 工具，不必走命令行。
+PaperOS 的 48 个工具可以通过命令行调用。如果当前环境已经接入名为 `paperos` 的 MCP 服务器，直接调用 MCP 工具，不必走命令行。
 
     node "{{PAPEROS_CLI}}" tools                 # 列出全部工具和用途
     node "{{PAPEROS_CLI}}" schema <工具名>         # 查看参数

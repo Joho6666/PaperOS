@@ -1,6 +1,8 @@
 const fs=require('fs'),vm=require('vm'),path=require('path'),assert=require('assert/strict'),{execFileSync}=require('child_process');
 const root=path.resolve(__dirname,'..'),db=new Map(),sent=[];let handler;
 const sandbox=vm.createContext({console,URL,TextEncoder,TextDecoder,crypto,structuredClone,navigator:{locks:{request:(_,fn)=>fn()}},BroadcastChannel:class{postMessage(){}},setInterval(){},localStorage:{getItem:k=>db.get(k)??null,setItem:(k,v)=>db.set(k,v)},cindy:{onHostMessage:f=>handler=f,send:m=>sent.push(m),node:{request:q=>{const r=JSON.parse(execFileSync(process.execPath,[root+'/node/review.cjs'],{input:JSON.stringify({...q,id:1})+'\n'}));return {ok:!r.error,result:r.result,message:r.error?.message}}}}});
+const env=JSON.parse(execFileSync(process.execPath,[root+'/node/review.cjs'],{input:JSON.stringify({method:'environment',id:1})+'\n'})).result;
+if(!env.ready){console.log('SKIP coordination:',env.message);process.exit(0)}
 vm.runInContext(fs.readFileSync(root+'/main.js','utf8'),sandbox);
 async function call(tool,args,ok=true){await handler({type:'tool-call',tool,callId:'demo',args});const r=sent.pop();assert.equal(r.ok,ok,r.message);return r.result}
 (async()=>{

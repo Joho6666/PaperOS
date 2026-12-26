@@ -2,7 +2,7 @@
 
 在 Claude Code、Codex、Gemini CLI、DeepSeek Harness、Qoder、WorkBuddy、CodeBuddy、豆包工作、Cursor、OpenCode、VS Code Copilot、Claude Desktop、Cline、Windsurf、Kiro、Trae 等 Agent 工具中使用 PaperOS 论文工作台。
 
-它直接运行与 Cindy 插件相同的 `paperos/main.js`，提供同样的 47 个工具。Cindy 插件的源码保持不变，两边的工具行为一致。
+它直接运行与 Cindy 插件相同的 `paperos/main.js`，提供同样的 48 个工具。Cindy 插件的源码保持不变，两边的工具行为一致。
 
 ## 接入方式
 
@@ -59,7 +59,7 @@ node bin/paperos.mjs pack-skills ./zips  # 把 Skill 打成 ZIP
 
 在豆包「技能 · 连接器 · 伙伴 → 新建 → 新建自定义连接器」中填写名称 `paperos`、传输类型 HTTP、地址 `http://127.0.0.1:7311/mcp`、请求头 `Authorization = Bearer <令牌>`。技能在「我的技能 → 新建 → 上传技能」逐个上传 ZIP。
 
-HTTP 方式只监听本机，每个请求都必须带令牌。如果豆包的连接器请求是从云端发出的，就访问不到本机地址，这种情况下只能用上传的技能（含写作规范与脚本），用不了 47 个工具。
+HTTP 方式只监听本机，每个请求都必须带令牌。如果豆包的连接器请求是从云端发出的，就访问不到本机地址，这种情况下只能用上传的技能（含写作规范与脚本），用不了 48 个工具。
 
 接入后，MCP 服务器还会把 `paperos-writing`、`paperos-slides`、`paperos-sources`、`paperos-audit` 四套写作与质检规范作为 prompts 和 resources 提供，其中带有可直接运行的 Python 脚本路径。
 
@@ -93,7 +93,7 @@ node bin/paperos.mjs install-skills <任意目录>
 
 | 功能 | Cindy | 其他 Agent 工具 |
 |---|---|---|
-| 47 个工具 | ✔ | ✔ 行为相同 |
+| 48 个工具 | ✔ | ✔ 行为相同 |
 | 配套 Skill 与 Python 脚本 | ✔ | ✔ |
 | 侧栏论文工作台、设置页 | ✔ | ✘ 用工具和命令行代替 |
 | 批量画布的并发派发（`production_board` 执行） | ✔ | ✘ 预览可用；改为由当前 Agent 按 `plan_batch` 方案逐项完成 |
@@ -102,7 +102,7 @@ node bin/paperos.mjs install-skills <任意目录>
 ## 开发
 
 ```bash
-npm test                 # 47 个工具、MCP 协议（stdio 与 HTTP）、存储持久化、ZIP 打包
+npm test                 # 48 个工具、MCP 协议（stdio 与 HTTP）、存储持久化、ZIP 打包
 npm run sync-plugin      # 把 ../paperos 的运行文件复制到 plugin/（打包发布前自动执行）
 ```
 

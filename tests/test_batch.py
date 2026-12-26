@@ -18,7 +18,7 @@ class TestBatch(unittest.TestCase):
  def test_partial(self):
     good=dict(self.d,format='WORD');bad=dict(self.d,id='02',format='PPT',slides=[]);a=[bad,good];report=render.batch(a,self.root);self.assertIn('error',report[0]);self.assertEqual(report[1]['status'],'rendered');self.assertEqual(batch.audit(a,self.root)['retry'],['02']);bad['slides']=self.d['slides'];self.assertEqual([r['status'] for r in render.batch(a,self.root)],['rendered','reused']);self.assertFalse(batch.audit(a,self.root)['retry'])
  def test_protect(self):
-    a=[dict(self.d,format='WORD')];render.batch(a,self.root);p=self.root/'01/交付.docx';p.write_text('手动修改');self.assertIn('error',render.batch(a,self.root)[0]);self.assertEqual(p.read_text(),'手动修改');self.assertEqual(batch.audit(a,self.root)['retry'],['01'])
+    a=[dict(self.d,format='WORD')];render.batch(a,self.root);p=self.root/'01/交付.docx';p.write_text('手动修改', encoding='utf-8');self.assertIn('error',render.batch(a,self.root)[0]);self.assertEqual(p.read_text(encoding='utf-8'),'手动修改');self.assertEqual(batch.audit(a,self.root)['retry'],['01'])
  def test_forty(self):
     a=[dict(self.d,id='%02d'%i,format='WORD+PPT') for i in range(1,41)];render.batch(a,self.root);r=batch.audit(a,self.root);self.assertEqual(r['retry'],[]);self.assertEqual(sum(len(x['files']) for x in r['items']),80)
 if __name__=='__main__':unittest.main()

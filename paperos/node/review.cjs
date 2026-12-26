@@ -4,9 +4,11 @@ const exec=require('node:util').promisify(require('node:child_process').execFile
 const {spawn}=require('node:child_process');
 const home=os.homedir(),bin=path.join(home,'.local/bin'),base=path.join(home,'.local/share/paperos-reviews');
 const dirs=[bin,'/opt/homebrew/bin','/usr/local/bin','/usr/bin','/bin',...(process.env.PATH||'').split(path.delimiter).filter(d=>path.isAbsolute(d))];
+// Windows executables carry an extension (node.exe, orchbee.cmd), so try PATHEXT there.
+const exts=process.platform==='win32'?['',...(process.env.PATHEXT||'.EXE;.CMD;.BAT').split(';').filter(Boolean).map(e=>e.toLowerCase())]:[''];
 function locate(name){
- for(const d of new Set(dirs)){
-  const file=path.join(d,name);
+ for(const d of new Set(dirs))for(const ext of exts){
+  const file=path.join(d,name+ext);
   try{fs.accessSync(file,fs.constants.X_OK);if(fs.statSync(file).isFile())return file}catch{}
  }
  return null;

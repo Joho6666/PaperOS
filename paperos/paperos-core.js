@@ -867,7 +867,7 @@
 
 
   return {
-    VERSION: "3.8.4",
+    VERSION: "3.9.0",
     refinePrompt:refinePrompt,
     reviewChange:reviewChange, describeIntegrity:describeIntegrity, factReview:factReview, reviewParagraphs:reviewParagraphs, safeSelection:safeSelection,
     MODULE_DEFS: MODULE_DEFS, DEFAULT_TEMPLATES: DEFAULT_TEMPLATES, DEFAULT_SETTINGS: DEFAULT_SETTINGS,

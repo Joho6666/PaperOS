@@ -18,15 +18,15 @@ class TestScan(unittest.TestCase):
     del os.environ[detect.KEY];self.assertEqual(self.states(2),['not_configured']*3);self.post.assert_not_called()
  def test_limit_cache_dedupe(self):
     self.assertEqual(self.states(1),['reported','limit_reached','limit_reached']);self.assertEqual(self.states(3),['reported']*3);self.assertEqual(self.post.call_count,2);self.assertEqual(self.states(3),['reported']*3);self.assertEqual(self.post.call_count,2)
-    data=(self.root/'外部检测.json').read_text();self.assertNotIn('not-for-log',data);self.assertNotIn('dummy-for-unit-test',data);self.assertEqual(json.loads(data)['items'][0]['ai_assisted_percent'],4)
+    data=(self.root/'外部检测.json').read_text(encoding='utf-8');self.assertNotIn('not-for-log',data);self.assertNotIn('dummy-for-unit-test',data);self.assertEqual(json.loads(data)['items'][0]['ai_assisted_percent'],4)
  def test_cumulative_limit(self):
     self.states(1);self.states(1);self.assertEqual(self.post.call_count,1)
  def test_unknown(self):
-    self.post.side_effect=TimeoutError('private');self.assertEqual(self.states(3),['unknown','paused','paused']);self.assertEqual(self.states(3),['unknown','paused','paused']);self.assertEqual(self.states(0)[0],'unknown');self.assertNotIn('private',(self.root/'外部检测.json').read_text());self.assertEqual(self.post.call_count,1)
+    self.post.side_effect=TimeoutError('private');self.assertEqual(self.states(3),['unknown','paused','paused']);self.assertEqual(self.states(3),['unknown','paused','paused']);self.assertEqual(self.states(0)[0],'unknown');self.assertNotIn('private',(self.root/'外部检测.json').read_text(encoding='utf-8'));self.assertEqual(self.post.call_count,1)
  def test_changed(self):
     (self.root/'01/正文.docx').write_bytes(b'new');self.assertEqual(self.states(1),['review','reported','reported']);self.assertEqual(self.post.call_count,1)
  def test_invalid_report(self):
-    self.post.return_value={'results':{'ai':{},'plagiarism':{'score':0}}};self.assertEqual(self.states(1)[0],'unknown');self.assertNotIn('plagiarism_score',(self.root/'外部检测.json').read_text());self.assertEqual(self.states(0)[0],'unknown')
+    self.post.return_value={'results':{'ai':{},'plagiarism':{'score':0}}};self.assertEqual(self.states(1)[0],'unknown');self.assertNotIn('plagiarism_score',(self.root/'外部检测.json').read_text(encoding='utf-8'));self.assertEqual(self.states(0)[0],'unknown')
  def test_request(self):
     with patch('detect.http.client.HTTPSConnection') as c:
         res=c.return_value.getresponse.return_value;res.status=200;res.read.return_value=json.dumps(SUCCESS).encode();out=detect.api('测试','abc','placeholder');self.assertEqual(out,SUCCESS);args=c.return_value.request.call_args.args;self.assertEqual(args[:2],('POST','/api/v3/scan'));body=json.loads(args[2]);self.assertTrue(body['check_ai'] and body['check_plagiarism']);self.assertFalse(body['storeScan']);self.assertNotIn('placeholder',args[2].decode())

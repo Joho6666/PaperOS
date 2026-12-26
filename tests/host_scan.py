@@ -3,7 +3,7 @@ from pathlib import Path
 with sync_playwright() as p:
  b=p.chromium.launch(channel='chrome');t=b.new_page();t.route('**/*',lambda r:r.fulfill(body='<body></body>',content_type='text/html'));t.goto('https://localhost/')
  t.evaluate('''()=>{window.configured=false;window.fetch=async()=>({ok:true,json:async()=>[{key:'originality_api_key',saved:configured}]});window.out={};window.calls=[];window.files={};window.cindy={tasks:{capabilities:async()=>({operations:['create','send']}),create:async()=>({taskId:'a'}),send:async()=>({runId:'b'})},onHostMessage:f=>window.handler=f,send:m=>out[m.callId]=m.result,fs:async a=>{if(a.op==='write')files[a.path]=a.content;return {content:files[a.path]}},fetch:async a=>{calls.push(a);if(window.fail==='timeout')throw Error();return {ok:true,status:200,body:JSON.stringify({results:{ai:{model:'model-5.0',ai_assisted_percent:fail?null:4},plagiarism:{score:21}}})}}}}''')
- t.add_script_tag(content=Path('paperos/main.js').read_text());print(t.evaluate('''async()=>{
+ t.add_script_tag(content=Path('paperos/main.js').read_text(encoding='utf-8'));print(t.evaluate('''async()=>{
  function ok(v,msg){if(!v)throw Error(msg)}
  const scan=async(batch,id='01')=>{let callId=crypto.randomUUID();await handler({type:'tool-call',callId,tool:'external_scan',args:{batch,id}});return out[callId]};
  const start=async(max)=>{let batch=crypto.randomUUID(),items=[];await action({op:'start',id:batch,scanMax:max,lines:['a','b'].join(String.fromCharCode(10))});

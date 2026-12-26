@@ -10,13 +10,13 @@ class Library(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.root=Path(self.tmp.name).resolve();self.db=lib.open_db(self.root/'kb.sqlite');self.addCleanup(self.db.close);self.s='库存周转天数由平均库存余额和同期销售成本计算'
     def file(self,name,s):
-        p=self.root/name;p.write_text(s);return p
+        p=self.root/name;p.write_text(s, encoding='utf-8');return p
     def test_null(self):
         p=self.file('a.txt',self.s);self.assertIsNone(lib.compare(self.db,[p])['documents'][0]['local_overlap_percent']);lib.ingest(self.db,[p]);self.assertIsNone(lib.compare(self.db,[p])['documents'][0]['local_overlap_percent'])
     def test_reindex(self):
-        p=self.file('a.txt','标题\n'+self.s);lib.ingest(self.db,[p,p]);hits=lib.search(self.db,'周转天数');self.assertEqual(len(hits),1);self.assertEqual(hits[0]['loc'],'行2');p.write_text('另一份资料');lib.ingest(self.db,[p]);self.assertFalse(lib.search(self.db,'周转天数'))
+        p=self.file('a.txt','标题\n'+self.s);lib.ingest(self.db,[p,p]);hits=lib.search(self.db,'周转天数');self.assertEqual(len(hits),1);self.assertEqual(hits[0]['loc'],'行2');p.write_text('另一份资料', encoding='utf-8');lib.ingest(self.db,[p]);self.assertFalse(lib.search(self.db,'周转天数'))
     def test_stale_source(self):
-        p=self.file('old.txt',self.s);q=self.file('new.txt',self.s);lib.ingest(self.db,[p]);p.write_text('已更正')
+        p=self.file('old.txt',self.s);q=self.file('new.txt',self.s);lib.ingest(self.db,[p]);p.write_text('已更正', encoding='utf-8')
         with self.assertRaises(ValueError):lib.search(self.db,'周转')
         out=lib.compare(self.db,[q]);self.assertEqual(len(out['errors']),1);self.assertIsNone(out['documents'][0]['local_overlap_percent']);self.assertFalse(out['sources'])
         lib.ingest(self.db,[p]);self.assertFalse(lib.search(self.db,'周转'));p.unlink()
