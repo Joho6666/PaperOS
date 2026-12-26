@@ -1,6 +1,6 @@
 # PaperOS 插件与配套 Skills API / 环境配置指南
 
-本文档说明 **PaperOS 3.8.4 插件** 及仓库内配套 Skills（[joho-thesis-writing](../skills/joho-thesis-writing/)、[humanizer](../skills/humanizer/)、[paperpass-humanizer](../skills/paperpass-humanizer/)）在实际使用中需要配置的 **API Key、外部服务、配套插件、本机软件与 Python/Node 环境**。
+本文档说明 **PaperOS 3.9.0 插件** 及仓库内配套 Skills（[joho-thesis-writing](../skills/joho-thesis-writing/)、[humanizer](../skills/humanizer/)、[paperpass-humanizer](../skills/paperpass-humanizer/)）在实际使用中需要配置的 **API Key、外部服务、配套插件、本机软件与 Python/Node 环境**。
 
 > 所有敏感密钥均应保存在 **Cindy 插件保险库**、本机 `~/.config/` 或环境变量中，**切勿提交到 Git 仓库**。
 
@@ -24,7 +24,7 @@
 
 ## 二、PaperOS 插件本体配置（Cindy 插件设置页）
 
-在 Cindy 中导入 [paperos-3.8.4.cindy](../dist/paperos-3.8.4.cindy) 后，打开插件详情页的 **设置（`settings.html`）**。以下三项密钥均写入 Cindy 加密保险库，网络请求时由宿主按域名自动注入请求头，插件前端代码不读取明文密钥：
+在 Cindy 中导入 [paperos-3.9.0.cindy](../dist/paperos-3.9.0.cindy) 后，打开插件详情页的 **设置（`settings.html`）**。以下三项密钥均写入 Cindy 加密保险库，网络请求时由宿主按域名自动注入请求头，插件前端代码不读取明文密钥：
 
 ### 1. Zotero 文献同步（`zotero_api_key`，可选）
 PaperOS 支持三种文献导入路径（对应工具 `zotero_sync`）：

@@ -1918,10 +1918,10 @@
     "requires": []
   },
   "command": "论文研究",
-  "releaseNotes": "精修对照可直接检查已有改稿。逐段提示重复引文丢失、原话和 Markdown 范围变化以及部分事实疑点，批量接受时保留疑点段的原文。导出报告列明原因。内置第五轮文档预览与改稿实测摘要。\n新增论文任务智能路由。快速修改和局部写作可走轻量画布，研究写作与定稿保留来源核验和完整质量门禁。支持 route_paper_task 只读预览路由卡与可执行画布配置。",
-  "description": "案例驱动的学术与报告工作台：集成论文任务智能路由、独立优秀案例库（S/A/B/C 分级、9 类任务精准匹配、结构拆解与私人历史作品脱敏隔离）、PPT 开题/毕业答辩阶段与三模式原稿保护、受保护内容精修对照与可编辑 Office 导出、五大项目分类流程与双维隔离资料库。",
+  "releaseNotes": "实战经验反哺升级（3.9.0）：\n1. paperos-audit 按文种分流验收（开题/毕业论文/外文译文合订/实训报告），放行译文原文双书目并过滤 [0, 1] 数学区间误报，新增正文与图形文本框串题词扫描、完整论文目录-正文完整性门禁与独立单元格原生矢量图识别；\n2. paperos-writing 新增 WPS/Word 原生 DrawingML 流程图生成与审计工具（native_drawing.py），0 位图可双击编辑；\n3. paperos-audit 新增原稿批注与修订拆解及《导师视角复核记录.md》骨架生成工具（docx_review.py）；\n4. experience_memory 去噪（过滤日常进度/PASS 汇报）与单句多主题合并去重（兼容存量聚合），交付归档时按需提示经验回流；\n5. 同步完整五章论文门禁、图表来源脚注分界、无出处数据核查与 WPS 实机核验规范至 4 个随包 Skills，并合入 3.8.4 精修对照、route_paper_task 智能路由与 Windows 兼容修复。",
+  "description": "案例驱动的学术与报告工作台：集成论文任务智能路由、按文种分流质检门禁、WPS/Word 原生 DrawingML 流程图与原稿批注复核流、去噪经验记忆、独立优秀案例库（S/A/B/C 分级与脱敏隔离）、PPT 三模式原稿保护、受保护内容精修对照与可编辑 Office 导出。",
   "whenToUse": "论文任务先用 route_paper_task 判断快速修改、局部写作、研究写作或定稿交付档位；快速修改和局部写作使用 production_board 轻量画布，正式定稿使用 plan_batch。论文与导师反馈 experience_memory；小红书、抖音案例用 plan_literature_search 的 tikhub。项目与知识库 project_workspace、project_knowledge、zotero_sync。批量画布 production_board。可选协作 orchbee_review。专业匹配 resolve_research_skill。文稿与资料 refine_document、create_articles、manage_templates、usage_summary、reverse_reference。",
-  "version": "3.8.4",
+  "version": "3.9.0",
   "node": {
     "entry": "node/review.cjs",
     "protocol": "json-rpc-stdio",

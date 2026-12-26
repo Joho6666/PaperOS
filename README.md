@@ -2,13 +2,23 @@
 
 PaperOS 是 [Cindy](https://github.com/makecindy/cindy) 的中文学术与报告写作插件，配合仓库内的 `joho-thesis-writing`、`humanizer` 与 `paperpass-humanizer` Skills 使用，实现**严守学校原表模板、真范文对标、数据与文献验真、深度去 AI 味与排版自动验收**。
 
-**[下载 PaperOS 3.8.4 安装包](https://github.com/Joho6666/PaperOS/raw/refs/heads/main/dist/paperos-3.8.4.cindy)** · [插件源码](paperos/) · [配套 Skills](skills/) · **[API 与环境配置指南](docs/CONFIGURATION.md)** · [WPS MCP 选型与接入方案](docs/wps-mcp-paperos-integration-plan.md) · [3.3.0 实现说明](docs/paperos-3.3.md) · [测试](tests/)
+**[下载 PaperOS 3.9.0 安装包](https://github.com/Joho6666/PaperOS/raw/refs/heads/main/dist/paperos-3.9.0.cindy)** · [插件源码](paperos/) · [配套 Skills](skills/) · **[API 与环境配置指南](docs/CONFIGURATION.md)** · [WPS MCP 选型与接入方案](docs/wps-mcp-paperos-integration-plan.md) · [3.3.0 实现说明](docs/paperos-3.3.md) · [测试](tests/)
 
 **[论文研究工作台 1.8.0](research/)** 是单独安装的配套插件。可按专业名称或代码查找研究方法、证据清单和底稿。[下载安装包](https://github.com/Joho6666/PaperOS/raw/refs/heads/main/dist/joho-research-1.8.0.cindy) · [下载 883 个本科专业对照表](https://github.com/Joho6666/PaperOS/raw/refs/heads/main/research/majors-2026.xlsx)
 
 **[跨 Agent 版](harness/)**：同一套 48 个工具也能在 Claude Code、Codex、Gemini CLI、DeepSeek Harness、Qoder、WorkBuddy、CodeBuddy、豆包工作、Cursor、OpenCode、VS Code Copilot 等工具中使用，支持 MCP 服务器（本机与 HTTP）、Skill 包和命令行，只需要 Node.js 18 以上。
 
 ![自由画布中的写作和演示分支](docs/canvas.png)
+
+## 3.9.0 实战经验反哺升级
+
+基于多轮真实本科论文、开题报告、外文翻译与实训报告交付经验，系统性升级质量门禁、原生图表、批注复核与经验记忆：
+
+- **按文种分流的质检门禁（`paperos-audit/batch.py`、`proposal.py`）**：自动或显式按 `proposal` / `thesis` / `translation` / `report` 分流检查；过滤 `[0, 1]` 等数学闭区间误报，放行外文译文与原文合订双书目；新增覆盖正文、表格与 `wps:txbx` 图形文本框的串题词/禁用词扫描、完整论文目录-正文完整性门禁，以及独立单元格内 `wpg:wgp` / `wps:wsp` 原生矢量图审计。
+- **WPS/Word 原生 DrawingML 流程图工具（`paperos-writing/native_drawing.py`）**：通过声明式 JSON（示例见 `roadmap_example.json`）一键生成 `wpg:wgp` + `wps:wsp` 原生可编辑技术路线图（0 嵌入位图、支持双击改字与学术灰黑配色），并提供 `audit` 子命令校验 ID 唯一性与位图清零。
+- **原稿批注拆解与导师复核流（`paperos-audit/docx_review.py`）**：自动解包 Word 原稿的 `comments.xml` / `commentsExtended.xml` 批注、修订痕迹（`w:ins` / `w:del`）、彩色/高亮提示、占位符与疑似无出处数字，一键生成标准五板块《导师视角复核记录.md》骨架。
+- **经验记忆去噪、去重与结项回流（`paperos/experience.js`）**：过滤日常进度与自检 PASS 总结句，单句命中多主题合并为单条记录（兼容旧版拆分存量聚合并同步删除），交付归档时在尚无经验的项目上返回 `experience_hint` 引导提炼 2–3 条干净经验。
+- **随包 4 Skills 实战规则同步与基线合入**：同步完整五章论文门禁、自制图表图下注 vs 外部资料圆圈脚注分界、无出处数据核查与 WPS 实机核验规范，同时收口 `route_paper_task` 智能任务路由与 Windows 兼容修复（PR #2）。
 
 ## 3.8.4 精修对照与第五轮复核
 
@@ -28,7 +38,7 @@ PaperOS 是 [Cindy](https://github.com/makecindy/cindy) 的中文学术与报告
 
 ## 仓库目录结构
 
-- `paperos/`：**PaperOS 3.8.4** 插件源码（融合独立「优秀案例库」与 `exemplar_library` 工具、九类任务精准匹配与 S/A/B/C 分级、答辩 PPT 阶段与三模式原稿保护、受保护内容精修对照与已有改稿本地核对、Word 多 run 改写、12 项质检门禁、原生批注与审计包、可编辑 PPTX/Word 输出及本地评估集）。
+- `paperos/`：**PaperOS 3.9.0** 插件源码（融合智能任务路由、按文种分流质检门禁、WPS/Word 原生 DrawingML 流程图与原稿批注复核流、去噪经验记忆、独立「优秀案例库」与 `exemplar_library` 工具、九类任务精准匹配与 S/A/B/C 分级、答辩 PPT 阶段与三模式原稿保护、受保护内容精修对照与已有改稿本地核对、Word 多 run 改写、12 项质检门禁、原生批注与审计包、可编辑 PPTX/Word 输出及本地评估集）。
 - `skills/`：同步提供的三套核心 Skills（可直接放入 `~/.agents/skills/` 使用）：
   - [skills/joho-thesis-writing](skills/joho-thesis-writing/)：中文毕业论文、开题报告与外文翻译全流程规则、多库文献验真脚本（`verify_refs.py`）、开题自动质检（`verify_proposal.py`）与 Word 交叉引用/脚注检查（`word_audit.py`、`link_refs.py`）。
   - [skills/paperpass-humanizer](skills/paperpass-humanizer/)：中文学术文本五步去 AI 味 / 降 AIGC 流水线与文体统计基线工具（`metrics.py`、`rewrite.mjs`、`punct-fix.mjs`）。
